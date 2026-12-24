@@ -5,52 +5,32 @@
      - candados: ni el mouse, ni un preset, ni pegar, ni deshacer, ni A/B mueven lo bloqueado
      - interruptores, key, deshacer y rehacer, A/B, presets propios, pegar recetas (también las del prototipo)
      - cada perilla que la página muestra como "ahora no hace nada" de verdad no cambia el sonido
+     - adentro del plugin (con un plugin de mentira): qué manda, qué recibe y qué queda guardado con el proyecto
    Necesita Node 22 o más nuevo (WebSocket incluido). */
 "use strict";
-const fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process");
+const fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process"), { sleep, find, connect, check, score } = require("./cdp.js");
 const args = process.argv.slice(2), si = args.indexOf("--shots"), SHOTS = si >= 0 ? args.splice(si, 2)[1] : null;
 const EXE = args[0] || ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "/usr/bin/google-chrome", "/usr/bin/microsoft-edge", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find(f => fs.existsSync(f));
 if(!EXE){ console.error("no encontré Edge ni Chrome: pasá la ruta"); process.exit(2); }
 const PAGE = "file:///" + path.join(__dirname, "../ui/kick-explorer.html").replace(/\\/g, "/").replace(/^\//, "").replace(/ /g, "%20");
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-let fails = 0, count = 0;
-function check(ok, what, extra){ count++; if(!ok){ fails++; console.log("  FALLA " + what + (extra != null ? "  → " + (typeof extra === "string" ? extra : JSON.stringify(extra)) : "")); } return ok; }
 
 /* un navegador por prueba, cada uno en su perfil (localStorage limpio) */
 const OPEN = [];
-async function open(name, w, h, lang, dpr){
+async function open(name, w, h, lang, dpr, before){
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kxui-"));
   const proc = spawn(EXE, ["--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--mute-audio", "--autoplay-policy=no-user-gesture-required", "--lang=" + lang, "--user-data-dir=" + dir,
     "--remote-debugging-port=0", "--window-size=" + w + "," + h, "about:blank"], { stdio:"ignore" });
   const pf = path.join(dir, "DevToolsActivePort");
   for(let i = 0; i < 200 && !(fs.existsSync(pf) && fs.readFileSync(pf, "utf8").includes("\n")); i++) await sleep(50);
   const port = fs.readFileSync(pf, "utf8").split("\n")[0].trim();
-  const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json(), ws = new WebSocket(list.find(t => t.type === "page").webSocketDebuggerUrl);
-  await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
-  let id = 0; const wait = new Map(), errors = [];
-  ws.onmessage = m => { const o = JSON.parse(m.data); if(o.id){ const p = wait.get(o.id); wait.delete(o.id); o.error ? p[1](new Error(o.error.message)) : p[0](o.result); }
-    else if(o.method === "Runtime.exceptionThrown") errors.push(o.params.exceptionDetails.exception?.description || o.params.exceptionDetails.text); };
-  const send = (method, params) => new Promise((ok, no) => { wait.set(++id, [ok, no]); ws.send(JSON.stringify({ id, method, params:params || {} })); });
-  await send("Runtime.enable"); await send("Page.enable");
+  const T = await connect(await find(port), name, SHOTS), { send } = T;
   await send("Emulation.setDeviceMetricsOverride", { width:w, height:h, deviceScaleFactor:dpr || 1, mobile:false });
   await send("Emulation.setLocaleOverride", { locale:lang });
+  if(before) await send("Page.addScriptToEvaluateOnNewDocument", { source:before });
   await send("Page.navigate", { url:PAGE });
-  const loaded = async () => { for(let i = 0; i < 200; i++){ const r = await send("Runtime.evaluate", { expression:'document.readyState === "complete" && typeof WAVE === "object" && !!WAVE', returnByValue:true }); if(r.result.value) return; await sleep(50); } throw new Error(name + ": la página no cargó"); };
-  await loaded();
-  const T = { loaded,
-    name, errors, send,
-    js: async code => { const r = await send("Runtime.evaluate", { expression:`(function(){ ${code} })()`, returnByValue:true, awaitPromise:true }); if(r.exceptionDetails) throw new Error(name + ": " + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; },
-    mouse: (type, x, y, o) => send("Input.dispatchMouseEvent", Object.assign({ type, x, y, button:type === "mouseMoved" && !(o && o.held) ? "none" : "left", buttons:o && o.held ? 1 : 0, clickCount:1 }, o && o.extra)),
-    rect: sel => T.js(`var e = document.querySelector(${JSON.stringify(sel)}); if(!e) return null; var r = e.getBoundingClientRect(); return { x:r.left + r.width / 2, y:r.top + r.height / 2, l:r.left, w:r.width, t:r.top, h:r.height };`),
-    click: async (sel, extra) => { const r = await T.rect(sel); if(!r) throw new Error(name + ": no está " + sel); await T.mouse("mouseMoved", r.x, r.y); await T.mouse("mousePressed", r.x, r.y, { extra }); await T.mouse("mouseReleased", r.x, r.y, { extra }); },
-    drag: async (sel, dx, mod) => { const r = await T.rect(sel), x = r.l + r.w * .3, y = r.y, extra = { modifiers:mod || 0 }; await T.mouse("mouseMoved", x, y); await T.mouse("mousePressed", x, y, { extra });
-      for(let i = 1; i <= 10; i++) await T.mouse("mouseMoved", x + dx * i / 10, y, { held:1, extra }); await T.mouse("mouseReleased", x + dx, y, { extra }); return r.w; },
-    key: async (key, code, mod, txt) => { const o = { key, code:code || key, windowsVirtualKeyCode:{ Enter:13, Escape:27, z:90, y:89, " ":32 }[key] || 0, modifiers:mod || 0 }; await send("Input.dispatchKeyEvent", Object.assign({ type:txt ? "keyDown" : "rawKeyDown", text:txt }, o)); await send("Input.dispatchKeyEvent", Object.assign({ type:"keyUp" }, o)); },
-    type: t => send("Input.insertText", { text:t }),
-    shot: async file => { if(!SHOTS) return; await sleep(120); const r = await send("Page.captureScreenshot", { format:"png" }); fs.mkdirSync(SHOTS, { recursive:true }); fs.writeFileSync(path.join(SHOTS, file + ".png"), Buffer.from(r.data, "base64")); },
-    close: async () => { if(T.closed) return; T.closed = true; try{ await Promise.race([send("Browser.close"), sleep(1500)]); }catch(e){} proc.kill(); await sleep(300); try{ fs.rmSync(dir, { recursive:true, force:true, maxRetries:5, retryDelay:200 }); }catch(e){} }
-  };
+  await T.loaded();
+  T.close = async () => { if(T.closed) return; T.closed = true; try{ await Promise.race([send("Browser.close"), sleep(1500)]); }catch(e){} proc.kill(); await sleep(300); try{ fs.rmSync(dir, { recursive:true, force:true, maxRetries:5, retryDelay:200 }); }catch(e){} };
   OPEN.push(T); return T;
 }
 const row = id => `.row[data-p="${id}"] .bar`;
@@ -180,9 +160,58 @@ async function truth(){
   check(!wav.bad && wav.size === wav.want, "el WAV exportado", wav); check(!T.errors.length, "sin errores de JavaScript", T.errors); await T.close();
 }
 
+/* ---- adentro del plugin: window.__JUCE__ de mentira que anota lo que manda la página y le contesta como el C++ ---- */
+const FAKE = `window.OUT = []; window.ON = {}; window.PROJECT = null; window.FILES = [];
+  window.IN = function(n, o){ ON[n](JSON.parse(JSON.stringify(o))); };
+  window.__JUCE__ = { backend:{ addEventListener:function(n, f){ ON[n] = f; }, emitEvent:function(n, o){ o = JSON.parse(JSON.stringify(o)); OUT.push([n, o]);
+    if(n === "kx_ready" && PROJECT) setTimeout(function(){ IN("kx_state", PROJECT); }, 0);
+    if(n === "kx_save"){ FILES = FILES.filter(function(f){ return f.file !== o.name + ".json"; }).concat({ file:o.name + ".json", text:o.text }); setTimeout(function(){ IN("kx_user", { list:FILES, saved:true }); }, 0); }
+    if(n === "kx_del"){ FILES = FILES.filter(function(f){ return f.file !== o.file; }); setTimeout(function(){ IN("kx_user", { list:FILES }); }, 0); }
+    if(n === "kx_list") setTimeout(function(){ IN("kx_user", { list:FILES }); }, 0); } } };`;
+async function plugin(){
+  const T = await open("plugin", 1150, 596, "es", 1.25, FAKE), get = id => T.js(`return V.${id}`), out = n => T.js(`var o = OUT; OUT = []; return ${n ? `o.filter(function(m){ return m[0] === "${n}"; })` : "o"};`);
+  let o = await out(); check(o.map(m => m[0]).join() === "kx_strip,kx_ready" && o[0][1].drag === "Arrastrá el kick a tu DAW" && o[0][1].comma === ",", "al cargar manda los textos de la franja y avisa que está lista", o);
+  await T.js(`put("dec", 300)`); check(!(await out()).length, "antes de recibir el proyecto no manda nada");
+  /* un proyecto guardado: perillas movidas, un preset que no está en la lista, un candado y la otra versión del A/B */
+  await T.js(`var v = K.fabrica(); v.dec = 450; v.key = 3; v.mon = 0; v.level = -9.8; var b = K.fabrica(); b.hold = 77;
+    IN("kx_state", { vals:v, ui:JSON.stringify({ pre:{ name:"De Ana", params:Object.assign(K.fabrica(), { dec:400 }) }, lock:["g_f","nada"], cur:1, other:{ v:b, pre:{ name:"Diee Kick", params:K.FABRICA } } }), user:[{ file:"x.json", text:"no es json" }, { file:"Bajo.json", text:JSON.stringify({ kickexplorer:1, name:"Bajo", params:{ end:41 } }) }], bpm:132.5, rate:44100, hits:9, alone:false });`); await sleep(120);
+  check(await T.js(`return V.dec === 450 && V.key === 3 && PRE.name === "De Ana" && modified() && LOCK.g_f === 1 && !LOCK.nada && CUR === 1 && SLOT[0].state.v.hold === 77 && USER.length === 1 && USER[0].name === "Bajo" && BPM === 132.5 && SR === 44100`), "abre el proyecto como estaba", await T.js(`return [V.dec, V.key, PRE.name, Object.keys(LOCK), CUR, USER, BPM, SR]`));
+  check(!(await out()).length, "y no le devuelve nada al plugin"); check(await T.js(`return document.querySelectorAll(".web").length === 4 && !Array.from(document.querySelectorAll(".web")).some(function(e){ return e.offsetParent; })`), "sin los controles de la web");
+  await T.shot("es_en_el_plugin");
+  /* arrastrar es un solo gesto, y solo viaja lo que cambió */
+  await T.drag(row("t2"), 60); o = await out(); const sets = o.filter(m => m[0] === "kx_set"); check(o[0][0] === "kx_grab" && o[0][1].id === "t2" && o[o.length - 1][0] === "kx_drop" && sets.length > 2 && sets.every(m => Object.keys(m[1].vals).join() === "t2") && sets.at(-1)[1].vals.t2 === await get("t2"), "arrastrar una perilla", o.map(m => m[0]));
+  await T.click(row("t2")); check(!(await out()).length, "un clic solo no manda nada");
+  /* el DAW mueve una perilla con candado: se mueve, no vuelve al plugin y no es un paso de deshacer */
+  const h0 = await T.js("return SLOT[CUR].hist.length"); await T.js(`IN("kx_params", { vals:{ g_f:1500.0000001, dec:200 } })`); await sleep(200);
+  check(await get("g_f") === 1500 && await get("dec") === 200 && await T.js("return SLOT[CUR].hist.length") === h0 && !(await out()).length && await T.js("return !dirty"), "la automatización pasa los candados y no se devuelve"); await T.drag(row("g_f"), 40); check(await get("g_f") === 1500 && !(await out()).length, "y con el mouse sigue bloqueada");
+  /* un preset: primero las perillas, después pedir que suene */
+  await T.click("#next"); o = await out(); const s1 = o.findIndex(m => m[0] === "kx_set"), hear = o.findIndex(m => m[0] === "kx_hear"), ui = o.find(m => m[0] === "kx_ui"); check(s1 >= 0 && hear > s1 && !("g_f" in o[s1][1].vals) && !("key" in o[s1][1].vals) && ui && ui[1].name === "Diee Kick", "cambiar de preset: manda las perillas (sin las bloqueadas ni la key) y después pide que suene", o.map(m => m[0]));
+  await T.click('.piano button[aria-label="Sol"]'); o = await out(); check(JSON.stringify(o.map(m => m[0])) === '["kx_set","kx_hear"]' && o[0][1].vals.key === 8, "la key también", o); await T.click("#play"); check(JSON.stringify(await out()) === '[["kx_trig",{}]]', "el botón Kick");
+  /* lo que suena */
+  await T.js(`window.TT = setInterval(function(){ window.TM = (window.TM || 0) + 33; IN("kx_play", { t:TM, pk:.5, hits:10 }); }, 33)`); await sleep(300); const p1 = await T.js("return { t:PL.t, h:PL.hold, hit:PL.hit, act:PL.act }"); check(p1.t > 150 && p1.t < 600 && Math.abs(p1.h + 6.02) < .1 && p1.hit === 10 && p1.act > .9, "el cursor y el medidor siguen al plugin", p1);
+  await T.js(`clearInterval(TT); IN("kx_play", { t:-1, pk:0, hits:10 })`); await sleep(700); check(await T.js("return PL.t === -1 && PL.act === 0"), "y paran con él"); await T.js(`IN("kx_host", { bpm:140, rate:96000 })`); check(await T.js("return BPM === 140 && SR === 48000"), "el tempo del tema");
+  /* la franja de abajo */
+  await T.js(`clearTimeout(sayT); sayT = 0; IN("kx_hint", { k:"dragwav" })`); check((await T.js(`return $("help").textContent`)).startsWith("Arrastralo a una pista"), "la ayuda explica la franja"); await T.js(`IN("kx_hint", { k:"level" })`); check((await T.js(`return $("help").textContent`)).startsWith("Salida"), "y el nivel"); await T.js(`IN("kx_hint", { k:"" }); IN("kx_wav", { ok:true, name:"Diee Kick (Fm) 1234abcd.wav" })`); check((await T.js(`return $("help").textContent`)) === "Guardado: Diee Kick (Fm) 1234abcd.wav", "avisa el WAV guardado");
+  /* presets propios: archivos con el formato de la carpeta presets/ */
+  await T.js(`FILES = [{ file:"Bajo.json", text:JSON.stringify({ kickexplorer:1, name:"Bajo", author:"Ana", params:{ end:41 } }) }]; OUT = [];`); await T.click("#pname"); await sleep(60); check(await T.js(`return USER.length === 1 && USER[0].author === "Ana" && $("menu").textContent.includes("Bajo")`), "abrir el menú relee la carpeta");
+  await T.js(`put("dec", 333); savePreset("Mío"); menu(false);`); await sleep(60); o = (await out("kx_save"))[0][1]; const f = JSON.parse(o.text);
+  check(o.name === "Mío" && f.kickexplorer === 1 && f.name === "Mío" && f.params.dec === 333 && !["key", "kmode", "koct", "ktgt", "mon", "level"].some(k => k in f.params) && Object.keys(f.params).length === await T.js("return IDS.length - 5"), "guardar un preset manda el archivo", f);
+  check(await T.js(`return USER.length === 2 && !modified() && presets().filter(function(p){ return samePreset(p, PRE); }).length === 1`), "y queda elegido en la lista"); await T.click("#pname"); await sleep(60); await T.shot("es_menu_plugin"); check(await T.js(`return document.querySelectorAll("#menu .cur").length === 1 && document.querySelector("#menu .cur").textContent.includes("Mío")`), "marcado en el menú");
+  await T.js("OUT = []"); await T.click("#menu .it:last-of-type .del"); await sleep(60); check((await out("kx_del"))[0][1].file === "Mío.json" && await T.js("return USER.length") === 1, "borrar un preset"); await T.key("Escape");
+  await T.js(`IN("kx_user", { list:FILES, saved:false })`); check((await T.js(`return $("help").textContent`)).includes("No se pudo guardar"), "si el disco no deja, avisa");
+  /* cerrar y volver a abrir la ventana: con lo último que se mandó, queda igual */
+  await T.js(`OUT = []; lockIds(["hp"], true); put("hold", 55); abGo(0); put("hold", 66); abGo(1);`); o = (await out("kx_ui")).at(-1)[1]; const st = await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name, SLOT[1 - CUR].state.v])");
+  await T.send("Page.addScriptToEvaluateOnNewDocument", { source:`PROJECT = ${JSON.stringify({ vals:JSON.parse(st)[0], ui:o.ui, user:[], bpm:0, rate:48000, hits:0, alone:true })};` }); await T.send("Page.reload"); await sleep(200); await T.loaded(); await sleep(100);
+  check(await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name, SLOT[1 - CUR].state.v])") === st, "al reabrir la ventana queda todo igual", [st.slice(0, 200), await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name]).slice(0, 200)")]); check(await T.js("return BPM") === 130, "sin tempo del host, 130");
+  await out(); await T.js("document.activeElement.blur()"); await T.key(" ", "Space"); check((await out("kx_trig")).length === 1, "suelto (sin DAW), la barra espaciadora toca"); await T.js("IN('kx_state', Object.assign({}, PROJECT, { alone:false }))"); await T.key(" ", "Space"); check((await out("kx_trig")).length === 0, "en el DAW no: es del DAW");
+  await T.js(`IN("kx_state", { vals:K.fabrica(), ui:"", user:[], bpm:0, rate:0, hits:0 })`); check(await T.js(`return PRE === FACTORY[0] && !modified() && !Object.keys(LOCK).length && CUR === 0`), "un proyecto sin datos de la interfaz arranca limpio");
+  await T.js(`Array.from(document.querySelectorAll("#lang button")).find(function(b){ return b.textContent === "PT"; }).click()`); check((await out("kx_strip")).at(-1)[1].drag === "Arraste o kick para a sua DAW", "cambiar el idioma cambia la franja"); await T.send("Page.reload"); await sleep(200); await T.loaded(); check(await T.js("return LANG") === "pt", "y queda para la próxima");
+  check(!T.errors.length, "sin errores de JavaScript", T.errors); await T.close();
+}
+
 (async () => {
-  const jobs = [layout("es-AR", "es"), layout("en-US", "en"), layout("pt-BR", "pt"), knobs(), locks(), truth()];
+  const jobs = [layout("es-AR", "es"), layout("en-US", "en"), layout("pt-BR", "pt"), knobs(), locks(), truth(), plugin()];
   (await Promise.allSettled(jobs)).forEach(r => { if(r.status === "rejected") check(false, "una prueba se cortó", String(r.reason && r.reason.stack || r.reason).slice(0, 600)); });
   await Promise.all(OPEN.map(T => T.close()));
-  console.log(`${count} comprobaciones, ${fails} fallas`); process.exit(fails ? 1 : 0);
+  console.log(`${score.count} comprobaciones, ${score.fails} fallas`); process.exit(score.fails ? 1 : 0);
 })();

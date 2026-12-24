@@ -519,8 +519,9 @@ return { PARAMS:PARAMS, FABRICA:FABRICA, defaults:defaults, fabrica:fabrica, rat
 var TXT = {
 en:{ dec:".", pct:"%", notes:["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],
   ui:{ play:"Kick", loop:"Loop 4/4", wav:"Save WAV", copy:"Copy", paste:"Paste", guide:"Guide", listen:"Listen", full:"Whole kick", zoom:"The attack", key:"Key", free:"Free",
-       off:"Off", nocut:"No cut", low:"low", high:"high", even:"Even", factory:"Factory", yours:"Yours", save:"Save", saveAs:"Name", close:"Close", apply:"Apply", edited:"edited" },
-  z:{ trans:["Transient","the first milliseconds: what you hear first"], body:["Body","the note and the weight"], tail:["Tail","mind the bass"], out:["Clipper",""] },
+       off:"Off", nocut:"No cut", low:"low", high:"high", even:"Even", factory:"Factory", yours:"Yours", save:"Save", saveAs:"Name", close:"Close", apply:"Apply", edited:"edited",
+       drag:"Drag the kick to your DAW", folder:"Open folder" },
+  z:{ trans:["Transient","the first milliseconds: what you hear first"], body:["Body","the note and the weight"], tail:["Tail","the sub that stays"], out:["Clipper",""] },
   b:{ knock:"Knock", click:"Click", tick:"Tick", punch:"Punch", tone:"Tone", vol:"Volume", sat:"Saturation", filt:"Filters", room:"Room", tail:"Tail", out:"Clipper" },
   o:{ cflt:["Band-pass","High + low cut"], dtype:["Soft","Hard","Fold"], rtune:["Free","In key"], g_tune:["Free","To scale"], g_pre:["No","Yes"], m_ctype:["Soft","Hard"],
       mon:["Everything","Knock","Body","Tail"], kmode:["Minor","Major"], ktgt:["Root","Fifth"], koct:["−1","0","+1"], g_n:["1","2","3","4"] },
@@ -603,9 +604,10 @@ en:{ dec:".", pct:"%", notes:["C","C#","D","D#","E","F","F#","G","G#","A","A#","
       paste:"Pastes a recipe someone gave you, or one of yours.", guide:"How a kick is built, and the shortcuts.", full:"The dashed lines are sixteenth notes at your tempo: a rolling bass usually comes in at the first one.",
       zoom:"The first 30 milliseconds, up close.", loop:"One kick per beat, to hear your changes live.", bpm:"Loop tempo. It also moves the sixteenth lines on the wave.", wav:"Saves the kick as a 24-bit WAV.",
       lang:"Language.", lock:"Padlock: closed, nothing here changes this knob. Automation from your DAW still does.", lockb:"Locks or unlocks the whole block.", lockz:"Locks or unlocks the whole section: keep it and try other presets.",
-      sw:"Turns the block on or off without losing its settings.", reset:"Back to the preset." },
+      sw:"Turns the block on or off without losing its settings.", reset:"Back to the preset.",
+      dragwav:"Drag it onto a track: it goes in as a 24-bit WAV, the way you hear it.", savewav:"Saves the kick as a 24-bit WAV in Documents › Kick Explorer.", folder:"Opens the folder with your WAVs and your presets." },
   m:{ copied:"Recipe copied.", copyHand:"Select the text and copy it (Ctrl+C).", badJson:"That doesn't look like a recipe.", pasted:"Recipe applied.", saved:"Saved: ", deleted:"Deleted: ", abcopied:"Copied to ",
-      kept:"Locked knobs stayed where they were.", unlocked:"All the padlocks are open.", wav:"Saved: " },
+      kept:"Locked knobs stayed where they were.", unlocked:"All the padlocks are open.", wav:"Saved: ", nofile:"The file couldn't be saved. Is there room on the disk?" },
   paste:["Paste a recipe","Recipes from Kick Explorer. What is locked stays the way it is."],
   guide:{ t:"How a kick is built", s:[["Key.","Pick the note of your track: everything that sounds like a note follows it.","body"],
       ["Transient.","The first 30 ms. It decides whether the kick is heard on any speaker.","knock"],
@@ -616,8 +618,9 @@ en:{ dec:".", pct:"%", notes:["C","C#","D","D#","E","F","F#","G","G#","A","A#","
 
 es:{ dec:",", pct:" %", notes:["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"],
   ui:{ play:"Kick", loop:"Loop 4/4", wav:"Guardar WAV", copy:"Copiar", paste:"Pegar", guide:"Guía", listen:"Escuchar", full:"Todo el kick", zoom:"El ataque", key:"Key", free:"Libre",
-       off:"Apagado", nocut:"Sin corte", low:"graves", high:"agudos", even:"Parejo", factory:"De fábrica", yours:"Tuyos", save:"Guardar", saveAs:"Nombre", close:"Cerrar", apply:"Aplicar", edited:"modificado" },
-  z:{ trans:["Transiente","los primeros milisegundos: lo que se escucha primero"], body:["Cuerpo","la nota y el peso"], tail:["Cola","ojo con el bajo"], out:["Clipper",""] },
+       off:"Apagado", nocut:"Sin corte", low:"graves", high:"agudos", even:"Parejo", factory:"De fábrica", yours:"Tuyos", save:"Guardar", saveAs:"Nombre", close:"Cerrar", apply:"Aplicar", edited:"modificado",
+       drag:"Arrastrá el kick a tu DAW", folder:"Abrir carpeta" },
+  z:{ trans:["Transiente","los primeros milisegundos: lo que se escucha primero"], body:["Cuerpo","la nota y el peso"], tail:["Cola","el sub que queda"], out:["Clipper",""] },
   b:{ knock:"Golpe", click:"Click", tick:"Tick", punch:"Punch", tone:"Tono", vol:"Volumen", sat:"Saturación", filt:"Filtros", room:"Room", tail:"Cola", out:"Clipper" },
   o:{ cflt:["Pasabanda","Altos + bajos"], dtype:["Suave","Dura","Plegado"], rtune:["Libres","Afinadas"], g_tune:["Libre","A la escala"], g_pre:["No","Sí"], m_ctype:["Suave","Duro"],
       mon:["Todo","Golpe","Cuerpo","Cola"], kmode:["Menor","Mayor"], ktgt:["Tónica","Quinta"], koct:["−1","0","+1"], g_n:["1","2","3","4"] },
@@ -700,9 +703,10 @@ es:{ dec:",", pct:" %", notes:["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#
       paste:"Pega una receta que te pasaron, o una tuya.", guide:"Cómo se arma un kick, y los atajos.", full:"Las rayas punteadas son semicorcheas a tu tempo: en la primera suele entrar el bajo.",
       zoom:"Los primeros 30 milisegundos, de cerca.", loop:"Un kick por negra, para escuchar los cambios en vivo.", bpm:"El tempo del loop. También mueve las semicorcheas de la onda.", wav:"Guarda el kick como WAV de 24 bits.",
       lang:"Idioma.", lock:"Candado: cerrado, nada de acá mueve esta perilla. La automatización del DAW, sí.", lockb:"Bloquea o desbloquea todo el bloque.", lockz:"Bloquea o desbloquea toda la sección: la dejás fija y probás otros presets.",
-      sw:"Prende o apaga el bloque sin perder cómo estaba.", reset:"Vuelve al preset." },
+      sw:"Prende o apaga el bloque sin perder cómo estaba.", reset:"Vuelve al preset.",
+      dragwav:"Arrastralo a una pista: entra como WAV de 24 bits, tal como suena.", savewav:"Guarda el kick como WAV de 24 bits en Documentos › Kick Explorer.", folder:"Abre la carpeta con tus WAV y tus presets." },
   m:{ copied:"Receta copiada.", copyHand:"Seleccioná el texto y copialo (Ctrl+C).", badJson:"Eso no parece una receta.", pasted:"Receta aplicada.", saved:"Guardado: ", deleted:"Borrado: ", abcopied:"Copiado a ",
-      kept:"Lo que tiene candado quedó como estaba.", unlocked:"Todos los candados quedaron abiertos.", wav:"Guardado: " },
+      kept:"Lo que tiene candado quedó como estaba.", unlocked:"Todos los candados quedaron abiertos.", wav:"Guardado: ", nofile:"No se pudo guardar el archivo. ¿Hay lugar en el disco?" },
   paste:["Pegar una receta","Sirven las de Kick Explorer. Lo que tiene candado queda como está."],
   guide:{ t:"Cómo se arma un kick", s:[["Key.","Elegí la nota de tu tema: todo lo que suena a nota la sigue.","body"],
       ["Transiente.","Los primeros 30 ms. Decide si el kick se escucha en cualquier parlante.","knock"],
@@ -713,8 +717,9 @@ es:{ dec:",", pct:" %", notes:["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#
 
 pt:{ dec:",", pct:"%", notes:["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],
   ui:{ play:"Kick", loop:"Loop 4/4", wav:"Salvar WAV", copy:"Copiar", paste:"Colar", guide:"Guia", listen:"Ouvir", full:"O kick inteiro", zoom:"O ataque", key:"Key", free:"Livre",
-       off:"Desligado", nocut:"Sem corte", low:"graves", high:"agudos", even:"Igual", factory:"De fábrica", yours:"Seus", save:"Salvar", saveAs:"Nome", close:"Fechar", apply:"Aplicar", edited:"modificado" },
-  z:{ trans:["Transiente","os primeiros milissegundos: o que se ouve primeiro"], body:["Corpo","a nota e o peso"], tail:["Cauda","olho no baixo"], out:["Clipper",""] },
+       off:"Desligado", nocut:"Sem corte", low:"graves", high:"agudos", even:"Igual", factory:"De fábrica", yours:"Seus", save:"Salvar", saveAs:"Nome", close:"Fechar", apply:"Aplicar", edited:"modificado",
+       drag:"Arraste o kick para a sua DAW", folder:"Abrir pasta" },
+  z:{ trans:["Transiente","os primeiros milissegundos: o que se ouve primeiro"], body:["Corpo","a nota e o peso"], tail:["Cauda","o sub que fica"], out:["Clipper",""] },
   b:{ knock:"Batida", click:"Clique", tick:"Tick", punch:"Punch", tone:"Tom", vol:"Volume", sat:"Saturação", filt:"Filtros", room:"Room", tail:"Cauda", out:"Clipper" },
   o:{ cflt:["Passa-banda","Altas + baixas"], dtype:["Suave","Dura","Dobra"], rtune:["Livres","Afinadas"], g_tune:["Livre","Na escala"], g_pre:["Não","Sim"], m_ctype:["Suave","Duro"],
       mon:["Tudo","Batida","Corpo","Cauda"], kmode:["Menor","Maior"], ktgt:["Tônica","Quinta"], koct:["−1","0","+1"], g_n:["1","2","3","4"] },
@@ -797,9 +802,10 @@ pt:{ dec:",", pct:"%", notes:["C","C#","D","D#","E","F","F#","G","G#","A","A#","
       paste:"Cola uma receita que te passaram, ou uma sua.", guide:"Como se monta um kick, e os atalhos.", full:"As linhas tracejadas são semicolcheias no seu tempo: na primeira costuma entrar o baixo.",
       zoom:"Os primeiros 30 milissegundos, de perto.", loop:"Um kick por tempo, para ouvir as mudanças ao vivo.", bpm:"O andamento do loop. Também move as semicolcheias da onda.", wav:"Salva o kick como WAV de 24 bits.",
       lang:"Idioma.", lock:"Cadeado: fechado, nada daqui mexe neste controle. A automação do DAW, sim.", lockb:"Bloqueia ou desbloqueia o bloco inteiro.", lockz:"Bloqueia ou desbloqueia a seção inteira: ela fica fixa e você testa outros presets.",
-      sw:"Liga ou desliga o bloco sem perder os ajustes.", reset:"Volta ao preset." },
+      sw:"Liga ou desliga o bloco sem perder os ajustes.", reset:"Volta ao preset.",
+      dragwav:"Arraste para uma faixa: entra como WAV de 24 bits, do jeito que soa.", savewav:"Salva o kick como WAV de 24 bits em Documentos › Kick Explorer.", folder:"Abre a pasta com os seus WAV e os seus presets." },
   m:{ copied:"Receita copiada.", copyHand:"Selecione o texto e copie (Ctrl+C).", badJson:"Isso não parece uma receita.", pasted:"Receita aplicada.", saved:"Salvo: ", deleted:"Apagado: ", abcopied:"Copiado para ",
-      kept:"O que tem cadeado ficou como estava.", unlocked:"Todos os cadeados estão abertos.", wav:"Salvo: " },
+      kept:"O que tem cadeado ficou como estava.", unlocked:"Todos os cadeados estão abertos.", wav:"Salvo: ", nofile:"Não foi possível salvar o arquivo. Há espaço no disco?" },
   paste:["Colar uma receita","Servem as do Kick Explorer. O que tem cadeado fica como está."],
   guide:{ t:"Como se monta um kick", s:[["Key.","Escolha a nota da sua música: tudo o que soa como nota segue.","body"],
       ["Transiente.","Os primeiros 30 ms. Decide se o kick se ouve em qualquer caixa.","knock"],
@@ -859,7 +865,8 @@ function snap(id, v){
 }
 function toU(id, v){ var p = P[id]; return clamp01(p.log ? Math.log(v / p.min) / Math.log(p.max / p.min) : (v - p.min) / (p.max - p.min)); }
 function fromU(id, u){ var p = P[id]; u = clamp01(u); return snap(id, p.log ? p.min * Math.pow(p.max / p.min, u) : p.min + u * (p.max - p.min)); }
-function presetValue(id){ return id === "level" ? P.level.neutral : snap(id, PRE.params[id] != null ? +PRE.params[id] : P[id].neutral); }
+function valueIn(pr, id){ return snap(id, pr.params[id] != null ? +pr.params[id] : P[id].neutral); }
+function presetValue(id){ return id === "level" ? P.level.neutral : valueIn(PRE, id); }
 
 /* ---- los textos de los valores: se muestra lo que suena (con key, la nota corrida) ---- */
 function dec(v, n){ var s = v.toFixed(n); if(/^-0(\.0*)?$/.test(s)) s = s.slice(1); return s.replace(".", L.dec).replace("-", "−"); }
@@ -979,20 +986,27 @@ function modified(){ return IDS.some(function(id){ return id !== "mon" && !ISKEY
 
 /* ---- presets y recetas ---- */
 function presets(){ return FACTORY.concat(USER); }
+/* el mismo preset, aunque sea otro objeto (los que vienen del proyecto o del disco) */
+function samePreset(a, b){ return a === b || (a.name === b.name && IDS.every(function(id){ return id === "mon" || ISKEY[id] || valueIn(a, id) === valueIn(b, id); })); }
 function loadPreset(pr){ remember("preset" + Date.now()); var kept = applyParams(pr.params, false); PRE = pr; changed(); if(kept) say(L.m.kept); audition(); }
-function stepPreset(d){ var a = presets(), i = a.indexOf(PRE); loadPreset(a[((i < 0 ? 0 : i + d) + a.length) % a.length]); }
+function stepPreset(d){ var a = presets(), i = a.findIndex(function(p){ return samePreset(p, PRE); }); loadPreset(a[((i < 0 ? 0 : i + d) + a.length) % a.length]); }
 function savePreset(name){
   name = name.trim().slice(0, 40); if(!name) return;
-  var pr = { name:name, params:state().v }; delete pr.params.mon;
+  var old = USER.filter(function(u){ return u.name === name; })[0] || {}, pr = { name:name, author:old.author || "", style:old.style || "", params:state().v, file:old.file };
+  KEYIDS.concat("mon").forEach(function(id){ delete pr.params[id]; });
   USER = USER.filter(function(u){ return u.name !== name; }).concat(pr); PRE = pr; changed(); say(L.m.saved + name);
+  if(be) be.emitEvent("kx_save", { name:name, text:JSON.stringify({ kickexplorer:1, name:name, author:pr.author, style:pr.style, params:pr.params }, null, 2) });
 }
+function dropPreset(pr){ USER = USER.filter(function(u){ return u !== pr; }); say(L.m.deleted + pr.name); changed(true); if(be) be.emitEvent("kx_del", { file:pr.file || "" }); }
+/* lo que viene de afuera (una receta pegada, un archivo, el proyecto): solo las perillas que existen, en su rango */
+function cleanPreset(o){ var q = {}; IDS.forEach(function(id){ if(o.params[id] != null && id !== "mon") q[id] = snap(id, +o.params[id]); }); return { name:String(o.name || o.nombre || "Kick").slice(0, 40), author:String(o.author || ""), style:String(o.style || ""), params:q }; }
 function recipeText(){ var v = state().v; delete v.mon; return JSON.stringify({ kickexplorer:1, name:PRE.name, params:v }, null, 2); }
 function pasteRecipe(s){
   var o; try{ o = JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)); }catch(e){}
   if(!o || !o.params || typeof o.params !== "object" || !IDS.some(function(id){ return o.params[id] != null; })) return false;
   remember("paste" + Date.now());
   var kept = applyParams(o.params, o.params.key != null);
-  PRE = { name:String(o.name || o.nombre || "Kick").slice(0, 40), params:o.params }; changed(); say(L.m.pasted + (kept ? " " + L.m.kept : "")); audition();
+  PRE = cleanPreset(o); changed(); say(L.m.pasted + (kept ? " " + L.m.kept : "")); audition();
   return true;
 }
 function keyName(){ return V.key > 0 ? TXT.en.notes[V.key - 1] + (V.kmode > 0 ? "" : "m") : ""; }
@@ -1042,6 +1056,7 @@ function build(){
   zs.appendChild(side);
   var lv = $("lev"); lv.innerHTML = ""; lv.appendChild(bar("level"));
   buildGuide(); $("bpm").value = BPM; help();
+  if(be) be.emitEvent("kx_strip", { drag:L.ui.drag, save:L.ui.wav, folder:L.ui.folder, level:L.p.level[0], comma:L.dec });
 }
 function buildBlock(b, zoneHead, zoneBox){
   var B = BLOCKS[b], box = el("div", "blk"), ids = blockIds(b); box.style.setProperty("--c", "var(--" + B.c + ")");
@@ -1084,10 +1099,10 @@ function bar(id){
   });
   d.addEventListener("pointermove", function(e){
     if(!g) return; var dx = e.clientX - g.x;
-    if(!g.moved){ if(Math.abs(dx) < 3) return; g.moved = true; d.classList.add("drag"); }
+    if(!g.moved){ if(Math.abs(dx) < 3) return; g.moved = true; d.classList.add("drag"); if(be) be.emitEvent("kx_grab", { id:id }); }
     g.x = e.clientX; g.u = clamp01(g.u + dx / g.w * (e.shiftKey ? .1 : 1)); put(id, fromU(id, g.u), g.tag);
   });
-  function end(e){ var c = g; g = null; d.classList.remove("drag"); if(c && !c.moved && c.num && e.type === "pointerup") edit(id); }
+  function end(e){ var c = g; g = null; d.classList.remove("drag"); if(c && c.moved && be) be.emitEvent("kx_drop", { id:id }); if(c && !c.moved && c.num && e.type === "pointerup") edit(id); }
   d.addEventListener("pointerup", end); d.addEventListener("pointercancel", end);
   d.addEventListener("dblclick", function(e){ if(e.target.tagName !== "INPUT") put(id, presetValue(id), "dbl" + id + Date.now()); });
   d.addEventListener("wheel", function(e){ e.preventDefault(); nudge(id, (e.deltaY < 0 || e.deltaX < 0 ? 1 : -1) * (e.shiftKey ? .002 : .01)); }, { passive:false });
@@ -1197,18 +1212,18 @@ function buildMenu(){
   function group(title, list, mine){
     if(!list.length) return; m.appendChild(el("h4", "", title));
     list.forEach(function(pr){
-      var it = el("div", "it" + (pr === PRE ? " cur" : "")), b = el("button"); b.type = "button"; b.appendChild(el("b", "", pr.name)); if(pr.style) b.appendChild(el("small", "", pr.style));
+      var it = el("div", "it" + (samePreset(pr, PRE) ? " cur" : "")), b = el("button"); b.type = "button"; b.appendChild(el("b", "", pr.name)); if(pr.style) b.appendChild(el("small", "", pr.style));
       b.onclick = function(){ loadPreset(pr); buildMenu(); }; it.appendChild(b);
       if(mine){ var x = el("button", "del"); x.type = "button"; x.setAttribute("aria-label", L.m.deleted + pr.name); x.innerHTML = '<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg>';
-        x.onclick = function(){ USER = USER.filter(function(u){ return u !== pr; }); say(L.m.deleted + pr.name); changed(); buildMenu(); }; it.appendChild(x); }
+        x.onclick = function(){ dropPreset(pr); buildMenu(); }; it.appendChild(x); }
       m.appendChild(it);
     });
   }
   group(L.ui.factory, FACTORY, false); group(L.ui.yours, USER, true);
-  var f = el("form"), i = el("input"), s = el("button", "btn", L.ui.save); i.maxLength = 40; i.placeholder = L.ui.saveAs; i.setAttribute("aria-label", L.ui.saveAs); i.value = USER.indexOf(PRE) >= 0 ? PRE.name : (modified() ? PRE.name + " 2" : "");
+  var f = el("form"), i = el("input"), s = el("button", "btn", L.ui.save); i.maxLength = 40; i.placeholder = L.ui.saveAs; i.setAttribute("aria-label", L.ui.saveAs); i.value = USER.some(function(u){ return samePreset(u, PRE); }) ? PRE.name : (modified() ? PRE.name + " 2" : "");
   s.type = "submit"; f.appendChild(i); f.appendChild(s); f.onsubmit = function(e){ e.preventDefault(); if(i.value.trim()){ savePreset(i.value); menu(false); } }; m.appendChild(f);
 }
-function menu(on){ if(on) buildMenu(); $("menu").hidden = !on; $("pname").setAttribute("aria-expanded", on); }
+function menu(on){ if(on){ buildMenu(); if(be) be.emitEvent("kx_list", {}); } $("menu").hidden = !on; $("pname").setAttribute("aria-expanded", on); }
 
 /* ---- guía ---- */
 function buildGuide(){
@@ -1221,9 +1236,9 @@ var veilFrom = null;
 function veil(id, on){ var v = $(id); if(on) veilFrom = document.activeElement; v.hidden = !on; if(on){ var f = v.querySelector("textarea,button"); if(f) f.focus(); } else if(veilFrom && veilFrom.focus) veilFrom.focus({ preventScroll:true }); }
 
 /* ============================================================================================ sonido y dibujo */
-var SR = 48000, SOUND = null, WAVE = null, dirty = true, dirtyAt = 0, cost = 0, COLSN = 700, ZOOM_MS = 30;
+var SR = 48000, SOUND = null, WAVE = null, dirty = true, dirtyAt = 0, cost = 0, calm = 0, workedAt = 0, COLSN = 700, ZOOM_MS = 30;
 /* algo cambió: en el próximo cuadro se actualiza la pantalla y se calcula el kick de nuevo (soft: solo la pantalla) */
-function changed(soft){ refresh(); save(); if(AU.out) AU.out.gain.setTargetAtTime(Math.pow(10, V.level / 20), AU.ctx.currentTime, .01); if(!soft){ dirty = true; dirtyAt = performance.now(); } if(hov && !sayT) help(); wake(); }
+function changed(soft){ refresh(); save(); if(AU.out) AU.out.gain.setTargetAtTime(Math.pow(10, V.level / 20), AU.ctx.currentTime, .01); if(!soft){ dirty = true; dirtyAt = performance.now(); calm = 0; } if(hov && !sayT) help(); wake(); }
 function work(){
   var t0 = performance.now(); dirty = false;
   SOUND = K.render(V, SR); AU.buf = null; WAVE = makeWave(SOUND); draw(); cost = performance.now() - t0;
@@ -1320,7 +1335,7 @@ function meter(now, dt){
 function level(pk, now){ if(!(pk > 0)) return; var db = 20 * Math.log10(pk); if(db > PL.lv) PL.lv = db; if(db >= PL.hold){ PL.hold = db; PL.holdAt = now; } }
 function frame(now){
   raf = 0; var dt = lastFrame ? Math.min(100, now - lastFrame) : 16; lastFrame = now;
-  if(dirty && !(cost > 40 && now - dirtyAt < 90)) work();                /* un kick muy largo se recalcula recién al parar de mover */
+  if(dirty && now - workedAt >= calm && !(cost > 40 && now - dirtyAt < 90)){ workedAt = now; work(); }   /* un kick muy largo se recalcula recién al parar de mover */
   listen(now);
   var on = PL.t >= 0 && WAVE && PL.t < WAVE.ms;
   PL.act = on ? Math.min(1, PL.act + dt / 60) : Math.max(0, PL.act - dt / 450); PL.flash = Math.max(0, PL.flash - dt / 260);
@@ -1350,8 +1365,9 @@ function hit(at){
   if(AU.voice){ AU.voice.g.gain.setValueAtTime(1, at); AU.voice.g.gain.linearRampToValueAtTime(0, at + .005); AU.voice.s.stop(at + .01); }
   s.start(at); AU.voice = { s:s, g:g }; AU.hits.push(at); if(AU.hits.length > 40) AU.hits.shift(); wake();
 }
-function play(){ if(IN_PLUGIN) be.emitEvent("kx_trig", {}); else { var c = audio(); if(c) hit(c.currentTime + .005); } }
-function audition(){ if(!AU.loop) play(); }
+function play(){ if(IN_PLUGIN){ if(be) be.emitEvent("kx_trig", {}); } else { var c = audio(); if(c) hit(c.currentTime + .005); } }
+/* escuchar lo que acaba de cambiar (un preset, la key, A/B) */
+function audition(){ if(IN_PLUGIN){ if(be) be.emitEvent("kx_hear", {}); } else if(!AU.loop) play(); }
 function loop(on){
   clearInterval(AU.loop); AU.loop = 0; $("loop").classList.toggle("on", on); $("loop").setAttribute("aria-pressed", on);
   if(!on) return;
@@ -1361,6 +1377,7 @@ function loop(on){
 }
 /* dónde va lo que se está escuchando y su pico */
 function listen(now){
+  if(IN_PLUGIN){ PL.t = HOST.t < 0 ? -1 : HOST.t + Math.max(0, now - HOST.at); PL.busy = HOST.t >= 0 && now - HOST.at < 200; return; }   /* entre un aviso del plugin y el siguiente, sigue solo */
   if(!AU.ctx) return;
   var t = AU.ctx.currentTime - (AU.ctx.outputLatency || 0), h = -1; AU.hits.forEach(function(x){ if(x <= t) h = x; });
   PL.t = h < 0 ? -1 : (t - h) * 1000; if(h !== PL.hit){ PL.hit = h; PL.flash = 1; }
@@ -1390,10 +1407,10 @@ function fit(){
   r = m.getBoundingClientRect(); if(r.bottom > innerHeight) b.zoom = z * innerHeight / r.bottom;      /* con escalas chicas, los renglones redondean para arriba */
   draw();
 }
-function setLang(k){ LANG = k; L = TXT[k]; menu(false); build(); refresh(); save(); fit(); }
-/* en la página, lo que estabas haciendo queda guardado en el navegador */
+function setLang(k){ LANG = k; L = TXT[k]; menu(false); build(); refresh(); save(); fit(); if(IN_PLUGIN) try{ localStorage.setItem("kick-explorer", JSON.stringify({ lang:k })); }catch(e){} }
+/* en la página, lo que estabas haciendo queda guardado en el navegador; en el plugin, con el proyecto (y el idioma, para todos) */
 var saveT = 0;
-function save(){ if(IN_PLUGIN) return; clearTimeout(saveT); saveT = setTimeout(function(){ try{ localStorage.setItem("kick-explorer", JSON.stringify({ v:V, lock:Object.keys(LOCK), pre:PRE.name, user:USER, lang:LANG, bpm:BPM })); }catch(e){} }, 250); }
+function save(){ if(IN_PLUGIN){ push(); return; } clearTimeout(saveT); saveT = setTimeout(function(){ try{ localStorage.setItem("kick-explorer", JSON.stringify({ v:V, lock:Object.keys(LOCK), pre:PRE.name, user:USER, lang:LANG, bpm:BPM })); }catch(e){} }, 250); }
 function load(){
   var o = null; try{ o = JSON.parse(localStorage.getItem("kick-explorer")); }catch(e){}
   var nl = (navigator.language || "en").slice(0, 2); LANG = o && TXT[o.lang] ? o.lang : (TXT[nl] ? nl : "en"); L = TXT[LANG];
@@ -1430,10 +1447,73 @@ document.addEventListener("keydown", function(e){
   if(typing) return;
   if((e.ctrlKey || e.metaKey) && k === "z"){ e.preventDefault(); if(e.shiftKey) redo(); else undo(); }
   else if((e.ctrlKey || e.metaKey) && k === "y"){ e.preventDefault(); redo(); }
-  else if(e.key === " " && !IN_PLUGIN && e.target.tagName !== "BUTTON"){ e.preventDefault(); play(); }
+  else if(e.key === " " && (!IN_PLUGIN || HOST.alone) && e.target.tagName !== "BUTTON"){ e.preventDefault(); play(); }
 });
 addEventListener("resize", fit);
+
+/* ============================================================================================ el puente con el plugin
+   En el plugin la verdad son los parámetros del DAW; la página los muestra y los mueve. De la página al plugin:
+     kx_ready                      la página está lista: el plugin contesta con kx_state
+     kx_set {vals}                 lo que movió la interfaz: solo lo que cambió, en las unidades de cada perilla
+     kx_grab {id}, kx_drop {id}    empieza y termina un arrastre: para el DAW es un solo gesto
+     kx_trig                       el botón Kick. Toca por el parámetro "Play", así se puede asignar a un pad
+     kx_hear                       tocar lo que acaba de cambiar (con el tema sonando no toca: se escucha en el próximo golpe)
+     kx_ui {ui, name}              lo que se guarda con el proyecto además de las perillas: preset, candados y la otra versión del A/B
+     kx_list, kx_save {name, text}, kx_del {file}    los presets propios: archivos en Documentos/Kick Explorer/Presets
+     kx_strip {...}                los textos de la franja de abajo, que no es parte de la página
+     kx_log                        un error, para ui.log
+   Del plugin a la página:
+     kx_state {vals, ui, user, bpm, rate, hits, alone}    todo: al abrir y cuando el DAW carga un estado
+     kx_params {vals}              lo que movió el DAW. No pasa por los candados ni por deshacer
+     kx_play {t, pk, hits}         por dónde va el golpe (en ms), el pico de salida y cuántos golpes hubo
+     kx_host {bpm, rate}           el tempo y la frecuencia del proyecto
+     kx_user {list, saved}         los presets propios; saved: si se pudo guardar el último
+     kx_wav {ok, name}, kx_hint {k}    se guardó un WAV; el mouse está sobre un botón de la franja */
+var SENT = {}, READY = false, UI_SENT = "", USER_TXT = "", HOST = { t:-1, at:0, alone:false };
+function uiText(){
+  function pack(p){ return { name:p.name, author:p.author, style:p.style, params:p.params }; }
+  var o = SLOT[1 - CUR].state; return JSON.stringify({ pre:pack(PRE), lock:Object.keys(LOCK), cur:CUR, other:o ? { v:o.v, pre:pack(o.pre) } : null });
+}
+function push(){
+  if(!be || !READY) return;
+  var d = {}, any = false, u = uiText();
+  IDS.forEach(function(id){ if(V[id] !== SENT[id]){ d[id] = SENT[id] = V[id]; any = true; } }); if(any) be.emitEvent("kx_set", { vals:d });
+  if(u !== UI_SENT){ UI_SENT = u; be.emitEvent("kx_ui", { ui:u, name:PRE.name }); }
+}
+function fromHost(vals){ IDS.concat("level").forEach(function(id){ if(vals[id] != null) V[id] = SENT[id] = snap(id, +vals[id]); }); }
+function hostInfo(o){
+  var r = o.rate >= 8000 && o.rate <= 48000 ? o.rate : 48000; if(r !== SR){ SR = r; dirty = true; }        /* a 96 kHz el dibujo es el mismo y cuesta el doble */
+  if(o.bpm >= 20 && o.bpm <= 400 && o.bpm !== BPM){ BPM = o.bpm; draw(); }
+  wake();
+}
+function readPresets(list){
+  var t = JSON.stringify(list); if(t === USER_TXT) return false; USER_TXT = t;
+  USER = []; list.forEach(function(f){ try{ var o = JSON.parse(f.text); if(o && o.params && typeof o.params === "object"){ if(!o.name) o.name = f.file.replace(/\.json$/i, ""); var p = cleanPreset(o); p.file = f.file; USER.push(p); } }catch(e){} });
+  return true;
+}
+function fromProject(o){
+  var u = null; try{ u = JSON.parse(o.ui); }catch(e){}
+  readPresets(o.user || []); PRE = FACTORY[0]; LOCK = {}; CUR = 0; SLOT = [{ hist:[], fut:[], state:null }, { hist:[], fut:[], state:null }]; lastTag = "";
+  if(u && u.pre && u.pre.params) PRE = cleanPreset(u.pre);
+  if(u && Array.isArray(u.lock)) u.lock.forEach(function(id){ if(P[id]) LOCK[id] = 1; });
+  if(u && u.cur === 1) CUR = 1;
+  if(u && u.other && u.other.v && u.other.pre && u.other.pre.params){ var v = {}; IDS.forEach(function(id){ v[id] = snap(id, u.other.v[id] != null ? +u.other.v[id] : P[id].neutral); }); SLOT[1 - CUR].state = { v:v, pre:cleanPreset(u.other.pre) }; }
+  fromHost(o.vals); UI_SENT = uiText(); HOST.alone = !!o.alone; PL.hit = o.hits; READY = true;
+  refresh(); dirty = true; dirtyAt = 0; hostInfo(o); if(hov && !sayT) help();
+}
+if(be){
+  addEventListener("error", function(e){ be.emitEvent("kx_log", (e.message || "error") + " (" + (e.lineno || 0) + ":" + (e.colno || 0) + ")"); });
+  be.addEventListener("kx_state", fromProject);
+  be.addEventListener("kx_params", function(o){ fromHost(o.vals); refresh(); dirty = true; dirtyAt = 0; calm = 120; if(hov && !sayT) help(); wake(); });
+  be.addEventListener("kx_play", function(o){ var now = performance.now(); HOST.t = o.t; HOST.at = now; level(o.pk, now); if(o.hits !== PL.hit){ PL.hit = o.hits; PL.flash = 1; } wake(); });
+  be.addEventListener("kx_host", hostInfo);
+  be.addEventListener("kx_user", function(o){ if(readPresets(o.list)){ refresh(); if(!$("menu").hidden) buildMenu(); } if(o.saved === false) say(L.m.nofile); });
+  be.addEventListener("kx_wav", function(o){ say(o.ok ? L.m.wav + o.name : L.m.nofile); });
+  be.addEventListener("kx_hint", function(o){ hov = o.k ? { dataset:o.k === "level" ? { p:"level" } : { h:o.k } } : null; if(!sayT) help(); });
+}
+
 load(); build(); refresh(); fit(); wake();
+if(be) be.emitEvent("kx_ready", {});
 </script>
 </body>
 </html>
