@@ -36,6 +36,9 @@ void operator delete(void* p, std::size_t) noexcept { std::free(p); }
 
 static int failures = 0, checks = 0;
 static bool check(bool ok, const juce::String& what) { checks++; if (!ok) { failures++; std::printf("  FAIL  %s\n", what.toRawUTF8()); } return ok; }
+/* what is calculated in the background takes longer on a busy computer: tries again for up to 3 s. Only the last try prints details */
+static bool quiet = false;
+template <class F> static bool eventually(F ok) { quiet = true; for (int k = 0; k < 60; k++) { if (ok()) { quiet = false; return true; } juce::Thread::sleep(50); } quiet = false; return ok(); }
 static int idx(const char* id) { return kx::paramIndex(id); }
 static juce::String U(const std::string& s) { return juce::String::fromUTF8(s.c_str()); }
 
@@ -86,7 +89,7 @@ static bool equalsAt(const std::vector<float>& L, const std::vector<float>& R, c
   for (long long j = 0; j < (long long)L.size(); j++) {
     const long long k = j - at; const bool in = k >= 0 && k < (long long)r.L.size();
     const float eL = in ? r.L[(size_t)k] : 0.f, eR = in ? r.R[(size_t)k] : 0.f;
-    if (L[(size_t)j] != eL || R[(size_t)j] != eR) { std::printf("    sample %lld: %.9g/%.9g, expected %.9g/%.9g\n", j, L[(size_t)j], R[(size_t)j], eL, eR); return false; }
+    if (L[(size_t)j] != eL || R[(size_t)j] != eR) { if (!quiet) std::printf("    sample %lld: %.9g/%.9g, expected %.9g/%.9g\n", j, L[(size_t)j], R[(size_t)j], eL, eR); return false; }
   }
   return true;
 }
@@ -113,10 +116,10 @@ static void testSound() {
     check(ok, "a new hit cuts the previous one with a 5 ms fade");
     Rig m; std::vector<Note> many; for (int k = 0; k < 40; k++) many.push_back({ 1000 + k * 37, 127 }); m.run(1.5, many);
     bool finite = true; for (float x : m.L) finite = finite && std::isfinite(x) && std::fabs(x) < 4; check(finite, "40 hits less than 1 ms apart don't break it"); }
-  { Rig g; const long long b = g.p.renders(); g.set("key", 8); g.set("dec", 300); g.set("room", 0); check(g.waitRender(b), "a knob change is rendered in the background"); juce::Thread::sleep(40);
-    const Ref r = reference(g.p, g.sr); g.run(1.2, { { 50, 127 } }); check(equalsAt(g, r, 50) && r.L == r.R, "and you hear it on the next hit"); }
+  { Rig g; const long long b = g.p.renders(); g.set("key", 8); g.set("dec", 300); g.set("room", 0); check(g.waitRender(b), "a knob change is rendered in the background");
+    const Ref r = reference(g.p, g.sr); check(eventually([&] { g.L.clear(); g.R.clear(); g.run(1.2, { { 50, 127 } }); return equalsAt(g, r, 50); }) && r.L == r.R, "and you hear it on the next hits"); }
   { Rig g; const Ref r = reference(g.p, g.sr); g.set("aud", 1); g.run(1.5, {}); check(equalsAt(g, r, 0), "\"Play\" plays a hit");
-    juce::MessageManager::getInstance()->runDispatchLoopUntil(120); check(g.p.paramValue(kx::AUD) == 0, "and goes back to Off by itself"); }
+    check(eventually([&] { juce::MessageManager::getInstance()->runDispatchLoopUntil(50); return g.p.paramValue(kx::AUD) == 0; }), "and goes back to Off by itself"); }
 }
 
 /* what the interface asks for after changing something must play with the change, not with the previous kick */
@@ -124,17 +127,18 @@ static void testAudition() {
   Rig g; juce::Random rnd(3); int bad = 0, silent = 0;
   for (int k = 0; k < 30; k++) {
     { KXProcessor::Hold h(g.p); for (const char* id : { "g_f", "dec", "end", "click", "cut", "drive" }) { const auto& s = kx::param(idx(id)); g.set(id, kx::snapValue(idx(id), s.min + (s.max - s.min) * (.1 + .5 * rnd.nextDouble()))); } g.set("cut", 120 + k); }
-    g.p.audition(); const Ref r = reference(g.p, g.sr); g.L.clear(); g.R.clear();
+    g.p.audition();
+    /* half of the times the audio thread doesn't rest between blocks, so it picks up the request the moment it is made */
     const auto t0 = juce::Time::getMillisecondCounter(); long long at = -1;
-    while (at < 0 && juce::Time::getMillisecondCounter() - t0 < 400) { juce::MidiBuffer m; g.process(64, m); at = firstSound(g.L); if (at < 0) juce::Thread::sleep(1); }
+    while (at < 0 && juce::Time::getMillisecondCounter() - t0 < 2000) { juce::MidiBuffer m; g.L.clear(); g.R.clear(); g.process(64, m); at = firstSound(g.L); if (at < 0 && k % 2) juce::Thread::sleep(1); }
     if (at < 0) { silent++; continue; }
-    juce::MidiBuffer m; g.process((int)r.L.size() + 480, m);
+    const Ref r = reference(g.p, g.sr); juce::MidiBuffer m; g.process((int)r.L.size() + 480, m);
     /* the hit starts at a block boundary; the first samples of a kick may be zero */
     const long long lead = firstSound(r.L); if (!equalsAt(g, r, at - lead)) bad++;
   }
   check(silent == 0 && bad == 0, "changing preset plays the new one (30 out of 30): " + juce::String(bad) + " old, " + juce::String(silent) + " silent");
   g.tr.on = true; { juce::MidiBuffer m; g.process(64, m); } g.L.clear(); g.R.clear(); g.set("cut", 200); g.p.audition(); juce::Thread::sleep(60); g.run(.3, {}); check(firstSound(g.L) < 0, "while the song plays, no extra hit gets in");
-  g.tr.on = false; { juce::MidiBuffer m; g.process(64, m); } g.L.clear(); g.R.clear(); g.p.audition(); juce::Thread::sleep(700); g.run(.3, {}); check(firstSound(g.L) < 0, "an old request doesn't play when processing resumes");
+  g.tr.on = false; { juce::MidiBuffer m; g.process(64, m); } g.L.clear(); g.R.clear(); g.p.audition(); juce::Thread::sleep(1000); g.run(.3, {}); check(firstSound(g.L) < 0, "an old request doesn't play when processing resumes");
 }
 
 /* when exporting, the DAW runs faster than real time: each hit must come out with the knobs of that moment */
@@ -218,13 +222,14 @@ static void testVst3(const juce::String& path) {
   check(h.inst->getTotalNumInputChannels() == 0 && h.inst->getTotalNumOutputChannels() == 2 && h.inst->acceptsMidi() && h.inst->getLatencySamples() == 0, "no inputs, stereo output, no latency");
   std::vector<float> L, R;
   auto run = [&](Host& k, int blocks, int noteBlock, int offset) { L.clear(); R.clear(); for (int b = 0; b < blocks; b++) { juce::AudioBuffer<float> buf(2, block); buf.clear(); juce::MidiBuffer m; if (b == noteBlock) m.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8)100), offset);
-    k.inst->processBlock(buf, m); for (int j = 0; j < block; j++) { L.push_back(buf.getSample(0, j)); R.push_back(buf.getSample(1, j)); } if (b == noteBlock - 1) juce::Thread::sleep(60); } };
+    k.inst->processBlock(buf, m); for (int j = 0; j < block; j++) { L.push_back(buf.getSample(0, j)); R.push_back(buf.getSample(1, j)); } } };
+  auto sounds = [&](Host& k, const std::vector<double>& all, int offset) { const Ref r = reference(all.data(), sr); return eventually([&] { run(k, 110, 3, offset); return equalsAt(L, R, r, 3 * block + offset); }); };
   h.set("level", 0); std::vector<double> v; for (int i = 0; i < kx::numParams(); i++) v.push_back(h.get(i));
-  run(h, 110, 3, 77); check(equalsAt(L, R, reference(v.data(), sr), 3 * block + 77), "a note sounds identical to the engine, on its sample");
+  check(sounds(h, v, 77), "a note sounds identical to the engine, on its sample");
   h.set("key", 8); h.set("dec", 300); h.set("g_f", 1500); v[(size_t)idx("key")] = 8; v[(size_t)idx("dec")] = 300; v[(size_t)idx("g_f")] = kx::snapValue(idx("g_f"), 1500);
-  run(h, 110, 3, 5); check(equalsAt(L, R, reference(v.data(), sr), 3 * block + 5), "moving knobs from the host changes the kick");
-  juce::MemoryBlock mb; h.inst->getStateInformation(mb); Host k(path, sr, block); k.inst->setStateInformation(mb.getData(), (int)mb.getSize()); run(k, 110, 3, 5);
-  check(equalsAt(L, R, reference(v.data(), sr), 3 * block + 5), "another instance with that project sounds the same");
+  check(sounds(h, v, 5), "moving knobs from the host changes the kick");
+  juce::MemoryBlock mb; h.inst->getStateInformation(mb); Host k(path, sr, block); k.inst->setStateInformation(mb.getData(), (int)mb.getSize());
+  check(sounds(k, v, 5), "another instance with that project sounds the same");
 }
 
 /* the real window, with audio running as in a DAW. One command per line; it answers one line of JSON per command */

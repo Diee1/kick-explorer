@@ -201,8 +201,9 @@ void KXProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffe
   const float aud = (float)paramValue(kx::AUD);
   if (aud > .5f && prevAud <= .5f) { noteOn(); audOff.store(true); }
   prevAud = aud;
-  /* what the interface asked for. If the host wasn't processing, an old request doesn't suddenly play when it comes back */
-  if (auto at = playAt.exchange(0)) if (juce::Time::getMillisecondCounter() - at < 500) noteOn();
+  /* what the interface asked for. If the host wasn't processing, an old request doesn't suddenly play when it comes back.
+     The + 1: the time of the request can be one millisecond ahead (the "| 1u" in run()) */
+  if (auto at = playAt.exchange(0)) if (juce::Time::getMillisecondCounter() + 1u - at < 500) noteOn();
   for (const auto meta : midi) {
     if (!meta.getMessage().isNoteOn()) continue;
     const int t = juce::jlimit(0, n, meta.samplePosition);

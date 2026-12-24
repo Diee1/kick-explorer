@@ -3,11 +3,12 @@ add_executable(kx_test kx_test.cpp)
 target_link_libraries(kx_test PRIVATE kx_engine)
 add_test(NAME engine COMMAND kx_test ${CMAKE_CURRENT_SOURCE_DIR}/param_ids.txt ${CMAKE_CURRENT_SOURCE_DIR}/sound.txt)
 
-# what needs Node: the page sounds the same as the engine, the presets are fine, and the interface in a browser without a window
+# what needs Node: the page sounds the same as the engine, the presets and the docs are fine, and the interface in a browser without a window
 find_program(NODE_EXE node HINTS "$ENV{ProgramFiles}/nodejs")
 if(NODE_EXE)
   add_test(NAME page COMMAND ${NODE_EXE} ${CMAKE_CURRENT_SOURCE_DIR}/check_js.js $<TARGET_FILE:kx_test>)
   add_test(NAME presets COMMAND ${NODE_EXE} ${CMAKE_SOURCE_DIR}/tools/presets.js --check)
+  add_test(NAME docs COMMAND ${NODE_EXE} ${CMAKE_SOURCE_DIR}/tools/knobs.js --check)
   add_test(NAME interface COMMAND ${NODE_EXE} ${CMAKE_CURRENT_SOURCE_DIR}/ui_test.js)
   set_tests_properties(interface PROPERTIES SKIP_RETURN_CODE 2)   # skipped without Edge or Chrome
 endif()

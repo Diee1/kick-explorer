@@ -73,7 +73,7 @@ https://developer.microsoft.com/microsoft-edge/webview2
 
 Si tu DAW no encuentra el plugin, puede que Windows 11 lo esté bloqueando porque
 no tiene firma: fijate en Seguridad de Windows > Control de aplicaciones y
-navegador > Control inteligente de aplicaciones.
+navegador > Control inteligente de aplicaciones (Smart App Control).
 
 
 PORTUGUÊS
@@ -93,7 +93,8 @@ https://developer.microsoft.com/microsoft-edge/webview2
 
 Se o seu DAW não encontrar o plugin, pode ser que o Windows 11 esteja bloqueando
 porque ele não tem assinatura: veja em Segurança do Windows > Controle de
-aplicativos e do navegador > Controle Inteligente de Aplicativos.
+aplicativos e do navegador > Controle inteligente de aplicativos (Smart App
+Control).
 
 
 Free software under the AGPL-3.0 (LICENSE.txt). The source code of this version

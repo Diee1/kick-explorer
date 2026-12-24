@@ -2,6 +2,8 @@
    a browser without a window) and vst3_test.js (the page inside the plugin). */
 "use strict";
 const fs = require("fs"), path = require("path"), sleep = ms => new Promise(r => setTimeout(r, ms));
+/* waits for something to come true, for up to 8 s, and returns it: a busy computer takes longer than a fixed wait allows for */
+async function until(f){ let r; for(const end = Date.now() + 8000;;){ try{ r = await f(); }catch(e){ r = false; } if(r || Date.now() > end) return r; await sleep(40); } }
 
 /* the address of the page open on that port (waits for it to show up) */
 async function find(port){
@@ -17,6 +19,7 @@ async function connect(url, name, shots){
   await send("Runtime.enable"); await send("Page.enable");
   const T = { name, errors, send, end:() => ws.close(),
     loaded: async () => { for(let i = 0; i < 200; i++){ const r = await send("Runtime.evaluate", { expression:'document.readyState === "complete" && typeof WAVE === "object" && !!WAVE', returnByValue:true }); if(r.result.value) return; await sleep(50); } throw new Error(name + ": the page didn't load"); },
+    reload: async () => { await T.js("window.OLD_PAGE = true"); await send("Page.reload"); await until(() => T.js("return !window.OLD_PAGE")); await T.loaded(); },
     js: async code => { const r = await send("Runtime.evaluate", { expression:`(function(){ ${code} })()`, returnByValue:true, awaitPromise:true }); if(r.exceptionDetails) throw new Error(name + ": " + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; },
     mouse: (type, x, y, o) => send("Input.dispatchMouseEvent", Object.assign({ type, x, y, button:type === "mouseMoved" && !(o && o.held) ? "none" : "left", buttons:o && o.held ? 1 : 0, clickCount:1 }, o && o.extra)),
     rect: sel => T.js(`var e = document.querySelector(${JSON.stringify(sel)}); if(!e) return null; var r = e.getBoundingClientRect(); return { x:r.left + r.width / 2, y:r.top + r.height / 2, l:r.left, w:r.width, t:r.top, h:r.height };`),
@@ -32,4 +35,4 @@ async function connect(url, name, shots){
 /* counts what is checked and prints only what fails */
 const score = { count:0, fails:0 };
 function check(ok, what, extra){ score.count++; if(!ok){ score.fails++; console.log("  FAIL  " + what + (extra != null ? "  → " + (typeof extra === "string" ? extra : JSON.stringify(extra)) : "")); } return ok; }
-module.exports = { sleep, find, connect, check, score };
+module.exports = { sleep, until, find, connect, check, score };

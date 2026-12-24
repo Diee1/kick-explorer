@@ -132,7 +132,7 @@ async function locks(){
   /* your own presets, and everything still there after a reload */
   await T.js(`put("dec", 321)`); check(await T.js("return modified()"), "moving something marks it as modified"); await T.click("#pname"); await T.shot("menu"); await T.click(".menu input"); await T.send("Input.dispatchKeyEvent", { type:"rawKeyDown", key:"a", code:"KeyA", windowsVirtualKeyCode:65, modifiers:2, commands:["selectAll"] }); await T.type("Mi kick"); await T.key("Enter", "Enter", 0, "\r");
   check(await T.js(`return USER.length === 1 && PRE.name === "Mi kick" && !modified() && $("menu").hidden`), "saving a preset", await T.js(`return [USER.length, PRE.name, modified(), $("menu").hidden]`));
-  await T.js(`lockIds(["hp"], true)`); await sleep(400); const s1 = await snap(); await T.send("Page.reload"); await sleep(200); await T.loaded(); check(await snap() === s1 && await T.js(`return USER.length === 1 && PRE.name === "Mi kick" && LOCK.hp === 1`), "after a reload everything is the same");
+  await T.js(`lockIds(["hp"], true)`); await sleep(400); const s1 = await snap(); await T.reload(); check(await snap() === s1 && await T.js(`return USER.length === 1 && PRE.name === "Mi kick" && LOCK.hp === 1`), "after a reload everything is the same");
   check(await T.js(`var p = JSON.parse(recipeText()); return p.kickexplorer === 1 && p.name === "Mi kick" && p.params.dec === 321 && p.params.g_on === 1 && !("level" in p.params) && !("mon" in p.params)`), "the copied recipe");
   check(!T.errors.length, "no JavaScript errors", T.errors); await T.close();
 }
@@ -201,11 +201,11 @@ async function plugin(){
   await T.js(`IN("kx_user", { list:FILES, saved:false })`); check((await T.js(`return $("help").textContent`)).includes("No se pudo guardar"), "if the disk refuses, it says so");
   /* closing and opening the window again: with the last things that were sent, it comes back the same */
   await T.js(`OUT = []; lockIds(["hp"], true); put("hold", 55); abGo(0); put("hold", 66); abGo(1);`); o = (await out("kx_ui")).at(-1)[1]; const st = await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name, SLOT[1 - CUR].state.v])");
-  await T.send("Page.addScriptToEvaluateOnNewDocument", { source:`PROJECT = ${JSON.stringify({ vals:JSON.parse(st)[0], ui:o.ui, user:[], bpm:0, rate:48000, hits:0, alone:true })};` }); await T.send("Page.reload"); await sleep(200); await T.loaded(); await sleep(100);
+  await T.send("Page.addScriptToEvaluateOnNewDocument", { source:`PROJECT = ${JSON.stringify({ vals:JSON.parse(st)[0], ui:o.ui, user:[], bpm:0, rate:48000, hits:0, alone:true })};` }); await T.reload(); await sleep(100);
   check(await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name, SLOT[1 - CUR].state.v])") === st, "after reopening the window everything is the same", [st.slice(0, 200), await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name]).slice(0, 200)")]); check(await T.js("return BPM") === 130, "without a tempo from the host, 130");
   await out(); await T.js("document.activeElement.blur()"); await T.key(" ", "Space"); check((await out("kx_trig")).length === 1, "on its own (no DAW), the space bar plays"); await T.js("IN('kx_state', Object.assign({}, PROJECT, { alone:false }))"); await T.key(" ", "Space"); check((await out("kx_trig")).length === 0, "in a DAW it doesn't: it belongs to the DAW");
   await T.js(`IN("kx_state", { vals:K.factory(), ui:"", user:[], bpm:0, rate:0, hits:0 })`); check(await T.js(`return PRE === FACTORY[0] && !modified() && !Object.keys(LOCK).length && CUR === 0`), "a project without interface data starts clean");
-  await T.js(`Array.from(document.querySelectorAll("#lang button")).find(function(b){ return b.textContent === "PT"; }).click()`); check((await out("kx_strip")).at(-1)[1].drag === "Arraste o kick para a sua DAW", "changing the language changes the strip"); await T.send("Page.reload"); await sleep(200); await T.loaded(); check(await T.js("return LANG") === "pt", "and it stays for the next time");
+  await T.js(`Array.from(document.querySelectorAll("#lang button")).find(function(b){ return b.textContent === "PT"; }).click()`); check((await out("kx_strip")).at(-1)[1].drag === "Arraste o kick para a sua DAW", "changing the language changes the strip"); await T.reload(); check(await T.js("return LANG") === "pt", "and it stays for the next time");
   check(!T.errors.length, "no JavaScript errors", T.errors); await T.close();
 }
 
