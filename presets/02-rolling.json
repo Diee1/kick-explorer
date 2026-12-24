@@ -1,0 +1,17 @@
+{
+  "kickexplorer": 1,
+  "name": "Rolling",
+  "author": "Diee",
+  "style": "Techno",
+  "params": {
+    "end": 49, "start": 268, "t1": 31.9, "t2": 47, "mix": 34, "trans": 0, "phase": 19, "att": 26,
+    "hold": 0, "dec": 400, "curve": 2.4, "click": 7.5, "cdur": 24, "ctone": 760, "cq": 1.46, "drive": 2.1,
+    "dtype": 1, "asym": 0, "hp": 10, "lp": 20000, "cflt": 0, "nhp": 200, "nlp": 1000, "plev": 13,
+    "pdur": 14, "tlev": -60, "tfreq": 500, "tdur": 8, "tsq": 100, "tsw": 1, "grit": 100, "gdrive": 0,
+    "room": 2, "rtime": 600, "rsize": 150, "rtone": 16000, "cut": 330, "ton": 0, "rtune": 0, "g_lev": 4,
+    "g_f": 1007, "g_n": 4, "g_spr": 1.6, "g_tilt": -25, "g_dec": 9, "g_damp": 1, "g_noise": 30, "g_q": 8,
+    "g_bend": 4, "g_bt": 2, "g_att": 0.1, "g_sat": 0, "g_tune": 1, "g_pre": 0, "cl_lev": -60, "cl_from": 60,
+    "cl_xf": 30, "cl_hold": 120, "cl_dec": 300, "cl_curve": 2, "cl_hp": 10, "cl_sat": 0, "m_clip": 1.6, "m_ctype": 1,
+    "g_on": 1, "c_on": 1, "p_on": 1, "s_on": 1, "f_on": 1, "r_on": 1, "cl_on": 1, "m_on": 1
+  }
+}
