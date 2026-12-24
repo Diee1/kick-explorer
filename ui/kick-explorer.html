@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kick Explorer</title>
-<!-- Kick Explorer: the web page and the plugin's interface are this same file. Opened in a browser it makes its own sound (Web
+<!-- Kick Explorer. Copyright (C) 2026 Diee_1. SPDX-License-Identifier: AGPL-3.0-only. https://github.com/Diee1/kick-explorer
+
+     The web page and the plugin's interface are this same file. Opened in a browser it makes its own sound (Web
      Audio); inside the plugin (window.__JUCE__) the C++ makes the sound and the page shows and moves the knobs.
        1. KX_SYNTH: the synthesizer in JavaScript, an exact copy of engine/KXSynth.cpp (tests/check_js.js compares them).
        2. TXT: all the texts, in English, Spanish and Portuguese.
@@ -1410,7 +1412,9 @@ function fit(){
 function setLang(k){ LANG = k; L = TXT[k]; menu(false); build(); refresh(); save(); fit(); if(IN_PLUGIN) try{ localStorage.setItem("kick-explorer", JSON.stringify({ lang:k })); }catch(e){} }
 /* on the web page, the browser keeps what you were doing; in the plugin, the project does (and the language is kept for all of them) */
 var saveT = 0;
-function save(){ if(IN_PLUGIN){ push(); return; } clearTimeout(saveT); saveT = setTimeout(function(){ try{ localStorage.setItem("kick-explorer", JSON.stringify({ v:V, lock:Object.keys(LOCK), pre:PRE.name, user:USER, lang:LANG, bpm:BPM })); }catch(e){} }, 250); }
+function store(){ clearTimeout(saveT); saveT = 0; try{ localStorage.setItem("kick-explorer", JSON.stringify({ v:V, lock:Object.keys(LOCK), pre:PRE.name, user:USER, lang:LANG, bpm:BPM })); }catch(e){} }
+function save(){ if(IN_PLUGIN){ push(); return; } clearTimeout(saveT); saveT = setTimeout(store, 250); }
+addEventListener("pagehide", function(){ if(saveT) store(); });      /* closing the page right after a change doesn't lose it */
 function load(){
   var o = null; try{ o = JSON.parse(localStorage.getItem("kick-explorer")); }catch(e){}
   var nl = (navigator.language || "en").slice(0, 2); LANG = o && TXT[o.lang] ? o.lang : (TXT[nl] ? nl : "en"); L = TXT[LANG];

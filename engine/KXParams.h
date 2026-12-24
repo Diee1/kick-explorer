@@ -1,3 +1,4 @@
+/* Kick Explorer. Copyright (C) 2026 Diee_1. SPDX-License-Identifier: AGPL-3.0-only */
 /* The parameter table the host sees (FL Studio, Ableton...), without JUCE. Names and texts for the host are in English; the
    interface (ui/kick-explorer.html) has its own in each language.
 

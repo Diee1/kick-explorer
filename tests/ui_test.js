@@ -8,7 +8,7 @@
      - inside the plugin (with a fake one): what it sends, what it receives and what is saved with the project
    Needs Node 22 or newer (WebSocket included). */
 "use strict";
-const fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process"), { sleep, find, connect, check, score } = require("./cdp.js");
+const fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process"), { sleep, until, find, connect, check, score } = require("./cdp.js");
 const args = process.argv.slice(2), si = args.indexOf("--shots"), SHOTS = si >= 0 ? args.splice(si, 2)[1] : null;
 const EXE = args[0] || ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "/usr/bin/google-chrome", "/usr/bin/microsoft-edge", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find(f => fs.existsSync(f));
@@ -86,7 +86,7 @@ async function knobs(){
   await T.click(row("t2") + " .val"); await T.type("hello"); await T.key("Enter"); check(await get("t2") === 88, "a text that isn't a number changes nothing");
   const r = await T.rect(row("t2")); await T.mouse("mousePressed", r.l + 20, r.y); await T.mouse("mouseReleased", r.l + 20, r.y); await T.mouse("mousePressed", r.l + 20, r.y, { extra:{ clickCount:2 } }); await T.mouse("mouseReleased", r.l + 20, r.y, { extra:{ clickCount:2 } });
   check(await get("t2") === 47, "double click goes back to the preset", await get("t2"));
-  await T.send("Input.dispatchMouseEvent", { type:"mouseWheel", x:r.l + 20, y:r.y, deltaX:0, deltaY:-100 }); await sleep(80); check(await get("t2") > 47, "the wheel turns it up", await get("t2"));
+  await T.send("Input.dispatchMouseEvent", { type:"mouseWheel", x:r.l + 20, y:r.y, deltaX:0, deltaY:-100 }); check(await until(async () => await get("t2") > 47), "the wheel turns it up", await get("t2"));
   /* with a key, the start pitch is typed in real Hz and the end note is set by the key */
   await T.click(row("start") + " .val"); await T.type("300"); await T.key("Enter"); const st = await T.js(`return V.start * K.ratio(V)`); check(Math.abs(st - 300) < 1, "the start pitch you type is the one you hear", st);
   await T.drag(row("end"), 50); check(await get("end") === 49, "with a key, the end note can't be dragged");
@@ -103,8 +103,8 @@ async function knobs(){
   await T.click(".zone:has(.row[data-p=cl_lev]) .sw"); check(await get("cl_on") === 1 && await get("cl_lev") === -8, "turning the tail on"); await T.click('.row[data-p="cflt"] .opts button:nth-child(2)');
   check(await T.js(`return !!document.querySelector('${row("nhp")}').offsetParent && !document.querySelector('${row("ctone")}').offsetParent`), "the click's filter shows its two knobs");
   /* listening to one layer */
-  await T.click(".listen button:nth-of-type(2)"); check(await get("mon") === 1, "listening to the knock only"); await sleep(200);
-  check(await T.js(`return SOUND.L.length < SOUND.full && Math.abs(WAVE.ms - K.render(Object.assign({}, V, { mon:0 }), SR).L.length / SR * 1000) < 1e-6`), "and the wave keeps the scale of the whole kick"); await T.shot("solo"); await T.click(".listen button:nth-of-type(2)"); check(await get("mon") === 0, "another click goes back to everything");
+  await T.click(".listen button:nth-of-type(2)"); check(await get("mon") === 1, "listening to the knock only");
+  check(await until(() => T.js(`return SOUND.L.length < SOUND.full && Math.abs(WAVE.ms - K.render(Object.assign({}, V, { mon:0 }), SR).L.length / SR * 1000) < 1e-6`)), "and the wave keeps the scale of the whole kick"); await T.shot("solo"); await T.click(".listen button:nth-of-type(2)"); check(await get("mon") === 0, "another click goes back to everything");
   check(!T.errors.length, "no JavaScript errors", T.errors); await T.close();
 }
 
@@ -132,7 +132,8 @@ async function locks(){
   /* your own presets, and everything still there after a reload */
   await T.js(`put("dec", 321)`); check(await T.js("return modified()"), "moving something marks it as modified"); await T.click("#pname"); await T.shot("menu"); await T.click(".menu input"); await T.send("Input.dispatchKeyEvent", { type:"rawKeyDown", key:"a", code:"KeyA", windowsVirtualKeyCode:65, modifiers:2, commands:["selectAll"] }); await T.type("Mi kick"); await T.key("Enter", "Enter", 0, "\r");
   check(await T.js(`return USER.length === 1 && PRE.name === "Mi kick" && !modified() && $("menu").hidden`), "saving a preset", await T.js(`return [USER.length, PRE.name, modified(), $("menu").hidden]`));
-  await T.js(`lockIds(["hp"], true)`); await sleep(400); const s1 = await snap(); await T.reload(); check(await snap() === s1 && await T.js(`return USER.length === 1 && PRE.name === "Mi kick" && LOCK.hp === 1`), "after a reload everything is the same");
+  await T.js(`lockIds(["hp"], true)`); const s1 = await snap(); await T.reload();   /* right after the last change: closing the page quickly must not lose it */
+  check(await snap() === s1 && await T.js(`return USER.length === 1 && PRE.name === "Mi kick" && LOCK.hp === 1`), "after a reload everything is the same");
   check(await T.js(`var p = JSON.parse(recipeText()); return p.kickexplorer === 1 && p.name === "Mi kick" && p.params.dec === 321 && p.params.g_on === 1 && !("level" in p.params) && !("mon" in p.params)`), "the copied recipe");
   check(!T.errors.length, "no JavaScript errors", T.errors); await T.close();
 }
@@ -155,7 +156,7 @@ async function truth(){
   /* sound in the page: the hit and the loop reach the output */
   await T.js(`V = K.factory(); V.level = -9.8; changed();`); await T.click("#play"); let a; for(let i = 0; i < 80; i++){ a = await T.js(`return { t:PL.t, h:PL.hold, st:AU.ctx && AU.ctx.state, sr:SR, cost:cost }`); if(a.h > -14) break; await sleep(50); }
   check(a.st === "running" && a.h > -14 && a.h < -9, "playing makes sound, with the peak in its place", a); await T.shot("playing");
-  await T.click("#loop"); await sleep(1200); const hits = await T.js(`return AU.hits.slice(-3)`); check(hits.length === 3 && Math.abs(hits[2] - hits[1] - 60 / 130) < 1e-6, "the loop plays one per beat", hits); await T.click("#loop"); console.log(`  rendering and drawing the factory kick: ${a.cost.toFixed(0)} ms`);
+  await T.click("#loop"); const hits = await until(() => T.js(`return AU.hits.length > 2 && AU.hits.slice(-3)`)) || []; check(hits.length === 3 && Math.abs(hits[2] - hits[1] - 60 / 130) < 1e-6, "the loop plays one per beat", hits); await T.click("#loop"); console.log(`  rendering and drawing the factory kick: ${a.cost.toFixed(0)} ms`);
   const wav = await T.js(`var o = K.render(V, 48000), b = new DataView(wav24(o, 48000)), n = o.L.length, bad = 0; for(var i = 0; i < n; i += 97){ var k = 44 + i * 6, q = b.getUint8(k) | b.getUint8(k + 1) << 8 | b.getInt8(k + 2) << 16; if(Math.abs(q / 8388607 - o.L[i]) > 1e-6) bad++; } return { bad:bad, size:b.byteLength, want:44 + n * 6 }`);
   check(!wav.bad && wav.size === wav.want, "the exported WAV", wav); check(!T.errors.length, "no JavaScript errors", T.errors); await T.close();
 }
@@ -188,21 +189,21 @@ async function plugin(){
   await T.click("#next"); o = await out(); const s1 = o.findIndex(m => m[0] === "kx_set"), hear = o.findIndex(m => m[0] === "kx_hear"), ui = o.find(m => m[0] === "kx_ui"); check(s1 >= 0 && hear > s1 && !("g_f" in o[s1][1].vals) && !("key" in o[s1][1].vals) && ui && ui[1].name === "Diee Kick", "changing preset: sends the knobs (without the locked ones or the key) and then asks for it to play", o.map(m => m[0]));
   await T.click('.piano button[aria-label="Sol"]'); o = await out(); check(JSON.stringify(o.map(m => m[0])) === '["kx_set","kx_hear"]' && o[0][1].vals.key === 8, "the key too", o); await T.click("#play"); check(JSON.stringify(await out()) === '[["kx_trig",{}]]', "the Kick button");
   /* what is playing */
-  await T.js(`window.TT = setInterval(function(){ window.TM = (window.TM || 0) + 33; IN("kx_play", { t:TM, pk:.5, hits:10 }); }, 33)`); await sleep(300); const p1 = await T.js("return { t:PL.t, h:PL.hold, hit:PL.hit, act:PL.act }"); check(p1.t > 150 && p1.t < 600 && Math.abs(p1.h + 6.02) < .1 && p1.hit === 10 && p1.act > .9, "the cursor and the meter follow the plugin", p1);
-  await T.js(`clearInterval(TT); IN("kx_play", { t:-1, pk:0, hits:10 })`); await sleep(700); check(await T.js("return PL.t === -1 && PL.act === 0"), "and stop with it"); await T.js(`IN("kx_host", { bpm:140, rate:96000 })`); check(await T.js("return BPM === 140 && SR === 48000"), "the song's tempo");
+  await T.js(`window.TT = setInterval(function(){ window.TM = (window.TM || 0) + 33; IN("kx_play", { t:TM, pk:.5, hits:10 }); }, 33)`); await until(() => T.js("return PL.t > 150 && PL.act > .9")); const p1 = await T.js("return { t:PL.t, h:PL.hold, hit:PL.hit, act:PL.act }"); check(p1.t > 150 && Math.abs(p1.h + 6.02) < .1 && p1.hit === 10 && p1.act > .9, "the cursor and the meter follow the plugin", p1);
+  await T.js(`clearInterval(TT); IN("kx_play", { t:-1, pk:0, hits:10 })`); check(await until(() => T.js("return PL.t === -1 && PL.act === 0")), "and stop with it"); await T.js(`IN("kx_host", { bpm:140, rate:96000 })`); check(await T.js("return BPM === 140 && SR === 48000"), "the song's tempo");
   /* the strip at the bottom */
   await T.js(`clearTimeout(sayT); sayT = 0; IN("kx_hint", { k:"dragwav" })`); check((await T.js(`return $("help").textContent`)).startsWith("Arrastralo a una pista"), "the help line explains the strip"); await T.js(`IN("kx_hint", { k:"level" })`); check((await T.js(`return $("help").textContent`)).startsWith("Salida"), "and the level"); await T.js(`IN("kx_hint", { k:"" }); IN("kx_wav", { ok:true, name:"Diee Kick (Fm) 1234abcd.wav" })`); check((await T.js(`return $("help").textContent`)) === "Guardado: Diee Kick (Fm) 1234abcd.wav", "reports the saved WAV");
   /* your own presets: files in the format of the presets/ folder */
-  await T.js(`FILES = [{ file:"Low.json", text:JSON.stringify({ kickexplorer:1, name:"Low", author:"Ana", params:{ end:41 } }) }]; OUT = [];`); await T.click("#pname"); await sleep(60); check(await T.js(`return USER.length === 1 && USER[0].author === "Ana" && $("menu").textContent.includes("Low")`), "opening the menu reads the folder again");
-  await T.js(`put("dec", 333); savePreset("Mío"); menu(false);`); await sleep(60); o = (await out("kx_save"))[0][1]; const f = JSON.parse(o.text);
+  await T.js(`FILES = [{ file:"Low.json", text:JSON.stringify({ kickexplorer:1, name:"Low", author:"Ana", params:{ end:41 } }) }]; OUT = [];`); await T.click("#pname"); check(await until(() => T.js(`return USER.length === 1 && USER[0].author === "Ana" && $("menu").textContent.includes("Low")`)), "opening the menu reads the folder again");
+  await T.js(`put("dec", 333); savePreset("Mío"); menu(false);`); await until(() => T.js("return USER.length === 2")); o = (await out("kx_save"))[0][1]; const f = JSON.parse(o.text);
   check(o.name === "Mío" && f.kickexplorer === 1 && f.name === "Mío" && f.params.dec === 333 && !["key", "kmode", "koct", "ktgt", "mon", "level"].some(k => k in f.params) && Object.keys(f.params).length === await T.js("return IDS.length - 5"), "saving a preset sends the file", f);
-  check(await T.js(`return USER.length === 2 && !modified() && presets().filter(function(p){ return samePreset(p, PRE); }).length === 1`), "and it ends up chosen in the list"); await T.click("#pname"); await sleep(60); await T.shot("es_menu_plugin"); check(await T.js(`return document.querySelectorAll("#menu .cur").length === 1 && document.querySelector("#menu .cur").textContent.includes("Mío")`), "marked in the menu");
-  await T.js("OUT = []"); await T.click("#menu .it:last-of-type .del"); await sleep(60); check((await out("kx_del"))[0][1].file === "Mío.json" && await T.js("return USER.length") === 1, "deleting a preset"); await T.key("Escape");
+  check(await T.js(`return USER.length === 2 && !modified() && presets().filter(function(p){ return samePreset(p, PRE); }).length === 1`), "and it ends up chosen in the list"); await T.click("#pname"); await until(() => T.js(`return !!document.querySelector("#menu .cur")`)); await T.shot("es_menu_plugin"); check(await T.js(`return document.querySelectorAll("#menu .cur").length === 1 && document.querySelector("#menu .cur").textContent.includes("Mío")`), "marked in the menu");
+  await T.js("OUT = []"); await T.click("#menu .it:last-of-type .del"); await until(() => T.js("return USER.length === 1")); check((await out("kx_del"))[0][1].file === "Mío.json" && await T.js("return USER.length") === 1, "deleting a preset"); await T.key("Escape");
   await T.js(`IN("kx_user", { list:FILES, saved:false })`); check((await T.js(`return $("help").textContent`)).includes("No se pudo guardar"), "if the disk refuses, it says so");
   /* closing and opening the window again: with the last things that were sent, it comes back the same */
   await T.js(`OUT = []; lockIds(["hp"], true); put("hold", 55); abGo(0); put("hold", 66); abGo(1);`); o = (await out("kx_ui")).at(-1)[1]; const st = await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name, SLOT[1 - CUR].state.v])");
-  await T.send("Page.addScriptToEvaluateOnNewDocument", { source:`PROJECT = ${JSON.stringify({ vals:JSON.parse(st)[0], ui:o.ui, user:[], bpm:0, rate:48000, hits:0, alone:true })};` }); await T.reload(); await sleep(100);
-  check(await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name, SLOT[1 - CUR].state.v])") === st, "after reopening the window everything is the same", [st.slice(0, 200), await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name]).slice(0, 200)")]); check(await T.js("return BPM") === 130, "without a tempo from the host, 130");
+  await T.send("Page.addScriptToEvaluateOnNewDocument", { source:`PROJECT = ${JSON.stringify({ vals:JSON.parse(st)[0], ui:o.ui, user:[], bpm:0, rate:48000, hits:0, alone:true })};` }); await T.reload();
+  check(await until(async () => await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name, SLOT[1 - CUR].state.v])") === st), "after reopening the window everything is the same", [st.slice(0, 200), await T.js("return JSON.stringify([V, LOCK, CUR, PRE.name]).slice(0, 200)")]); check(await T.js("return BPM") === 130, "without a tempo from the host, 130");
   await out(); await T.js("document.activeElement.blur()"); await T.key(" ", "Space"); check((await out("kx_trig")).length === 1, "on its own (no DAW), the space bar plays"); await T.js("IN('kx_state', Object.assign({}, PROJECT, { alone:false }))"); await T.key(" ", "Space"); check((await out("kx_trig")).length === 0, "in a DAW it doesn't: it belongs to the DAW");
   await T.js(`IN("kx_state", { vals:K.factory(), ui:"", user:[], bpm:0, rate:0, hits:0 })`); check(await T.js(`return PRE === FACTORY[0] && !modified() && !Object.keys(LOCK).length && CUR === 0`), "a project without interface data starts clean");
   await T.js(`Array.from(document.querySelectorAll("#lang button")).find(function(b){ return b.textContent === "PT"; }).click()`); check((await out("kx_strip")).at(-1)[1].drag === "Arraste o kick para a sua DAW", "changing the language changes the strip"); await T.reload(); check(await T.js("return LANG") === "pt", "and it stays for the next time");

@@ -1,3 +1,4 @@
+/* Kick Explorer. Copyright (C) 2026 Diee_1. SPDX-License-Identifier: AGPL-3.0-only */
 /* The DSP blocks used by the synthesizer: seeded noise, a biquad filter and rounding. They do the same math, in the same
    order, as the JavaScript synthesizer in ui/kick-explorer.html (KX_SYNTH), because both copies must give the same kick:
      - everything in double (like JS numbers);

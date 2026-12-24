@@ -1,3 +1,4 @@
+/* Kick Explorer. Copyright (C) 2026 Diee_1. SPDX-License-Identifier: AGPL-3.0-only */
 #pragma once
 #include <juce_core/juce_core.h>
 

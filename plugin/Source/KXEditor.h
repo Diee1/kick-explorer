@@ -1,3 +1,4 @@
+/* Kick Explorer. Copyright (C) 2026 Diee_1. SPDX-License-Identifier: AGPL-3.0-only */
 #pragma once
 #include "KXProcessor.h"
 #include <juce_gui_extra/juce_gui_extra.h>

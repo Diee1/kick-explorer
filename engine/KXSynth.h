@@ -1,3 +1,4 @@
+/* Kick Explorer. Copyright (C) 2026 Diee_1. SPDX-License-Identifier: AGPL-3.0-only */
 /* ============================================================================================
    Kick Explorer: the synthesizer (namespace kx). Everything is computed, there are no samples: the same recipe always
    gives the same kick. It is written twice and both copies must give the same result (tests/check_js.js compares them):
