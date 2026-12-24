@@ -1,11 +1,11 @@
-/* La tabla de parámetros que ve el host (FL, Ableton...), sin JUCE. Los nombres y los textos del host van en inglés; la
-   interfaz (ui/kick-explorer.html) tiene los suyos en cada idioma.
+/* The parameter table the host sees (FL Studio, Ableton...), without JUCE. Names and texts for the host are in English; the
+   interface (ui/kick-explorer.html) has its own in each language.
 
-   REGLA: los IDs son fijos. Nunca se renombran, se borran ni se reordenan: un proyecto guardado depende de eso. Los
-   parámetros nuevos van siempre al final. tests/param_ids.txt guarda la lista y una prueba avisa si cambió.
+   RULE: IDs are frozen. Never rename, remove or reorder them: saved projects depend on them. New parameters always go at the
+   end. tests/param_ids.txt keeps the list, and a test fails if it changes.
 
-   Orden: "aud" (tocar) y "level" (volumen de salida, no es parte del sonido) y después las perillas del sintetizador,
-   en el orden de kx::Id. Así las que se agreguen quedan siempre al final. */
+   Order: "aud" (play) and "level" (output volume, not part of the sound), then the synthesizer's knobs in kx::Id order. That
+   way new ones always land at the end. */
 #pragma once
 #include "KXSynth.h"
 #include <string>
@@ -13,25 +13,25 @@
 
 namespace kx {
 
-enum class PType { Float, Int, Bool, Choice, Trigger };        /* Trigger: botón, dispara al pasar a On */
+enum class PType { Float, Int, Bool, Choice, Trigger };        /* Trigger: a button, it fires when it goes On */
 
 struct Param {
   std::string id, name, group, groupName;                      /* name: "Knock · Pitch" */
   PType type;
   double min, max, step, def;
-  bool log;                                                    /* perilla logarítmica: min·(max/min)^x */
+  bool log;                                                    /* logarithmic knob: min·(max/min)^x */
   std::vector<std::string> choices;
 };
 
-constexpr int AUD = 0, LEVEL = 1, FIRST = 2;                   /* FIRST: donde empiezan las del sintetizador */
+constexpr int AUD = 0, LEVEL = 1, FIRST = 2;                   /* FIRST: where the synthesizer's knobs start */
 inline int hostIndex(int synthId) { return FIRST + synthId; }
 
 int numParams();
 const Param& param(int i);
-int paramIndex(const std::string& id);                         /* -1 si no existe */
-/* lleva un valor al paso de su perilla, en double: 0,06 queda exactamente 0,06 aunque el host lo guarde como float */
+int paramIndex(const std::string& id);                         /* -1 if there is none */
+/* snaps a value to its knob's step, in double: 0.06 comes back as exactly 0.06 even though the host stores it as a float */
 double snapValue(int i, double v);
-/* all: los valores de toda la tabla (la key cambia lo que suena, y el texto muestra lo que suena); nullptr: de fábrica */
+/* all: the values of the whole table (the key changes what you hear, and the text shows what you hear); nullptr: factory */
 std::string formatValue(int i, double v, const double* all);
 double parseValue(int i, const std::string& text, const double* all);
 void defaultValues(double* out);

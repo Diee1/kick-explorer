@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kick Explorer</title>
-<!-- Kick Explorer: la página y la interfaz del plugin son este mismo archivo. Abierta en un navegador suena sola (Web Audio);
-     dentro del plugin (window.__JUCE__) el sonido lo hace el C++ y la página muestra y mueve las perillas.
-       1. KX_SYNTH: el sintetizador en JavaScript, copia exacta de engine/KXSynth.cpp (tests/check_js.js las compara).
-       2. TXT: todos los textos, en inglés, español y portugués.
-       3. La interfaz.
-     La página se arma a 1300 px de ancho y fit() la escala para llenar la ventana: entra siempre entera, sin scroll. -->
+<!-- Kick Explorer: the web page and the plugin's interface are this same file. Opened in a browser it makes its own sound (Web
+     Audio); inside the plugin (window.__JUCE__) the C++ makes the sound and the page shows and moves the knobs.
+       1. KX_SYNTH: the synthesizer in JavaScript, an exact copy of engine/KXSynth.cpp (tests/check_js.js compares them).
+       2. TXT: all the texts, in English, Spanish and Portuguese.
+       3. The interface.
+     The page is laid out 1300 px wide and fit() scales it to fill the window: it always fits whole, without scrolling. -->
 <style>
 :root{ --bg:#121318; --panel:#191a20; --panel2:#22242c; --line:#2d2f39; --ink:#f1f0f5; --muted:#a4a4b2; --dim:#6b6c7b;
        --knock:#ec5fae; --noise:#d07be0; --body:#8fa2f7; --tail:#6fcbe6; --out:#dcdce6; --mix:#f5a3d6; color-scheme:dark;
@@ -30,7 +30,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:
 main{width:1300px;margin:0 auto;padding:8px 12px 6px;display:grid;gap:7px}
 .cond{font-family:var(--cond);font-stretch:75%}
 
-/* ---- cabecera ---- */
+/* ---- header ---- */
 header{display:flex;align-items:center;gap:8px;height:32px;position:relative;z-index:4}
 h1{margin:0 6px 0 0;font-family:var(--cond);font-stretch:75%;font-size:27px;line-height:1;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 h1 span{color:var(--knock);text-shadow:0 0 18px rgba(236,95,174,.45)}
@@ -76,7 +76,7 @@ h1 span{color:var(--knock);text-shadow:0 0 18px rgba(236,95,174,.45)}
 .mdb{font-family:var(--cond);font-stretch:75%;font-size:16px;font-weight:600;color:var(--body);min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
 .mdb.hot{color:var(--mix)}
 
-/* ---- ondas y key ---- */
+/* ---- waves and key ---- */
 .viz{display:grid;grid-template-columns:minmax(0,1fr) 296px 376px;gap:8px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 8px 8px;min-width:0}
 .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;height:22px;margin:0 0 3px;font-size:12px;color:var(--muted)}
@@ -112,7 +112,7 @@ h1 span{color:var(--knock);text-shadow:0 0 18px rgba(236,95,174,.45)}
 #kfree:hover{color:var(--ink);background:var(--panel2)}
 #kfree[aria-pressed="true"]{background:var(--body);border-color:var(--body);color:#11131f;font-weight:700}
 
-/* ---- zonas y bloques ---- */
+/* ---- zones and blocks ---- */
 .zones{display:grid;grid-template-columns:2fr 2fr 1fr;gap:8px}
 .side{display:grid;gap:8px;grid-template-rows:1fr auto;min-width:0}
 .zone{--c:var(--body);position:relative;min-width:0;border:1px solid var(--line);border-radius:10px;padding:5px 8px 7px;overflow:hidden;
@@ -138,13 +138,13 @@ h1 span{color:var(--knock);text-shadow:0 0 18px rgba(236,95,174,.45)}
 .rs{opacity:0;pointer-events:none}
 .mod>.bh .rs,.mod>.zh .rs{opacity:1;pointer-events:auto}
 
-/* el candado: abierto casi no se ve; cerrado, blanco */
+/* the padlock: barely visible when open, white when closed */
 .lk .s1{display:none} .lk[aria-pressed="true"] .s0{display:none} .lk[aria-pressed="true"] .s1{display:inline}
 .lk[aria-pressed="true"]{color:var(--ink)} .lk[aria-pressed="true"] rect{fill:currentColor}
 .lk.no{animation:no .3s}
 @keyframes no{25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
 
-/* una perilla = una barra: el nombre a la izquierda, el valor a la derecha y el candado al lado */
+/* a knob = a bar: the name on the left, the value on the right and the padlock beside it */
 .row{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:3px;height:22px;transition:opacity .15s}
 .row + .row{margin-top:3px}
 .bar{position:relative;background:var(--panel2);border-radius:5px;cursor:ew-resize;overflow:hidden;touch-action:none}
@@ -172,14 +172,14 @@ h1 span{color:var(--knock);text-shadow:0 0 18px rgba(236,95,174,.45)}
 .opts button:hover{color:var(--ink);background:var(--panel2)}
 .opts button:focus-visible{outline-offset:-2px}
 .opts button[aria-pressed="true"]{background:var(--c);color:#12131a;font-weight:700}
-/* bloqueada: rayada y sin borde brillante; sin efecto ahora (bloque apagado, sin key...): apagada */
+/* locked: striped, without the bright edge; no effect right now (block off, no key...): dimmed */
 .locked .bar{cursor:not-allowed;background:repeating-linear-gradient(135deg,#22242c 0 4px,#292b35 4px 8px)}
 .locked .val{cursor:not-allowed} .locked .edge{box-shadow:none} .locked .opts button{cursor:not-allowed}
 .held .bar{cursor:default;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
 .held .fill,.held .edge,.held .ghost{display:none} .held .val{color:var(--c);cursor:default}
 .idle .bar,.idle .seg,.idle .opts,.idle .n{opacity:.42}
 
-/* ---- pie: la ayuda y, en la página, tocar y exportar ---- */
+/* ---- footer: the help line and, on the web page, play and export ---- */
 footer{display:flex;align-items:center;gap:8px;height:28px}
 #help{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--muted)}
 #help b{color:var(--ink);font-weight:600;margin-right:7px}
@@ -192,7 +192,7 @@ footer{display:flex;align-items:center;gap:8px;height:28px}
 .plugin .web{display:none !important}
 .plugin footer{height:20px}
 
-/* ---- pegar receta y guía ---- */
+/* ---- paste a recipe, and the guide ---- */
 .veil{position:fixed;inset:0;background:rgba(8,8,12,.72);display:grid;place-items:center;z-index:9}
 .dlg{width:660px;background:#1b1c23;border:1px solid var(--dim);border-radius:12px;padding:16px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .dlg h2{margin:0 0 8px;font-family:var(--cond);font-stretch:75%;font-size:25px;line-height:1.1}
@@ -259,14 +259,14 @@ footer{display:flex;align-items:center;gap:8px;height:28px}
 function KX_SYNTH(){
 "use strict";
 /* ============================================================================================
-   El sintetizador de Kick Explorer en JavaScript. Es la misma cuenta que engine/KXSynth.cpp, en el mismo orden (ahí está
-   explicado cada paso); si se toca una, se toca la otra y se corre tests/check_js.js. No hay samples: todo se calcula, y
-   la misma receta da siempre el mismo kick.
+   Kick Explorer's synthesizer in JavaScript. It does the same math as engine/KXSynth.cpp, in the same order (each step is
+   explained there); if you change one, change the other and run tests/check_js.js. There are no samples: everything is
+   computed, and the same recipe always gives the same kick.
    ============================================================================================ */
 var TAU = Math.PI * 2, R2 = Math.SQRT1_2;
-/* id, mínimo, máximo, paso, neutro (con lo que se completa una receta a la que le falta algo), logarítmica */
+/* id, min, max, step, neutral (fills in whatever a recipe is missing), logarithmic */
 var PARAMS = [
-  /* cuerpo, click, tick, punch, saturación, filtros, room y key */
+  /* body, click, tick, punch, saturation, filters, room and key */
   ["end",30,120,.01,50,1], ["start",40,2000,1,300,1], ["t1",.5,100,.1,8,1], ["t2",5,600,1,60,1], ["mix",0,100,1,40,0],
   ["trans",-12,12,.01,0,0], ["phase",0,180,1,0,0], ["att",0,80,.1,.5,0], ["hold",0,1000,1,100,0], ["dec",10,2000,1,400,1],
   ["curve",.2,8,.01,1,1], ["click",-60,30,.1,-24,0], ["cdur",.2,150,.1,3,1], ["ctone",100,16000,1,4000,1], ["cq",.3,30,.01,.7,1],
@@ -276,33 +276,33 @@ var PARAMS = [
   ["grit",0,100,1,0,0], ["gdrive",0,36,.1,12,0], ["room",0,100,1,0,0], ["rtime",50,2000,1,400,1], ["rsize",30,150,1,70,0],
   ["rtone",500,16000,1,5000,1], ["cut",0,2000,1,0,0], ["ton",0,1,1,1,0], ["key",0,12,1,0,0], ["kmode",0,1,1,0,0],
   ["koct",-1,1,1,0,0], ["ktgt",0,1,1,0,0], ["rtune",0,1,1,0,0],
-  /* golpe (madera) */
+  /* knock (wood) */
   ["g_lev",-60,30,.1,-60,0], ["g_f",150,5000,1,1000,1], ["g_n",1,4,1,3,0], ["g_spr",1.05,3,.01,1.6,0], ["g_tilt",-100,100,1,-30,0],
   ["g_dec",1,80,.1,10,1], ["g_damp",0,2,.01,1,0], ["g_noise",0,100,1,30,0], ["g_q",1,40,.1,8,1], ["g_bend",0,24,.1,4,0],
   ["g_bt",.2,30,.1,2,1], ["g_att",0,5,.01,.1,0], ["g_sat",0,30,.1,0,0], ["g_tune",0,1,1,1,0], ["g_pre",0,1,1,0,0],
-  /* cola */
+  /* tail */
   ["cl_lev",-60,12,.1,-60,0], ["cl_from",0,400,1,60,0], ["cl_xf",1,200,.1,30,1], ["cl_hold",0,1000,1,120,0], ["cl_dec",10,2000,1,300,1],
   ["cl_curve",.2,8,.01,2,1], ["cl_hp",10,150,1,10,1], ["cl_sat",0,24,.1,0,0],
-  /* salida e interruptores */
+  /* output and switches */
   ["m_clip",0,24,.1,0,0], ["m_ctype",0,1,1,0,0], ["mon",0,3,1,0,0],
   ["g_on",0,1,1,1,0], ["c_on",0,1,1,1,0], ["p_on",0,1,1,1,0], ["s_on",0,1,1,1,0], ["f_on",0,1,1,1,0], ["r_on",0,1,1,1,0], ["cl_on",0,1,1,1,0], ["m_on",0,1,1,1,0]
 ];
-/* el kick de fábrica (presets/01-diee-kick.json) */
-var FABRICA = { end:49, start:268, t1:31.9, t2:47, mix:34, trans:0, phase:19, att:20, hold:0, dec:604, curve:3.02, click:5.4, cdur:50, ctone:523, cq:1.46,
+/* the factory kick (presets/01-diee-kick.json) */
+var FACTORY = { end:49, start:268, t1:31.9, t2:47, mix:34, trans:0, phase:19, att:20, hold:0, dec:604, curve:3.02, click:5.4, cdur:50, ctone:523, cq:1.46,
   drive:2.1, dtype:1, asym:0, hp:10, lp:20000, cflt:0, nhp:200, nlp:1000, plev:14.2, pdur:18.8, tlev:-60, tfreq:500, tdur:8, tsq:100, tsw:1, grit:100, gdrive:0,
   room:2, rtime:2000, rsize:150, rtone:16000, cut:776, ton:0, key:6, kmode:0, koct:0, ktgt:0, rtune:0,
   g_lev:-1.1, g_f:1007, g_n:4, g_spr:1.6, g_tilt:-30, g_dec:10, g_damp:1, g_noise:30, g_q:8, g_bend:4, g_bt:2, g_att:.1, g_sat:0, g_tune:1, g_pre:0,
   cl_lev:-60, cl_from:60, cl_xf:30, cl_hold:120, cl_dec:300, cl_curve:2, cl_hp:10, cl_sat:0, m_clip:1.6, m_ctype:1, mon:0,
   g_on:1, c_on:1, p_on:1, s_on:1, f_on:1, r_on:1, cl_on:1, m_on:1 };
 var PEAK = Math.pow(10, -.3 / 20), FLOOR = Math.pow(10, -90 / 20);
-/* room: combs y allpass de Freeverb (Jezar at Dreampoint, 2000, dominio público), en muestras a 44,1 kHz */
+/* room: Freeverb's combs and allpasses (Jezar at Dreampoint, 2000, public domain), in samples at 44.1 kHz */
 var COMBS = [1116, 1277, 1422, 1557], APS = [556, 341], SPREAD = 23, ROOM_HP = 120;
-var SCALES = [[0, 2, 3, 5, 7, 8, 10], [0, 2, 4, 5, 7, 9, 11]];   /* menor natural y mayor */
+var SCALES = [[0, 2, 3, 5, 7, 8, 10], [0, 2, 4, 5, 7, 9, 11]];   /* natural minor and major */
 
 /* xorshift32 (George Marsaglia, 2003) */
 function Rng(seed){ this.s = (seed >>> 0) || 0x9e3779b9; }
 Rng.prototype.next = function(){ var s = this.s; s ^= s << 13; s ^= s >>> 17; s ^= s << 5; this.s = s >>> 0; return this.s / 4294967296; };
-/* biquad ("Audio EQ Cookbook" de Robert Bristow-Johnson) */
+/* biquad (Robert Bristow-Johnson's "Audio EQ Cookbook") */
 function BQ(type, f, Q, sr){
   var w0 = TAU * Math.min(f, sr * .49) / sr, cs = Math.cos(w0), al = Math.sin(w0) / (2 * Q), b0, b1, b2, a0, a1, a2;
   if(type === "lp"){ b0 = (1 - cs) / 2; b1 = 1 - cs; b2 = b0; }
@@ -323,9 +323,9 @@ function shape(x, type){
   return Math.tanh(x);
 }
 function defaults(){ var p = {}; PARAMS.forEach(function(d){ p[d[0]] = d[4]; }); return p; }
-function fabrica(){ var p = {}; for(var k in FABRICA) p[k] = FABRICA[k]; return p; }
+function factory(){ var p = {}; for(var k in FACTORY) p[k] = FACTORY[k]; return p; }
 
-/* key: La4 = 440 Hz */
+/* key: A4 = 440 Hz */
 function hzOf(n){ return 440 * Math.pow(2, (n - 69) / 12); }
 function scalePcs(p){ var r = (p.key | 0) - 1; return SCALES[p.kmode | 0].map(function(s){ return (r + s) % 12; }); }
 function nearest(f, pcs){
@@ -345,8 +345,8 @@ function tickHz(p){ return (p.key | 0) > 0 ? nearest(p.tfreq, [(p.key | 0) - 1])
 function clickHz(p){ return (p.key | 0) > 0 ? nearest(p.ctone, scalePcs(p)) : p.ctone; }
 function knockHz(p){ return (p.key | 0) > 0 && (p.g_tune | 0) === 1 ? nearest(p.g_f, scalePcs(p)) : p.g_f; }
 
-/* el golpe de madera: hasta 4 resonancias */
-function Golpe(p, sr){
+/* the wooden knock: up to 4 resonances */
+function Knock(p, sr){
   var on = p.g_lev > -59.95, n = Math.min(4, Math.max(1, p.g_n | 0)), lev = Math.pow(10, p.g_lev / 20), nz = p.g_noise / 100;
   var bend = p.g_bend / 12, bt = p.g_bt / 1000, att = p.g_att / 1000, gs = Math.pow(10, p.g_sat / 20), gsn = Math.tanh(gs);
   var pcs = (p.key | 0) > 0 && (p.g_tune | 0) === 1 ? scalePcs(p) : null;
@@ -382,8 +382,8 @@ function Golpe(p, sr){
   return { on:on, len:att + tmax * 12, next:next };
 }
 
-/* la cola: el mismo seno del cuerpo con su propia envolvente */
-function Cola(p, sr){
+/* the tail: the body's own sine with a separate envelope */
+function Tail(p, sr){
   var on = p.cl_lev > -59.95, lev = Math.pow(10, p.cl_lev / 20), from = p.cl_from / 1000, xf = p.cl_xf / 1000, hold = p.cl_hold / 1000, dec = p.cl_dec / 1000, cv = p.cl_curve;
   var gs = Math.pow(10, p.cl_sat / 20), gsn = Math.tanh(gs), f = p.cl_hp > 10.5 ? new BQ("hp", p.cl_hp, R2, sr) : null;
   function next(t, sine){
@@ -419,8 +419,8 @@ function roomChannel(x, p, sr, extra){
   return cur;
 }
 
-/* la receta a sonido: { L, R, stereo, layer:[golpe, cuerpo, cola], full } en Float64Array. layer va con la misma ganancia que
-   en la mezcla, antes del room y del clipper; full es el largo del kick entero, aunque se escuche una capa sola. */
+/* a recipe to sound: { L, R, stereo, layer:[knock, body, tail], full } as Float64Array. layer has the same gain as in the mix,
+   before the room and the clipper; full is the length of the whole kick, even when listening to a single layer. */
 function render(recipe, sr){
   var p = {}, i, n;
   for(i = 0; i < PARAMS.length; i++){ var id = PARAMS[i][0]; p[id] = recipe[id] != null ? +recipe[id] : PARAMS[i][4]; }
@@ -435,7 +435,7 @@ function render(recipe, sr){
   var k = ratio(p), fEnd = p.end * k, fSt = p.start * k;
   var t1 = p.t1 / 1000, t2 = p.t2 / 1000, w = p.mix / 100;
   var att = p.att / 1000, hold = p.hold / 1000, dec = p.dec / 1000, cv = p.curve, room = p.room / 100;
-  var G = Golpe(p, sr), C = Cola(p, sr), len = att + hold + dec;
+  var G = Knock(p, sr), C = Tail(p, sr), len = att + hold + dec;
   if(C.on) len = Math.max(len, C.len);
   if(G.on) len = Math.max(len, G.len);
   len = len + .05 + (room > 0 ? p.rtime / 1000 : 0);
@@ -477,7 +477,7 @@ function render(recipe, sr){
     Y[n] = yb;
   }
   var L = Y, R = Y, st = room > 0;
-  if(st){                                                             /* el room no toca el sub: queda mono */
+  if(st){                                                             /* the room leaves the sub alone: it stays mono */
     var hs = new BQ("hp", ROOM_HP, R2, sr), send = new Float64Array(N);
     for(n = 0; n < N; n++) send[n] = hs.run(Y[n]);
     L = roomChannel(send, p, sr, 0); R = roomChannel(send, p, sr, SPREAD);
@@ -500,7 +500,7 @@ function render(recipe, sr){
     if(Math.abs(L[n]) > FLOOR || Math.abs(R[n]) > FLOOR) last = n;
   }
   var layer = [Gb, B, Cb], mon = p.mon | 0;
-  if(mon >= 1 && mon <= 3){                                           /* Escuchar: una capa sola */
+  if(mon >= 1 && mon <= 3){                                           /* Listen: one layer alone */
     var src = layer[mon - 1], lastL = 0;
     for(n = 0; n < N; n++) if(Math.abs(src[n]) > FLOOR) lastL = n;
     src = src.subarray(0, lastL + 1);
@@ -509,13 +509,13 @@ function render(recipe, sr){
   return { L:L.subarray(0, last + 1), R:R.subarray(0, last + 1), stereo:st, layer:layer, full:last + 1 };
 }
 
-return { PARAMS:PARAMS, FABRICA:FABRICA, defaults:defaults, fabrica:fabrica, ratio:ratio, tickHz:tickHz, clickHz:clickHz, knockHz:knockHz, render:render };
+return { PARAMS:PARAMS, FACTORY:FACTORY, defaults:defaults, factory:factory, ratio:ratio, tickHz:tickHz, clickHz:clickHz, knockHz:knockHz, render:render };
 }
 </script>
 <script>
 "use strict";
-/* ============================================================================================ textos
-   p: por perilla, [nombre, ayuda]. o: las opciones de las que se eligen con botones. */
+/* ============================================================================================ texts
+   p: for each knob, [name, help]. o: the options of the ones you pick with buttons. */
 var TXT = {
 en:{ dec:".", pct:"%", notes:["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],
   ui:{ play:"Kick", loop:"Loop 4/4", wav:"Save WAV", copy:"Copy", paste:"Paste", guide:"Guide", listen:"Listen", full:"Whole kick", zoom:"The attack", key:"Key", free:"Free",
@@ -815,21 +815,21 @@ pt:{ dec:",", pct:"%", notes:["C","C#","D","D#","E","F","F#","G","G#","A","A#","
     k:[["Arrastar","mover um controle"],["Shift + arrastar","fino"],["Clique no número","digitar o valor"],["Clique duplo","voltar ao preset"],["Botão direito","cadeado"],["Roda ou setas","aos poucos"],["Ctrl+Z, Ctrl+Y","desfazer, refazer"],["Espaço","tocar (na web)"]] } }
 };
 
-/* los presets de fábrica salen de la carpeta presets/ (los copia acá tools/presets.js): no editar a mano */
+/* the factory presets come from the presets/ folder (tools/presets.js copies them here): don't edit by hand */
 var FACTORY = /*<presets>*/[
   {"name":"Diee Kick","author":"Diee","style":"Techno","params":{"end":49,"start":268,"t1":31.9,"t2":47,"mix":34,"trans":0,"phase":19,"att":20,"hold":0,"dec":604,"curve":3.02,"click":5.4,"cdur":50,"ctone":523,"cq":1.46,"drive":2.1,"dtype":1,"asym":0,"hp":10,"lp":20000,"cflt":0,"nhp":200,"nlp":1000,"plev":14.2,"pdur":18.8,"tlev":-60,"tfreq":500,"tdur":8,"tsq":100,"tsw":1,"grit":100,"gdrive":0,"room":2,"rtime":2000,"rsize":150,"rtone":16000,"cut":776,"ton":0,"rtune":0,"g_lev":-1.1,"g_f":1007,"g_n":4,"g_spr":1.6,"g_tilt":-30,"g_dec":10,"g_damp":1,"g_noise":30,"g_q":8,"g_bend":4,"g_bt":2,"g_att":0.1,"g_sat":0,"g_tune":1,"g_pre":0,"cl_lev":-60,"cl_from":60,"cl_xf":30,"cl_hold":120,"cl_dec":300,"cl_curve":2,"cl_hp":10,"cl_sat":0,"m_clip":1.6,"m_ctype":1,"g_on":1,"c_on":1,"p_on":1,"s_on":1,"f_on":1,"r_on":1,"cl_on":1,"m_on":1}},
   {"name":"Rolling","author":"Diee","style":"Techno","params":{"end":49,"start":268,"t1":31.9,"t2":47,"mix":34,"trans":0,"phase":19,"att":26,"hold":0,"dec":400,"curve":2.4,"click":7.5,"cdur":24,"ctone":760,"cq":1.46,"drive":2.1,"dtype":1,"asym":0,"hp":10,"lp":20000,"cflt":0,"nhp":200,"nlp":1000,"plev":13,"pdur":14,"tlev":-60,"tfreq":500,"tdur":8,"tsq":100,"tsw":1,"grit":100,"gdrive":0,"room":2,"rtime":600,"rsize":150,"rtone":16000,"cut":330,"ton":0,"rtune":0,"g_lev":4,"g_f":1007,"g_n":4,"g_spr":1.6,"g_tilt":-25,"g_dec":9,"g_damp":1,"g_noise":30,"g_q":8,"g_bend":4,"g_bt":2,"g_att":0.1,"g_sat":0,"g_tune":1,"g_pre":0,"cl_lev":-60,"cl_from":60,"cl_xf":30,"cl_hold":120,"cl_dec":300,"cl_curve":2,"cl_hp":10,"cl_sat":0,"m_clip":1.6,"m_ctype":1,"g_on":1,"c_on":1,"p_on":1,"s_on":1,"f_on":1,"r_on":1,"cl_on":1,"m_on":1}},
   {"name":"Warehouse","author":"Diee","style":"Techno","params":{"end":49,"start":240,"t1":31.9,"t2":47,"mix":34,"trans":0,"phase":19,"att":24,"hold":170,"dec":600,"curve":6,"click":7,"cdur":50,"ctone":520,"cq":1.46,"drive":0,"dtype":0,"asym":0,"hp":10,"lp":20000,"cflt":0,"nhp":200,"nlp":1000,"plev":17,"pdur":20,"tlev":-60,"tfreq":500,"tdur":8,"tsq":100,"tsw":1,"grit":80,"gdrive":2,"room":5,"rtime":1000,"rsize":110,"rtone":3500,"cut":450,"ton":0,"rtune":1,"g_lev":1,"g_f":760,"g_n":4,"g_spr":1.6,"g_tilt":-10,"g_dec":16,"g_damp":1,"g_noise":45,"g_q":8,"g_bend":4,"g_bt":2,"g_att":0.1,"g_sat":0,"g_tune":1,"g_pre":0,"cl_lev":-60,"cl_from":60,"cl_xf":30,"cl_hold":120,"cl_dec":300,"cl_curve":2,"cl_hp":10,"cl_sat":0,"m_clip":2,"m_ctype":1,"g_on":1,"c_on":1,"p_on":1,"s_on":1,"f_on":1,"r_on":1,"cl_on":1,"m_on":1}}
 ]/*</presets>*/;
 
-/* ============================================================================================ estado */
+/* ============================================================================================ state */
 var K = KX_SYNTH(), IDS = K.PARAMS.map(function(d){ return d[0]; }), P = {};
 K.PARAMS.forEach(function(d){ P[d[0]] = { min:d[1], max:d[2], step:d[3], neutral:d[4], log:!!d[5] }; });
-P.level = { min:-24, max:6, step:.1, neutral:-9.8, log:false };        /* volumen de salida: no es parte de la receta */
-if(!FACTORY.length) FACTORY = [{ name:"Diee Kick", params:K.FABRICA }];
+P.level = { min:-24, max:6, step:.1, neutral:-9.8, log:false };        /* output volume: not part of the recipe */
+if(!FACTORY.length) FACTORY = [{ name:"Diee Kick", params:K.FACTORY }];
 
-/* los bloques, en el orden en que se ven. sw: su interruptor; main: la perilla que lo prende ([id, apagado, nivel con el que
-   arranca si se lo prende desde el mínimo]) */
+/* the blocks, in the order you see them. sw: its switch; main: the knob that brings it up ([id, off, the level it starts at
+   when turned on from the minimum]) */
 var BLOCKS = {
   knock:{ rows:["g_lev","g_f","g_n","g_spr","g_tilt","g_dec","g_damp","g_noise","g_q","g_bend","g_bt","g_att","g_sat","g_tune","g_pre"], sw:"g_on", main:["g_lev",-60,-3], c:"knock" },
   click:{ rows:["click","cdur","cflt","ctone","cq","nhp","nlp"], sw:"c_on", main:["click",-60,-6], c:"noise" },
@@ -851,13 +851,13 @@ var UNIT = { start:"Hz",hp:"Hz",lp:"Hz",ctone:"Hz",nhp:"Hz",nlp:"Hz",tfreq:"Hz",
 var BLOCK_OF = {}; Object.keys(BLOCKS).forEach(function(b){ BLOCKS[b].rows.forEach(function(id){ BLOCK_OF[id] = b; }); if(BLOCKS[b].sw) BLOCK_OF[BLOCKS[b].sw] = b; });
 
 var be = window.__JUCE__ ? window.__JUCE__.backend : null, IN_PLUGIN = !!be;
-var LANG = "en", L = TXT.en, V = K.fabrica(), LOCK = {}, PRE = FACTORY[0], USER = [], BPM = 130;
+var LANG = "en", L = TXT.en, V = K.factory(), LOCK = {}, PRE = FACTORY[0], USER = [], BPM = 130;
 V.level = P.level.neutral;
 function $(id){ return document.getElementById(id); }
 function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
 function clamp01(u){ return Math.min(1, Math.max(0, u)); }
 
-/* posición 0..1 <-> valor, con la misma curva y el mismo redondeo que el host */
+/* position 0..1 <-> value, with the same curve and the same rounding as the host */
 function snap(id, v){
   var p = P[id]; if(!(v === v)) v = p.neutral;
   if(p.step < 1){ var inv = Math.round(1 / p.step); v = Math.round(v * inv) / inv; } else v = Math.round(v / p.step) * p.step;
@@ -868,7 +868,7 @@ function fromU(id, u){ var p = P[id]; u = clamp01(u); return snap(id, p.log ? p.
 function valueIn(pr, id){ return snap(id, pr.params[id] != null ? +pr.params[id] : P[id].neutral); }
 function presetValue(id){ return id === "level" ? P.level.neutral : valueIn(PRE, id); }
 
-/* ---- los textos de los valores: se muestra lo que suena (con key, la nota corrida) ---- */
+/* ---- the value texts: they show what you hear (with a key, the shifted note) ---- */
 function dec(v, n){ var s = v.toFixed(n); if(/^-0(\.0*)?$/.test(s)) s = s.slice(1); return s.replace(".", L.dec).replace("-", "−"); }
 function decimals(st){ return st >= 1 ? 0 : Math.max(0, Math.ceil(-Math.log10(st) - 1e-9)); }
 function noteOf(f){ var k = Math.round(12 * Math.log2(f / 440) + 69); return L.notes[((k % 12) + 12) % 12] + (Math.floor(k / 12) - 1); }
@@ -894,7 +894,7 @@ function text(id){
   if(u === "×") return "×" + dec(v, n);
   return dec(v, n) + (u ? " " + u : "");
 }
-/* lo que se escribe a mano: un número (con coma o punto, y "k" para mil) o, en las de Hz, una nota ("F1", "Fa1") */
+/* typed values: a number (with a comma or a dot, and "k" for thousand) or, for the ones in Hz, a note ("F1", "Fa1") */
 function parse(id, s){
   s = String(s).trim().toLowerCase().replace("−", "-");
   if(s === L.ui.off.toLowerCase() || s === "off" || s === L.ui.nocut.toLowerCase()) return P[id].min;
@@ -907,9 +907,9 @@ function parse(id, s){
   return +m[0].replace(",", ".") * (/^\s*k/.test(s.slice(m.index + m[0].length)) ? 1000 : 1) / r;
 }
 
-/* ---- qué está prendido y qué no hace nada ahora ---- */
+/* ---- what is on, and what does nothing right now ---- */
 function blockOn(b){ var B = BLOCKS[b]; return (!B.sw || V[B.sw] >= .5) && (!B.main || V[B.main[0]] > B.main[1] + .04); }
-/* por qué una perilla no cambia nada en este momento ("" si cambia); tests/ui_test.js comprueba que sea cierto */
+/* why a knob changes nothing right now ("" if it does); tests/ui_test.js checks that it is true */
 function why(id){
   var b = BLOCK_OF[id];
   if(b && !blockOn(b) && !(BLOCKS[b].main && BLOCKS[b].main[0] === id)) return "off";
@@ -928,11 +928,11 @@ function why(id){
   return "";
 }
 
-/* ============================================================================================ cambios, deshacer, A/B
-   Todo lo que mueve perillas desde la interfaz pasa por acá y respeta los candados. */
+/* ============================================================================================ changes, undo, A/B
+   Everything that moves knobs from the interface goes through here and respects the padlocks. */
 var SLOT = [{ hist:[], fut:[], state:null }, { hist:[], fut:[], state:null }], CUR = 0, lastTag = "", lastAt = 0, gesture = 0;
 function state(){ var v = {}; IDS.forEach(function(id){ v[id] = V[id]; }); return { v:v, pre:PRE }; }
-/* guarda cómo estaba antes de un cambio. Los cambios seguidos con la misma marca (un arrastre, varias ruedas) son uno solo */
+/* stores how things were before a change. Changes in a row with the same tag (one drag, several wheel clicks) count as one */
 function remember(tag){
   var now = Date.now(), same = tag && tag === lastTag && (tag.charAt(0) === "#" || now - lastAt < 900);
   lastTag = tag; lastAt = now; if(same) return;
@@ -953,7 +953,7 @@ function put(id, v, tag){
   if(LOCK[id] || (id === "end" && V.key > 0)){ refuse(id); return false; }
   v = snap(id, v); if(v === V[id]) return true;
   remember(tag || "=" + id); V[id] = v;
-  var B = BLOCKS[BLOCK_OF[id]];                                         /* subir el nivel de un bloque apagado lo prende */
+  var B = BLOCKS[BLOCK_OF[id]];                                         /* raising the level of a block that is off turns it on */
   if(B && B.main && B.main[0] === id && v > B.main[1] + .04 && V[B.sw] < .5 && !LOCK[B.sw]) V[B.sw] = 1;
   changed(); return true;
 }
@@ -966,7 +966,7 @@ function toggleBlock(b){
   changed();
 }
 function resetIds(ids){ remember("reset" + Date.now()); ids.forEach(function(id){ if(!LOCK[id]) V[id] = presetValue(id); }); changed(); }
-/* pone una receta entera; lo que no trae queda neutro. La key solo si la receta es pegada, nunca con un preset */
+/* applies a whole recipe; whatever it doesn't bring goes to neutral. The key only comes with a pasted recipe, never with a preset */
 function applyParams(ps, withKey){
   var kept = false;
   IDS.forEach(function(id){
@@ -984,9 +984,9 @@ function zoneIds(z){ return [].concat.apply([], [].concat.apply([], ZONES[z].col
 function isMoved(id){ return Math.abs(V[id] - presetValue(id)) > 1e-9; }
 function modified(){ return IDS.some(function(id){ return id !== "mon" && !ISKEY[id] && isMoved(id); }); }
 
-/* ---- presets y recetas ---- */
+/* ---- presets and recipes ---- */
 function presets(){ return FACTORY.concat(USER); }
-/* el mismo preset, aunque sea otro objeto (los que vienen del proyecto o del disco) */
+/* the same preset, even if it is another object (the ones from the project or the disk) */
 function samePreset(a, b){ return a === b || (a.name === b.name && IDS.every(function(id){ return id === "mon" || ISKEY[id] || valueIn(a, id) === valueIn(b, id); })); }
 function loadPreset(pr){ remember("preset" + Date.now()); var kept = applyParams(pr.params, false); PRE = pr; changed(); if(kept) say(L.m.kept); audition(); }
 function stepPreset(d){ var a = presets(), i = a.findIndex(function(p){ return samePreset(p, PRE); }); loadPreset(a[((i < 0 ? 0 : i + d) + a.length) % a.length]); }
@@ -998,7 +998,7 @@ function savePreset(name){
   if(be) be.emitEvent("kx_save", { name:name, text:JSON.stringify({ kickexplorer:1, name:name, author:pr.author, style:pr.style, params:pr.params }, null, 2) });
 }
 function dropPreset(pr){ USER = USER.filter(function(u){ return u !== pr; }); say(L.m.deleted + pr.name); changed(true); if(be) be.emitEvent("kx_del", { file:pr.file || "" }); }
-/* lo que viene de afuera (una receta pegada, un archivo, el proyecto): solo las perillas que existen, en su rango */
+/* anything from outside (a pasted recipe, a file, the project): only knobs that exist, within their range */
 function cleanPreset(o){ var q = {}; IDS.forEach(function(id){ if(o.params[id] != null && id !== "mon") q[id] = snap(id, +o.params[id]); }); return { name:String(o.name || o.nombre || "Kick").slice(0, 40), author:String(o.author || ""), style:String(o.style || ""), params:q }; }
 function recipeText(){ var v = state().v; delete v.mon; return JSON.stringify({ kickexplorer:1, name:PRE.name, params:v }, null, 2); }
 function pasteRecipe(s){
@@ -1011,7 +1011,7 @@ function pasteRecipe(s){
 }
 function keyName(){ return V.key > 0 ? TXT.en.notes[V.key - 1] + (V.kmode > 0 ? "" : "m") : ""; }
 
-/* ============================================================================================ armado de la página */
+/* ============================================================================================ building the page */
 var ROW = {}, BLK = {}, ZN = {}, HELPOF = {};
 var LOCKSVG = '<svg viewBox="0 0 12 12"><rect x="2" y="5.3" width="8" height="5.4" rx="1.2"/><path class="s0" d="M3.9 5.3V3.5a2.1 2.1 0 0 1 4-.9"/><path class="s1" d="M3.9 5.3V3.7a2.1 2.1 0 0 1 4.2 0v1.6"/></svg>';
 var RESETSVG = '<svg viewBox="0 0 12 12"><path d="M2.4 4.2A4.1 4.1 0 1 1 1.9 7M2.1 1.6v2.8h2.8"/></svg>';
@@ -1033,7 +1033,7 @@ function build(){
   ["prev","next","undo","redo","abCopy","locks"].forEach(function(id){ $(id).setAttribute("aria-label", L.h[$(id).dataset.h]); });
   var lg = $("lang"); lg.innerHTML = "";
   Object.keys(TXT).forEach(function(k){ var b = el("button", "", k.toUpperCase()); b.type = "button"; b.dataset.h = "lang"; b.setAttribute("aria-pressed", k === LANG); b.onclick = function(){ setLang(k); }; lg.appendChild(b); });
-  /* escuchar: también es la leyenda de colores de la onda */
+  /* listen: it is also the color legend of the wave */
   var ls = $("listen"); ls.innerHTML = ""; ls.appendChild(el("span", "", L.ui.listen));
   ["mix","knock","body","tail"].forEach(function(c, k){
     var b = el("button"); b.type = "button"; b.style.setProperty("--c", "var(--" + c + ")"); b.dataset.p = "mon"; b.appendChild(el("i")); b.appendChild(document.createTextNode(L.o.mon[k]));
@@ -1115,9 +1115,9 @@ function bar(id){
   });
   return r;
 }
-/* mover un poquito: al menos un paso de la perilla */
+/* move it a little: at least one step of the knob */
 function nudge(id, du){ var v = V[id], nv = fromU(id, toU(id, v) + du); if(nv === v) nv = snap(id, v + (du > 0 ? P[id].step : -P[id].step)); put(id, nv, "n" + id); }
-/* escribir el valor: se muestra el número que suena, sin la unidad */
+/* typing a value: it shows the number you hear, without the unit */
 function edit(id){
   if(LOCK[id] || (id === "end" && V.key > 0)){ refuse(id); return; }
   var c = ROW[id], i = el("input"), done = false, n = Math.max(decimals(P[id].step), id === "end" ? 1 : 0), v = id === "start" || id === "end" ? V[id] * K.ratio(V) : V[id];
@@ -1126,14 +1126,14 @@ function edit(id){
   i.addEventListener("keydown", function(e){ e.stopPropagation(); if(e.key === "Enter") end(true); else if(e.key === "Escape") end(false); });
   i.addEventListener("blur", function(){ end(true); });
 }
-/* no se puede mover: el candado se sacude y la ayuda dice por qué */
+/* it can't be moved: the padlock shakes and the help line says why */
 function refuse(id){
   var c = ROW[id] || (BLOCK_OF[id] && BLK[BLOCK_OF[id]]) || {}, lk = c.lk || (BLOCK_OF[id] && ZN[BLOCK_OF[id]] || {}).lk;
   if(LOCK[id] && lk){ lk.classList.remove("no"); void lk.offsetWidth; lk.classList.add("no"); }
   say(LOCK[id] ? L.why.locked : L.why[why(id)] || "");
 }
 
-/* ---- la key: un piano de una octava ---- */
+/* ---- the key: a one-octave piano ---- */
 var PIANO = {};
 function buildKey(){
   var box = $("keybox"); box.innerHTML = ""; box.className = "box"; PIANO = { b:[] };
@@ -1157,7 +1157,7 @@ function buildKey(){
 }
 function setKey(k){ if(LOCK.key){ PIANO.lk.classList.remove("no"); void PIANO.lk.offsetWidth; PIANO.lk.classList.add("no"); say(L.why.locked); return; } if(V.key !== k){ put("key", k, "key" + Date.now()); audition(); } }
 
-/* ---- mostrar todo como está ---- */
+/* ---- show everything as it is ---- */
 var BIPOLAR = { trans:1, asym:1, g_tilt:1 };
 function refresh(){
   Object.keys(ROW).forEach(function(id){
@@ -1171,7 +1171,7 @@ function refresh(){
     if(!r.editing) r.val.textContent = t;
     r.bar.setAttribute("aria-valuenow", Math.round(u * 100)); r.bar.setAttribute("aria-valuetext", t);
   });
-  /* el filtro del click: se ven solo las dos perillas del que está elegido */
+  /* the click's filter: only the two knobs of the chosen one are shown */
   ["ctone","cq"].forEach(function(id){ ROW[id].row.hidden = V.cflt > 0; }); ["nhp","nlp"].forEach(function(id){ ROW[id].row.hidden = V.cflt < 1; });
   Object.keys(BLK).forEach(function(b){
     var r = BLK[b], on = blockOn(b); r.box.classList.toggle("off", !on); r.box.classList.toggle("mod", r.ids.some(isMoved));
@@ -1182,7 +1182,7 @@ function refresh(){
   PIANO.b.forEach(function(b, k){ b.setAttribute("aria-pressed", V.key === k); }); PIANO.free.setAttribute("aria-pressed", V.key === 0);
   PIANO.box.classList.toggle("lock", !!LOCK.key); PIANO.lk.setAttribute("aria-pressed", !!LOCK.key); PIANO.lkAll.setAttribute("aria-pressed", allLocked(KEYIDS));
   PIANO.name.textContent = V.key > 0 ? L.notes[V.key - 1] + " " + L.mode[V.kmode] : L.ui.free; PIANO.hz.textContent = text("end");
-  /* cabecera */
+  /* header */
   var pn = $("pname"), md = modified(), S = SLOT[CUR]; pn.children[1].textContent = PRE.name; pn.classList.toggle("mod", md); pn.setAttribute("aria-label", PRE.name + (md ? " (" + L.ui.edited + ")" : ""));
   $("abA").setAttribute("aria-pressed", CUR === 0); $("abB").setAttribute("aria-pressed", CUR === 1); $("abCopy").textContent = CUR ? "B → A" : "A → B";
   $("undo").disabled = !S.hist.length; $("redo").disabled = !S.fut.length;
@@ -1191,7 +1191,7 @@ function refresh(){
   $("fullbox").classList.toggle("solo", V.mon > 0); $("fullbox").style.setProperty("--c", "var(--" + ["mix","knock","body","tail"][V.mon] + ")");
 }
 
-/* ---- la línea de ayuda ---- */
+/* ---- the help line ---- */
 var hov = null, sayT = 0;
 function help(){
   var h = $("help"), n = "", t = L.h.idle, w = "";
@@ -1206,7 +1206,7 @@ function say(t){ var h = $("help"); h.textContent = ""; h.appendChild(el("em", "
 function over(e){ var x = e.target.closest ? e.target.closest("[data-h],[data-p]") : null; if(x === hov) return; hov = x; if(!sayT) help(); }
 document.addEventListener("pointerover", over); document.addEventListener("focusin", over);
 
-/* ---- menú de presets ---- */
+/* ---- the presets menu ---- */
 function buildMenu(){
   var m = $("menu"); m.innerHTML = "";
   function group(title, list, mine){
@@ -1225,7 +1225,7 @@ function buildMenu(){
 }
 function menu(on){ if(on){ buildMenu(); if(be) be.emitEvent("kx_list", {}); } $("menu").hidden = !on; $("pname").setAttribute("aria-expanded", on); }
 
-/* ---- guía ---- */
+/* ---- the guide ---- */
 function buildGuide(){
   var d = $("guideDlg"), G = L.guide; d.innerHTML = ""; d.setAttribute("aria-label", G.t); d.appendChild(el("h2", "", G.t));
   G.s.forEach(function(s){ var p = el("p"), b = el("b", "", s[0] + " "); p.style.setProperty("--c", "var(--" + s[2] + ")"); p.appendChild(b); p.appendChild(document.createTextNode(s[1])); d.appendChild(p); });
@@ -1235,9 +1235,9 @@ function buildGuide(){
 var veilFrom = null;
 function veil(id, on){ var v = $(id); if(on) veilFrom = document.activeElement; v.hidden = !on; if(on){ var f = v.querySelector("textarea,button"); if(f) f.focus(); } else if(veilFrom && veilFrom.focus) veilFrom.focus({ preventScroll:true }); }
 
-/* ============================================================================================ sonido y dibujo */
+/* ============================================================================================ sound and drawing */
 var SR = 48000, SOUND = null, WAVE = null, dirty = true, dirtyAt = 0, cost = 0, calm = 0, workedAt = 0, COLSN = 700, ZOOM_MS = 30;
-/* algo cambió: en el próximo cuadro se actualiza la pantalla y se calcula el kick de nuevo (soft: solo la pantalla) */
+/* something changed: on the next frame the screen is updated and the kick is rendered again (soft: only the screen) */
 function changed(soft){ refresh(); save(); if(AU.out) AU.out.gain.setTargetAtTime(Math.pow(10, V.level / 20), AU.ctx.currentTime, .01); if(!soft){ dirty = true; dirtyAt = performance.now(); calm = 0; } if(hov && !sayT) help(); wake(); }
 function work(){
   var t0 = performance.now(); dirty = false;
@@ -1259,7 +1259,7 @@ function makeWave(o){
   return w;
 }
 
-/* cada onda se dibuja una vez en un canvas aparte (OFF); compose() la pega en cada cuadro con el cursor encima */
+/* each wave is drawn once on a separate canvas (OFF); compose() pastes it on every frame with the cursor on top */
 var OFF = { full:document.createElement("canvas"), zoom:document.createElement("canvas") }, COL = ["#f5a3d6","#ec5fae","#8fa2f7","#6fcbe6"];
 function prep(id){
   var cv = $(id), off = OFF[id], r = cv.getBoundingClientRect(), W = Math.max(1, Math.round(r.width * devicePixelRatio)), H = Math.max(1, Math.round(r.height * devicePixelRatio)), w = cv.offsetWidth, h = cv.offsetHeight;
@@ -1270,7 +1270,7 @@ function prep(id){
 function rgba(hex, a){ return "rgba(" + [1, 3, 5].map(function(i){ return parseInt(hex.substr(i, 2), 16); }).join() + "," + a + ")"; }
 function draw(){
   if(!WAVE) return;
-  var main = COL[WAVE.solo], faint = WAVE.solo ? .12 : .34;               /* con una capa sola, va con su color y las otras apenas se ven */
+  var main = COL[WAVE.solo], faint = WAVE.solo ? .12 : .34;               /* with a single layer, it keeps its color and the others are barely visible */
   $("len").textContent = Math.round(WAVE.ms) + " ms";
   var RU = 13, c = prep("full"), g = c.g, y0 = RU, y1 = c.h - RU, mid = (y0 + y1) / 2, amp = (y1 - y0) / 2, step = WAVE.ms > 3000 ? 1000 : (WAVE.ms > 1200 ? 200 : 100), k, x;
   g.textAlign = "center";
@@ -1286,14 +1286,14 @@ function draw(){
       g.fillStyle = gr; g.fill(); g.strokeStyle = main; g.lineWidth = 1.1; g.shadowColor = main; g.shadowBlur = 8; g.stroke(); g.shadowBlur = 0;
     } else { g.fillStyle = COL[k]; g.globalAlpha = faint; g.fill(); g.globalAlpha = 1; }
   });
-  /* las semicorcheas al tempo del tema: en la primera suele entrar el bajo */
+  /* the sixteenths at the song's tempo: the bass usually comes in at the first one */
   var six = 15000 / BPM; g.setLineDash([3, 3]);
   for(k = 1; k * six < WAVE.ms && k <= 16; k++){
     x = Math.round(k * six / WAVE.ms * c.w) + .5; g.strokeStyle = k === 1 ? "rgba(255,255,255,.8)" : "rgba(255,255,255,.3)"; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1); g.stroke();
     if(six / WAVE.ms * c.w > 28 && x < c.w - 14){ g.fillStyle = k === 1 ? "#f1f0f5" : "#8d8e9d"; g.fillText(k % 4 ? k + "/16" : k / 4 + "/4", x, 10); }
   }
   g.setLineDash([]);
-  /* el ataque de cerca: la forma de onda */
+  /* the attack up close: the waveform */
   c = prep("zoom"); g = c.g; y1 = c.h - RU; mid = y1 / 2 + 1; amp = y1 / 2 - 3; g.textAlign = "center";
   for(var zm = 5; zm < ZOOM_MS; zm += 5){ x = Math.round(zm / ZOOM_MS * c.w) + .5; g.fillStyle = "#1e1f28"; g.fillRect(x, 0, 1, y1); g.fillStyle = "#7d7e8d"; g.fillText(zm + (zm === 5 ? " ms" : ""), x, c.h - 3); }
   g.fillStyle = "#262833"; g.fillRect(0, Math.round(mid), c.w, 1);
@@ -1304,8 +1304,8 @@ function draw(){
   compose();
 }
 
-/* ---- en vivo: el cursor, el destello del ataque y el medidor ----
-   PL.t: dónde va el golpe en ms (-1 si no suena); act y flash: cuánto se notan el cursor y el destello */
+/* ---- live: the cursor, the flash of the attack and the meter ----
+   PL.t: where the hit is, in ms (-1: not playing); act and flash: how visible the cursor and the flash are */
 var PL = { t:-1, act:0, flash:0, hit:-1, busy:false, lv:-90, hold:-90, holdAt:0 }, raf = 0, lastFrame = 0;
 function compose(){
   var cv = $("full"), g = cv.getContext("2d"), W = cv.width, H = cv.height, dpr = W / Math.max(1, cv.offsetWidth), t = WAVE && PL.t >= 0 ? Math.min(1, PL.t / WAVE.ms) : -1;
@@ -1335,7 +1335,7 @@ function meter(now, dt){
 function level(pk, now){ if(!(pk > 0)) return; var db = 20 * Math.log10(pk); if(db > PL.lv) PL.lv = db; if(db >= PL.hold){ PL.hold = db; PL.holdAt = now; } }
 function frame(now){
   raf = 0; var dt = lastFrame ? Math.min(100, now - lastFrame) : 16; lastFrame = now;
-  if(dirty && now - workedAt >= calm && !(cost > 40 && now - dirtyAt < 90)){ workedAt = now; work(); }   /* un kick muy largo se recalcula recién al parar de mover */
+  if(dirty && now - workedAt >= calm && !(cost > 40 && now - dirtyAt < 90)){ workedAt = now; work(); }   /* a very long kick is only rendered again once you stop moving */
   listen(now);
   var on = PL.t >= 0 && WAVE && PL.t < WAVE.ms;
   PL.act = on ? Math.min(1, PL.act + dt / 60) : Math.max(0, PL.act - dt / 450); PL.flash = Math.max(0, PL.flash - dt / 260);
@@ -1344,7 +1344,7 @@ function frame(now){
 }
 function wake(){ if(!raf) raf = requestAnimationFrame(frame); }
 
-/* ---- la página hace su propio sonido (en el plugin lo hace el C++) ---- */
+/* ---- the page makes its own sound (in the plugin, the C++ does) ---- */
 var AU = { ctx:null, out:null, an:null, buf:null, voice:null, hits:[], loop:0, next:0, tmp:null };
 function audio(){
   if(!AU.ctx){
@@ -1356,7 +1356,7 @@ function audio(){
   if(AU.ctx.state === "suspended") AU.ctx.resume();
   return AU.ctx;
 }
-/* un golpe nuevo corta al anterior con un fundido de 5 ms, como el plugin */
+/* a new hit cuts the previous one with a 5 ms fade, like the plugin */
 function hit(at){
   var c = audio(); if(!c) return;
   if(dirty) work();
@@ -1366,7 +1366,7 @@ function hit(at){
   s.start(at); AU.voice = { s:s, g:g }; AU.hits.push(at); if(AU.hits.length > 40) AU.hits.shift(); wake();
 }
 function play(){ if(IN_PLUGIN){ if(be) be.emitEvent("kx_trig", {}); } else { var c = audio(); if(c) hit(c.currentTime + .005); } }
-/* escuchar lo que acaba de cambiar (un preset, la key, A/B) */
+/* listen to what has just changed (a preset, the key, A/B) */
 function audition(){ if(IN_PLUGIN){ if(be) be.emitEvent("kx_hear", {}); } else if(!AU.loop) play(); }
 function loop(on){
   clearInterval(AU.loop); AU.loop = 0; $("loop").classList.toggle("on", on); $("loop").setAttribute("aria-pressed", on);
@@ -1375,16 +1375,16 @@ function loop(on){
   function tick(){ var ahead = document.hidden ? 1.6 : .12; if(AU.next < c.currentTime) AU.next = c.currentTime + .02; while(AU.next < c.currentTime + ahead){ hit(AU.next); AU.next += 60 / BPM; } }
   AU.loop = setInterval(tick, 25); tick();
 }
-/* dónde va lo que se está escuchando y su pico */
+/* where the sound you are hearing is, and its peak */
 function listen(now){
-  if(IN_PLUGIN){ PL.t = HOST.t < 0 ? -1 : HOST.t + Math.max(0, now - HOST.at); PL.busy = HOST.t >= 0 && now - HOST.at < 200; return; }   /* entre un aviso del plugin y el siguiente, sigue solo */
+  if(IN_PLUGIN){ PL.t = HOST.t < 0 ? -1 : HOST.t + Math.max(0, now - HOST.at); PL.busy = HOST.t >= 0 && now - HOST.at < 200; return; }   /* between one message from the plugin and the next, it moves on its own */
   if(!AU.ctx) return;
   var t = AU.ctx.currentTime - (AU.ctx.outputLatency || 0), h = -1; AU.hits.forEach(function(x){ if(x <= t) h = x; });
   PL.t = h < 0 ? -1 : (t - h) * 1000; if(h !== PL.hit){ PL.hit = h; PL.flash = 1; }
-  PL.busy = AU.hits.length > 0 && t < AU.hits[AU.hits.length - 1] + (WAVE ? WAVE.ms / 1000 : 0) + .1;   /* un golpe pedido que todavía no llegó al parlante también cuenta */
+  PL.busy = AU.hits.length > 0 && t < AU.hits[AU.hits.length - 1] + (WAVE ? WAVE.ms / 1000 : 0) + .1;   /* a hit that was asked for but hasn't reached the speaker yet also counts */
   AU.an.getFloatTimeDomainData(AU.tmp); var pk = 0; for(var i = 0; i < AU.tmp.length; i++){ var a = Math.abs(AU.tmp[i]); if(a > pk) pk = a; } level(pk, now);
 }
-/* WAV de 24 bits, igual al que exporta el plugin */
+/* 24-bit WAV, the same one the plugin exports */
 function wav24(o, sr){
   var n = o.L.length, ch = o.stereo ? 2 : 1, bytes = n * 3 * ch, d = new DataView(new ArrayBuffer(44 + bytes)), k = 44;
   function s4(at, s){ for(var i = 0; i < 4; i++) d.setUint8(at + i, s.charCodeAt(i)); }
@@ -1399,16 +1399,16 @@ function saveWav(){
   var a = el("a"); a.href = URL.createObjectURL(new Blob([wav24(SOUND, SR)], { type:"audio/wav" })); a.download = name; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000); say(L.m.wav + name);
 }
 
-/* ============================================================================================ arranque */
-/* escala la página para que entre entera en la ventana */
+/* ============================================================================================ start */
+/* scales the page so it fits whole in the window */
 function fit(){
   var m = document.querySelector("main"), b = document.body.style, z, r; b.zoom = 1;
   b.zoom = z = Math.max(.4, Math.min(innerWidth / m.offsetWidth, innerHeight / m.offsetHeight));
-  r = m.getBoundingClientRect(); if(r.bottom > innerHeight) b.zoom = z * innerHeight / r.bottom;      /* con escalas chicas, los renglones redondean para arriba */
+  r = m.getBoundingClientRect(); if(r.bottom > innerHeight) b.zoom = z * innerHeight / r.bottom;      /* at small scales, rows round up */
   draw();
 }
 function setLang(k){ LANG = k; L = TXT[k]; menu(false); build(); refresh(); save(); fit(); if(IN_PLUGIN) try{ localStorage.setItem("kick-explorer", JSON.stringify({ lang:k })); }catch(e){} }
-/* en la página, lo que estabas haciendo queda guardado en el navegador; en el plugin, con el proyecto (y el idioma, para todos) */
+/* on the web page, the browser keeps what you were doing; in the plugin, the project does (and the language is kept for all of them) */
 var saveT = 0;
 function save(){ if(IN_PLUGIN){ push(); return; } clearTimeout(saveT); saveT = setTimeout(function(){ try{ localStorage.setItem("kick-explorer", JSON.stringify({ v:V, lock:Object.keys(LOCK), pre:PRE.name, user:USER, lang:LANG, bpm:BPM })); }catch(e){} }, 250); }
 function load(){
@@ -1451,24 +1451,24 @@ document.addEventListener("keydown", function(e){
 });
 addEventListener("resize", fit);
 
-/* ============================================================================================ el puente con el plugin
-   En el plugin la verdad son los parámetros del DAW; la página los muestra y los mueve. De la página al plugin:
-     kx_ready                      la página está lista: el plugin contesta con kx_state
-     kx_set {vals}                 lo que movió la interfaz: solo lo que cambió, en las unidades de cada perilla
-     kx_grab {id}, kx_drop {id}    empieza y termina un arrastre: para el DAW es un solo gesto
-     kx_trig                       el botón Kick. Toca por el parámetro "Play", así se puede asignar a un pad
-     kx_hear                       tocar lo que acaba de cambiar (con el tema sonando no toca: se escucha en el próximo golpe)
-     kx_ui {ui, name}              lo que se guarda con el proyecto además de las perillas: preset, candados y la otra versión del A/B
-     kx_list, kx_save {name, text}, kx_del {file}    los presets propios: archivos en Documentos/Kick Explorer/Presets
-     kx_strip {...}                los textos de la franja de abajo, que no es parte de la página
-     kx_log                        un error, para ui.log
-   Del plugin a la página:
-     kx_state {vals, ui, user, bpm, rate, hits, alone}    todo: al abrir y cuando el DAW carga un estado
-     kx_params {vals}              lo que movió el DAW. No pasa por los candados ni por deshacer
-     kx_play {t, pk, hits}         por dónde va el golpe (en ms), el pico de salida y cuántos golpes hubo
-     kx_host {bpm, rate}           el tempo y la frecuencia del proyecto
-     kx_user {list, saved}         los presets propios; saved: si se pudo guardar el último
-     kx_wav {ok, name}, kx_hint {k}    se guardó un WAV; el mouse está sobre un botón de la franja */
+/* ============================================================================================ the bridge with the plugin
+   In the plugin, the truth is in the DAW's parameters; the page shows them and moves them. From the page to the plugin:
+     kx_ready                      the page is ready: the plugin answers with kx_state
+     kx_set {vals}                 what the interface moved: only what changed, in each knob's units
+     kx_grab {id}, kx_drop {id}    a drag starts and ends: for the DAW it is a single gesture
+     kx_trig                       the Kick button. It plays through the "Play" parameter, so it can be linked to a pad
+     kx_hear                       play what has just changed (not while the song is playing: you hear it on the next hit)
+     kx_ui {ui, name}              what is saved with the project besides the knobs: preset, padlocks and the other version of the A/B
+     kx_list, kx_save {name, text}, kx_del {file}    your own presets: files in Documents/Kick Explorer/Presets
+     kx_strip {...}                the texts of the strip at the bottom, which is not part of the page
+     kx_log                        an error, for ui.log
+   From the plugin to the page:
+     kx_state {vals, ui, user, bpm, rate, hits, alone}    everything: on opening and when the DAW loads a state
+     kx_params {vals}              what the DAW moved. It skips the padlocks and undo
+     kx_play {t, pk, hits}         where the hit is (in ms), the output peak and how many hits there have been
+     kx_host {bpm, rate}           the project's tempo and sample rate
+     kx_user {list, saved}         your own presets; saved: whether the last one could be saved
+     kx_wav {ok, name}, kx_hint {k}    a WAV was saved; the mouse is over a button of the strip */
 var SENT = {}, READY = false, UI_SENT = "", USER_TXT = "", HOST = { t:-1, at:0, alone:false };
 function uiText(){
   function pack(p){ return { name:p.name, author:p.author, style:p.style, params:p.params }; }
@@ -1482,7 +1482,7 @@ function push(){
 }
 function fromHost(vals){ IDS.concat("level").forEach(function(id){ if(vals[id] != null) V[id] = SENT[id] = snap(id, +vals[id]); }); }
 function hostInfo(o){
-  var r = o.rate >= 8000 && o.rate <= 48000 ? o.rate : 48000; if(r !== SR){ SR = r; dirty = true; }        /* a 96 kHz el dibujo es el mismo y cuesta el doble */
+  var r = o.rate >= 8000 && o.rate <= 48000 ? o.rate : 48000; if(r !== SR){ SR = r; dirty = true; }        /* at 96 kHz the drawing is the same and costs twice as much */
   if(o.bpm >= 20 && o.bpm <= 400 && o.bpm !== BPM){ BPM = o.bpm; draw(); }
   wake();
 }

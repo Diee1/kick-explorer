@@ -1,21 +1,21 @@
 /* ============================================================================================
-   Kick Explorer: el sintetizador (namespace kx). Todo se calcula, no hay samples: la misma receta da siempre el
-   mismo kick. Está escrito dos veces y las dos copias tienen que dar lo mismo (tests/check_js.js las compara):
-   acá, para el plugin, y en JavaScript (KX_SYNTH, en ui/kick-explorer.html), para la página.
+   Kick Explorer: the synthesizer (namespace kx). Everything is computed, there are no samples: the same recipe always
+   gives the same kick. It is written twice and both copies must give the same result (tests/check_js.js compares them):
+   here, for the plugin, and in JavaScript (KX_SYNTH, in ui/kick-explorer.html), for the web page.
 
-   En el orden en que suena:
-     - TRANSIENTE. El golpe (madera): de 1 a 4 resonancias que suenan y se apagan (síntesis modal: senos amortiguados,
-       mezclados con ruido filtrado en cada resonancia), con caída de tono al golpear. Va después de la saturación del
-       cuerpo (o antes, si se elige), así pega sin aplastarse. Además: click de ruido, tick afinado y punch (un empujón
-       de volumen al arranque), que pasan por la saturación junto con el cuerpo.
-     - CUERPO: un seno con barrido de tono en dos etapas hacia la nota final, con su volumen, saturación, filtros y room.
-     - COLA: el mismo seno del cuerpo (misma fase y mismo barrido, siempre en fase) con su propia envolvente.
-   Al final: clipper opcional, corte, normalizado a -0,3 dBFS y recortado hasta el silencio.
+   In the order you hear it:
+     - TRANSIENT. The knock (wood): 1 to 4 resonances that ring and die out (modal synthesis: decaying sines, mixed with
+       noise filtered at each resonance), with a pitch drop on impact. It goes after the body's saturation (or before it,
+       if you choose so): that way it hits without being squashed. Plus a noise click, a tuned tick and punch (a push of
+       volume at the start), which go through the saturation together with the body.
+     - BODY: a sine with a two-stage pitch sweep down to the end note, with its volume, saturation, filters and room.
+     - TAIL: the body's own sine (same phase and same sweep, always in phase) with a separate envelope.
+   At the end: optional clipper, cut, normalized to -0.3 dBFS and trimmed at the silence.
 
-   Con key, nada de lo que genera una nota desafina: el cuerpo va a la tónica (o a la quinta), el tick a la tónica, y el
-   golpe, el click y el room a notas de la escala.
+   With a key, nothing that makes a note is out of tune: the body goes to the root (or the fifth), the tick to the root,
+   and the knock, the click and the room to notes of the scale.
 
-   Synth::prepare() es lo único que reserva memoria; render() no reserva.
+   Synth::prepare() is the only thing that allocates memory; render() doesn't.
    ============================================================================================ */
 #pragma once
 #include "lab/Dsp.h"
@@ -23,42 +23,42 @@
 
 namespace kx {
 
-/* Los IDs (la columna "id" de SPECS) son fijos: no se renombran, no se borran ni se reordenan. Los parámetros nuevos
-   van siempre al final y con un valor neutro, así las recetas y los proyectos viejos suenan igual. */
+/* The IDs (the "id" column in SPECS) are frozen: never rename, remove or reorder them. New parameters always go at the
+   end and with a neutral value, so old recipes and projects sound the same. */
 enum Id {
-  /* cuerpo, click, tick, punch, saturación, filtros, room y key */
+  /* body, click, tick, punch, saturation, filters, room and key */
   END, START, T1, T2, MIX, TRANS, PHASE, ATT, HOLD, DEC, CURVE, CLICK, CDUR, CTONE, CQ, DRIVE, DTYPE, ASYM, HP, LP,
   CFLT, NHP, NLP, PLEV, PDUR, TLEV, TFREQ, TDUR, TSQ, TSW, GRIT, GDRIVE, ROOM, RTIME, RSIZE, RTONE, CUT,
   TON, KEY, KMODE, KOCT, KTGT, RTUNE,
-  /* golpe (madera) */
+  /* knock (wood) */
   G_LEV, G_F, G_N, G_SPR, G_TILT, G_DEC, G_DAMP, G_NOISE, G_Q, G_BEND, G_BT, G_ATT, G_SAT, G_TUNE, G_PRE,
-  /* cola */
+  /* tail */
   CL_LEV, CL_FROM, CL_XF, CL_HOLD, CL_DEC, CL_CURVE, CL_HP, CL_SAT,
-  /* salida */
+  /* output */
   M_CLIP, M_CTYPE, MON,
-  /* interruptores de cada bloque (el del tick es TON): apagan sin perder el nivel */
+  /* each block's switch (the tick's is TON): they turn it off without losing its level */
   G_ON, C_ON, P_ON, S_ON, F_ON, R_ON, CL_ON, M_ON,
   NP
 };
 
-/* name y group: como los muestra el host (en inglés). def: el valor neutro, con el que se completa una receta a la que
-   le falta algo (no es el de fábrica). */
+/* name and group: as the host shows them. def: the neutral value, used to fill in whatever a recipe is missing (it is not
+   the factory value). */
 struct Spec { const char* id; const char* name; const char* group; double min, max, step, def; const char* unit; bool log; };
 extern const Spec SPECS[NP];
 
-/* el kick de fábrica */
-extern const double FABRICA[NP];
-extern const char* const FABRICA_NAME;
-void fabrica(double* p);
+/* the factory kick */
+extern const double FACTORY[NP];
+extern const char* const FACTORY_NAME;
+void factory(double* p);
 void defaults(double* p);
 
-double ratio(const double* p);     /* cuánto se corre el tono de todo el kick (key o Transponer) */
-double maxSeconds();               /* el golpe más largo posible */
+double ratio(const double* p);     /* how much the pitch of the whole kick is shifted (key or Transpose) */
+double maxSeconds();               /* the longest possible hit */
 
 struct Synth {
   void prepare(double sr);
-  /* renderiza la receta. L/R: lo que suena (según "Escuchar"). layer[0..2]: golpe, cuerpo y cola por separado (mono, con
-     la misma ganancia que en la mezcla, antes del room y del clipper). */
+  /* renders a recipe. L/R: what you hear (depending on "Listen to"). layer[0..2]: knock, body and tail on their own (mono,
+     with the same gain as in the mix, before the room and the clipper). */
   int render(const double* recipe);
   const double* L = nullptr; const double* R = nullptr;
   const double* layer[3] = {};

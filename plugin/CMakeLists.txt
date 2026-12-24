@@ -1,11 +1,11 @@
-# Kick Explorer, el plugin: VST3 + Standalone. La interfaz es ui/kick-explorer.html, que va adentro del binario.
+# Kick Explorer, the plugin: VST3 + Standalone. The interface is ui/kick-explorer.html, embedded in the binary.
 set(KX_COPY)
 if(KX_COPY_PLUGIN)
   file(TO_CMAKE_PATH "$ENV{LOCALAPPDATA}/Programs/Common/VST3" KX_VST3_DIR)
   set(KX_COPY COPY_PLUGIN_AFTER_BUILD TRUE VST3_COPY_DIR "${KX_VST3_DIR}")
 endif()
 
-# PLUGIN_CODE y PLUGIN_MANUFACTURER_CODE identifican al plugin en los proyectos guardados: no se cambian nunca
+# PLUGIN_CODE and PLUGIN_MANUFACTURER_CODE identify the plugin in saved projects: never change them
 juce_add_plugin(KickExplorer
   COMPANY_NAME "Diee"
   PLUGIN_MANUFACTURER_CODE Diee

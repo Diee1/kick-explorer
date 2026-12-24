@@ -3,7 +3,7 @@
 #include "KxUiData.h"
 #include <limits>
 
-/* la paleta de la página */
+/* the page's palette */
 namespace pal {
 static const juce::Colour bg(0xff121318), panel(0xff191a20), panel2(0xff22242c), hover(0xff292b35), line(0xff2d2f39), dim(0xff6b6c7b),
   ink(0xfff1f0f5), muted(0xffa4a4b2), knock(0xffec5fae), knockHi(0xfff27bbd), knockInk(0xff1d0814), out(0xffdcdce6);
@@ -11,7 +11,7 @@ static const juce::Colour bg(0xff121318), panel(0xff191a20), panel2(0xff22242c),
 static juce::Font uiFont(float size, bool bold = false) { return juce::Font(juce::FontOptions("Segoe UI", size, bold ? juce::Font::bold : juce::Font::plain)); }
 static juce::Font numFont(float size) { return juce::Font(juce::FontOptions("Bahnschrift", "Condensed", size)); }
 
-/* la página va adentro del plugin, no es un archivo suelto */
+/* the page is embedded in the plugin, it is not a loose file */
 static std::optional<juce::WebBrowserComponent::Resource> getResource(const juce::String& url) {
   const auto path = url.fromFirstOccurrenceOf("/", false, false).upToFirstOccurrenceOf("?", false, false);
   if (path.isNotEmpty() && path != "index.html") return std::nullopt;
@@ -22,7 +22,9 @@ static std::optional<juce::WebBrowserComponent::Resource> getResource(const juce
 juce::WebBrowserComponent::Options KXEditor::makeOptions() {
   using Opt = juce::WebBrowserComponent::Options;
   return Opt{}
-    .withBackend(Opt::Backend::webview2)
+   #if JUCE_WINDOWS
+    .withBackend(Opt::Backend::webview2)                       /* elsewhere, the system's own browser */
+   #endif
     .withWinWebView2Options(Opt::WinWebView2{}.withUserDataFolder(kxfiles::appData().getChildFile("WebView2"))
                               .withBackgroundColour(pal::bg).withStatusBarDisabled().withBuiltInErrorPageDisabled())
     .withNativeIntegrationEnabled()
@@ -45,7 +47,7 @@ juce::WebBrowserComponent::Options KXEditor::makeOptions() {
 }
 
 KXEditor::KXEditor(KXProcessor& p) : AudioProcessorEditor(p), proc(p) {
-  const auto size = proc.editorSize;                           /* antes de poner los límites: resized() lo pisa */
+  const auto size = proc.editorSize;                           /* before setting the limits: resized() overwrites it */
   const int n = kx::numParams();
   lastSent.assign((size_t)n, std::numeric_limits<double>::quiet_NaN());
   for (int i = kx::FIRST; i < n; i++) index[juce::String::fromUTF8(kx::param(i).id.c_str())] = i;
@@ -77,8 +79,8 @@ KXEditor::KXEditor(KXProcessor& p) : AudioProcessorEditor(p), proc(p) {
     c->setWantsKeyboardFocus(false); addAndMakeVisible(c);
   }
 
-  /* la página se escala sola para llenar la ventana (fit()). El tamaño de arranque entra en una pantalla de 1080 al 125 % con el
-     DAW alrededor; agrandar la ventana agranda todo, y el tamaño queda guardado con el proyecto */
+  /* the page scales itself to fill the window (fit()). The initial size fits a 1080p screen at 125% with the DAW around it; a
+     bigger window makes everything bigger, and the size is saved with the project */
   setResizable(true, true);
   setResizeLimits(900, 450, 2600, 1600);
   setSize(size.x, size.y);
@@ -107,7 +109,7 @@ void KXEditor::resized() {
   proc.editorSize = { getWidth(), getHeight() };
 }
 
-/* ---------- la franja de abajo ---------- */
+/* ---------- the strip at the bottom ---------- */
 void KXEditor::StripButton::paintButton(juce::Graphics& g, bool over, bool down) {
   const auto r = getLocalBounds().toFloat().reduced(.5f);
   g.setColour(over || down ? pal::panel2 : pal::panel); g.fillRoundedRectangle(r, 7);
@@ -119,7 +121,7 @@ void KXEditor::DragArea::paint(juce::Graphics& g) {
   const auto r = getLocalBounds().toFloat();
   g.setColour(isMouseOver() ? pal::knockHi : pal::knock); g.fillRoundedRectangle(r, 7);
   g.setColour(pal::knockInk);
-  for (int x = 0; x < 2; x++) for (int y = 0; y < 3; y++) g.fillEllipse(12.f + (float)x * 5, r.getCentreY() - 6.2f + (float)y * 5, 2.4f, 2.4f);   /* de dónde se agarra */
+  for (int x = 0; x < 2; x++) for (int y = 0; y < 3; y++) g.fillEllipse(12.f + (float)x * 5, r.getCentreY() - 6.2f + (float)y * 5, 2.4f, 2.4f);   /* the grip */
   g.setFont(uiFont(16, true)); g.drawText(label, getLocalBounds().withTrimmedLeft(24).withTrimmedRight(8), juce::Justification::centred);
 }
 void KXEditor::DragArea::mouseDrag(const juce::MouseEvent& e) {
@@ -151,7 +153,7 @@ void KXEditor::onStrip(const juce::var& m) {
   saveBtn.setButtonText(m["save"].toString()); folderBtn.setButtonText(m["folder"].toString());
   level.label = m["level"].toString(); level.setTitle(level.label); level.comma = m["comma"].toString(); level.repaint();
 }
-/* la línea de ayuda de la página también explica la franja */
+/* the page's help line also explains the strip */
 void KXEditor::hint(const juce::String& what) { auto* o = new juce::DynamicObject(); o->setProperty("k", what); emit("kx_hint", o); }
 
 juce::File KXEditor::writeWav() {
@@ -160,7 +162,7 @@ juce::File KXEditor::writeWav() {
   return f;
 }
 
-/* ---------- el puente ---------- */
+/* ---------- the bridge ---------- */
 void KXEditor::sendState() {
   endGestures();
   auto* vals = new juce::DynamicObject(); juce::var v(vals);
@@ -209,7 +211,7 @@ void KXEditor::endGestures() { for (int i : held) proc.param(i)->endChangeGestur
 void KXEditor::timerCallback() {
   if (!ready) return;
   if (proc.stateVersion() != lastState) { sendState(); return; }
-  /* lo que movió el DAW: automatización, una controladora */
+  /* what the DAW moved: automation, a controller */
   auto* vals = new juce::DynamicObject(); juce::var v(vals);
   for (auto& [id, i] : index) {
     const double x = proc.paramValue(i);
@@ -220,7 +222,7 @@ void KXEditor::timerCallback() {
     lastBpm = proc.hostBpm(); lastRate = proc.getSampleRate();
     auto* o = new juce::DynamicObject(); o->setProperty("bpm", lastBpm); o->setProperty("rate", lastRate); emit("kx_host", o);
   }
-  /* lo que suena: el cursor de la onda y el medidor. Solo si suena algo, o si recién paró */
+  /* what is playing: the cursor on the wave and the meter. Only while something plays, or right after it stops */
   const float ms = proc.playMs(), pk = proc.takePeak(); const int h = proc.hits();
   const bool playing = ms >= 0 || pk > 1e-5f;
   if (playing || wasPlaying || h != lastHits) {

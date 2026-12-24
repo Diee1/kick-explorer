@@ -12,22 +12,22 @@ KXProcessor::KXProcessor()
     raw.push_back(apvts.getRawParameterValue(U(kx::param(i).id)));
     params.push_back(apvts.getParameter(U(kx::param(i).id)));
   }
-  preset_ = U(kx::FABRICA_NAME);
+  preset_ = U(kx::FACTORY_NAME);
   startTimerHz(30);
 }
 
 KXProcessor::~KXProcessor() { stopTimer(); stopThread(2000); }
 
-/* ---------- los parámetros que ve el host ----------
-   Van en una lista plana, en el orden de la tabla: hay hosts que recuerdan una automatización por el número de parámetro, y con
-   grupos una perilla nueva correría a todas las que siguen. El grupo ya está en el nombre ("Knock · Pitch"). */
+/* ---------- the parameters the host sees ----------
+   A flat list, in the order of the table: some hosts remember automation by parameter number, and with groups a new knob would
+   shift all the ones after it. The group is already in the name ("Knock · Pitch"). */
 juce::AudioProcessorValueTreeState::ParameterLayout KXProcessor::createLayout() {
   using kx::PType;
   juce::AudioProcessorValueTreeState::ParameterLayout layout;
   for (int i = 0; i < N; i++) {
     const kx::Param& s = kx::param(i);
     juce::ParameterID pid(U(s.id), 1);
-    /* los textos dependen de otras perillas (con key, la nota que se lee es la que suena) */
+    /* the texts depend on other knobs (with a key, the note you read is the one you hear) */
     auto values = [this](std::vector<double>& all) {
       all.resize((size_t)kx::numParams());
       if ((int)raw.size() == N) currentValues(all.data()); else kx::defaultValues(all.data());
@@ -37,7 +37,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout KXProcessor::createLayout() 
     std::unique_ptr<juce::RangedAudioParameter> p;
     switch (s.type) {
       case PType::Float: {
-        /* JUCE redondea al paso por su cuenta: solo se lo damos si el valor de fábrica cae justo en él (el paso lo pone snapValue) */
+        /* JUCE rounds to the step on its own: it only gets one if the factory value falls right on it (snapValue does the stepping) */
         const bool onStep = std::fabs(std::round((s.def - s.min) / s.step) * s.step + s.min - s.def) < 1e-9;
         juce::NormalisableRange<float> range((float)s.min, (float)s.max, onStep ? (float)s.step : 0.0f);
         if (s.log) {
@@ -83,14 +83,14 @@ juce::AudioProcessorValueTreeState::ParameterLayout KXProcessor::createLayout() 
 
 void KXProcessor::currentValues(double* out) const { for (int i = 0; i < N; i++) out[i] = paramValue(i); }
 
-/* "Tocar" es un botón: dispara al pasar a On y vuelve solo a Off */
+/* "Play" is a button: it fires when it goes On and returns to Off by itself */
 void KXProcessor::timerCallback() {
   if (!audOff.exchange(false)) return;
   auto* p = params[(size_t)kx::AUD];
   p->beginChangeGesture(); p->setValueNotifyingHost(0.0f); p->endChangeGesture();
 }
 
-/* ---------- el cálculo del kick, fuera del hilo de audio ---------- */
+/* ---------- rendering the kick, off the audio thread ---------- */
 bool KXProcessor::renderIfChanged() {
   std::lock_guard<std::mutex> lk(renderMx);
   double p[kx::NP];
@@ -111,7 +111,7 @@ bool KXProcessor::renderIfChanged() {
 void KXProcessor::run() {
   while (!threadShouldExit()) {
     if (hold_.load() == 0) {
-      const bool want = wantPlay.exchange(false);              /* antes de mirar las perillas: lo que cambió antes de pedirlo ya entra */
+      const bool want = wantPlay.exchange(false);              /* before reading the knobs: whatever changed before the request is included */
       renderIfChanged();
       if (want) playAt.store(juce::Time::getMillisecondCounter() | 1u);
     }
@@ -143,9 +143,9 @@ bool KXProcessor::isBusesLayoutSupported(const BusesLayout& layouts) const {
   return layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo() && layouts.getMainInputChannelSet().isDisabled();
 }
 
-/* ---------- el hilo de audio ----------
-   Un buffer no se pisa mientras suena: cada voz lo cuenta en "users". El audio suma antes de confirmar que sigue publicado y
-   el cálculo publica antes de mirar quién lo usa. */
+/* ---------- the audio thread ----------
+   A buffer is never overwritten while it plays: each voice counts itself in "users". The audio thread adds itself before checking
+   that the buffer is still the published one, and the render thread publishes before looking at who is using it. */
 int KXProcessor::acquire() {
   for (;;) {
     int r = ready.load();
@@ -201,7 +201,7 @@ void KXProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffe
   const float aud = (float)paramValue(kx::AUD);
   if (aud > .5f && prevAud <= .5f) { noteOn(); audOff.store(true); }
   prevAud = aud;
-  /* lo que pidió la interfaz. Si el host no estaba procesando, un pedido viejo no suena de golpe al volver */
+  /* what the interface asked for. If the host wasn't processing, an old request doesn't suddenly play when it comes back */
   if (auto at = playAt.exchange(0)) if (juce::Time::getMillisecondCounter() - at < 500) noteOn();
   for (const auto meta : midi) {
     if (!meta.getMessage().isNoteOn()) continue;
@@ -214,7 +214,7 @@ void KXProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiBuffe
   if (!levelPrimed) { prevLevel = lv; levelPrimed = true; }
   if (lv != 1.f || prevLevel != 1.f) buffer.applyGainRamp(0, n, prevLevel, lv);
   prevLevel = lv;
-  /* para la interfaz: dónde va el golpe que no se está yendo, y el pico de lo que sale */
+  /* for the interface: where the hit that isn't fading out is, and the output peak */
   float ms = -1.f;
   for (const auto& v : voices) if (v.slot >= 0 && !v.fading) ms = (float)(v.pos / sr * 1000);
   playMs_.store(ms, std::memory_order_relaxed);
@@ -236,7 +236,7 @@ juce::AudioProcessorEditor* KXProcessor::createEditor() { return new juce::Gener
 juce::AudioProcessorEditor* KXProcessor::createEditor() { return new KXEditor(*this); }
 #endif
 
-/* ---------- exportar ---------- */
+/* ---------- export ---------- */
 juce::File KXProcessor::exportWav(const juce::File& dir) const {
   std::vector<double> all((size_t)N); currentValues(all.data());
   const double* v = all.data() + kx::FIRST;
@@ -255,9 +255,9 @@ juce::File KXProcessor::exportWav(const juce::File& dir) const {
       o.writeByte((char)(q & 255)); o.writeByte((char)((q >> 8) & 255)); o.writeByte((char)((q >> 16) & 255));
     }
 
-  /* "Diee Kick (F#m) 3fa9c21b.wav". El código sale del sonido (FNV-1a): el mismo kick da siempre el mismo archivo. Y si por
-     casualidad dos kicks distintos dieran el mismo nombre, el segundo lleva otro: nunca se devuelve ni se pisa uno viejo, porque
-     los proyectos del DAW apuntan a estos archivos */
+  /* "Diee Kick (F#m) 3fa9c21b.wav". The code comes from the sound (FNV-1a): the same kick always gives the same file. And if two
+     different kicks ever gave the same name, the second one gets another: an old file is never returned or overwritten, because
+     DAW projects point to these files */
   static const char* const PART[] = { "", " Knock", " Body", " Tail" };
   juce::uint64 h = 14695981039346656037ull;
   for (size_t k = 0; k < o.getDataSize(); k++) h = (h ^ ((const juce::uint8*)o.getData())[k]) * 1099511628211ull;
@@ -277,7 +277,7 @@ juce::File KXProcessor::exportWav(const juce::File& dir) const {
   return {};
 }
 
-/* ---------- lo que se guarda con el proyecto ---------- */
+/* ---------- what is saved with the project ---------- */
 void KXProcessor::setUi(const juce::String& text, const juce::String& preset) { const juce::ScopedLock lk(uiMx); ui_ = text; preset_ = preset; }
 
 void KXProcessor::getStateInformation(juce::MemoryBlock& destData) {
@@ -294,8 +294,8 @@ void KXProcessor::setStateInformation(const void* data, int sizeInBytes) {
   if (!xml || !xml->hasTagName(apvts.state.getType())) return;
   auto state = juce::ValueTree::fromXml(*xml);
   for (int i = 0; i < N; i++) {
-    /* una perilla que el proyecto no trae (se guardó con una versión anterior) va en neutro: así suena como sonaba. Y "Tocar"
-       siempre arranca en Off */
+    /* a knob missing from the project (saved with an older version) goes to neutral, so it sounds the way it did. And "Play"
+       always starts Off */
     auto p = state.getChildWithProperty("id", U(kx::param(i).id));
     if (p.isValid() && i != kx::AUD) continue;
     if (!p.isValid()) { p = juce::ValueTree("PARAM"); p.setProperty("id", U(kx::param(i).id), nullptr); state.appendChild(p, nullptr); }

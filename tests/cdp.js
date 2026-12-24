@@ -1,12 +1,12 @@
-/* Maneja una página de Edge o Chrome por el protocolo de depuración, con el mouse y el teclado simulados. Lo usan ui_test.js
-   (la página en un navegador sin ventana) y vst3_test.js (la página adentro del plugin). */
+/* Drives an Edge or Chrome page through the debugging protocol, with simulated mouse and keyboard. Used by ui_test.js (the page in
+   a browser without a window) and vst3_test.js (the page inside the plugin). */
 "use strict";
 const fs = require("fs"), path = require("path"), sleep = ms => new Promise(r => setTimeout(r, ms));
 
-/* la dirección de la página abierta en ese puerto (espera a que aparezca) */
+/* the address of the page open on that port (waits for it to show up) */
 async function find(port){
   for(let i = 0; i < 300; i++){ try{ const t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === "page" && t.webSocketDebuggerUrl); if(t) return t.webSocketDebuggerUrl; }catch(e){} await sleep(50); }
-  throw new Error("no hay ninguna página en el puerto " + port);
+  throw new Error("there is no page on port " + port);
 }
 async function connect(url, name, shots){
   const ws = new WebSocket(url); await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
@@ -16,11 +16,11 @@ async function connect(url, name, shots){
   const send = (method, params) => new Promise((ok, no) => { wait.set(++id, [ok, no]); ws.send(JSON.stringify({ id, method, params:params || {} })); });
   await send("Runtime.enable"); await send("Page.enable");
   const T = { name, errors, send, end:() => ws.close(),
-    loaded: async () => { for(let i = 0; i < 200; i++){ const r = await send("Runtime.evaluate", { expression:'document.readyState === "complete" && typeof WAVE === "object" && !!WAVE', returnByValue:true }); if(r.result.value) return; await sleep(50); } throw new Error(name + ": la página no cargó"); },
+    loaded: async () => { for(let i = 0; i < 200; i++){ const r = await send("Runtime.evaluate", { expression:'document.readyState === "complete" && typeof WAVE === "object" && !!WAVE', returnByValue:true }); if(r.result.value) return; await sleep(50); } throw new Error(name + ": the page didn't load"); },
     js: async code => { const r = await send("Runtime.evaluate", { expression:`(function(){ ${code} })()`, returnByValue:true, awaitPromise:true }); if(r.exceptionDetails) throw new Error(name + ": " + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; },
     mouse: (type, x, y, o) => send("Input.dispatchMouseEvent", Object.assign({ type, x, y, button:type === "mouseMoved" && !(o && o.held) ? "none" : "left", buttons:o && o.held ? 1 : 0, clickCount:1 }, o && o.extra)),
     rect: sel => T.js(`var e = document.querySelector(${JSON.stringify(sel)}); if(!e) return null; var r = e.getBoundingClientRect(); return { x:r.left + r.width / 2, y:r.top + r.height / 2, l:r.left, w:r.width, t:r.top, h:r.height };`),
-    click: async (sel, extra) => { const r = await T.rect(sel); if(!r) throw new Error(name + ": no está " + sel); await T.mouse("mouseMoved", r.x, r.y); await T.mouse("mousePressed", r.x, r.y, { extra }); await T.mouse("mouseReleased", r.x, r.y, { extra }); },
+    click: async (sel, extra) => { const r = await T.rect(sel); if(!r) throw new Error(name + ": can't find " + sel); await T.mouse("mouseMoved", r.x, r.y); await T.mouse("mousePressed", r.x, r.y, { extra }); await T.mouse("mouseReleased", r.x, r.y, { extra }); },
     drag: async (sel, dx, mod) => { const r = await T.rect(sel), x = r.l + r.w * .3, y = r.y, extra = { modifiers:mod || 0 }; await T.mouse("mouseMoved", x, y); await T.mouse("mousePressed", x, y, { extra });
       for(let i = 1; i <= 10; i++) await T.mouse("mouseMoved", x + dx * i / 10, y, { held:1, extra }); await T.mouse("mouseReleased", x + dx, y, { extra }); return r.w; },
     key: async (key, code, mod, txt) => { const o = { key, code:code || key, windowsVirtualKeyCode:{ Enter:13, Escape:27, z:90, y:89, " ":32 }[key] || 0, modifiers:mod || 0 }; await send("Input.dispatchKeyEvent", Object.assign({ type:txt ? "keyDown" : "rawKeyDown", text:txt }, o)); await send("Input.dispatchKeyEvent", Object.assign({ type:"keyUp" }, o)); },
@@ -29,7 +29,7 @@ async function connect(url, name, shots){
   };
   return T;
 }
-/* cuenta lo que se comprueba y muestra solo lo que falla */
+/* counts what is checked and prints only what fails */
 const score = { count:0, fails:0 };
-function check(ok, what, extra){ score.count++; if(!ok){ score.fails++; console.log("  FALLA " + what + (extra != null ? "  → " + (typeof extra === "string" ? extra : JSON.stringify(extra)) : "")); } return ok; }
+function check(ok, what, extra){ score.count++; if(!ok){ score.fails++; console.log("  FAIL  " + what + (extra != null ? "  → " + (typeof extra === "string" ? extra : JSON.stringify(extra)) : "")); } return ok; }
 module.exports = { sleep, find, connect, check, score };

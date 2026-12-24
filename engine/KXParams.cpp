@@ -59,13 +59,13 @@ std::vector<Param> buildTable() {
     auto ch = choicesOf(i);
     PType ty = isSwitch(i) ? PType::Bool : (!ch.empty() ? PType::Choice : (i == KOCT || i == G_N ? PType::Int : PType::Float));
     std::string gn = groupLabel(s.group);
-    t.push_back({ s.id, i == KEY ? gn : gn + " · " + s.name, s.group, gn, ty, s.min, s.max, s.step, FABRICA[i], s.log, ch });
+    t.push_back({ s.id, i == KEY ? gn : gn + " · " + s.name, s.group, gn, ty, s.min, s.max, s.step, FACTORY[i], s.log, ch });
   }
   return t;
 }
 const std::vector<Param>& table() { static const std::vector<Param> t = buildTable(); return t; }
 
-/* el primer número del texto (coma o punto; ×1000 si dice kHz) */
+/* the first number in the text (comma or dot; ×1000 if it says kHz) */
 double firstNumber(const std::string& t, bool& ok) {
   static const std::string NUM = "+-0123456789.,";
   size_t a = t.find_first_of(NUM);
@@ -82,10 +82,10 @@ std::string lower(const std::string& s) {
   while (!t.empty() && t.back() == ' ') t.pop_back();
   return t;
 }
-/* cuánto corre la key el tono de la perilla i (1 si no la corre) */
+/* how much the key shifts the pitch shown by knob i (1: not at all) */
 double pitchRatio(int id, const double* all) {
   if (id != END && id != START) return 1;
-  double p[NP]; if (all) for (int j = 0; j < NP; j++) p[j] = all[FIRST + j]; else fabrica(p);
+  double p[NP]; if (all) for (int j = 0; j < NP; j++) p[j] = all[FIRST + j]; else factory(p);
   return ratio(p);
 }
 
@@ -100,12 +100,12 @@ double snapValue(int i, double v) {
   const Param& s = param(i);
   if (s.type == PType::Bool || s.type == PType::Trigger) return v > .5 ? 1 : 0;
   if (std::fabs(v - s.def) < 1e-6 * std::max(1.0, std::fabs(s.def))) return s.def;
-  if (s.step < 1) { double inv = lab::jsRound(1 / s.step); v = lab::jsRound(v * inv) / inv; }     /* n / 100 = el double más cercano a "0.06" */
+  if (s.step < 1) { double inv = lab::jsRound(1 / s.step); v = lab::jsRound(v * inv) / inv; }     /* n / 100 = the double closest to "0.06" */
   else v = lab::jsRound(v / s.step) * s.step;
   return std::min(s.max, std::max(s.min, v));
 }
 
-/* el número va siempre adelante, para que el host lo pueda leer */
+/* the number always goes first, so the host can read it back */
 std::string formatValue(int i, double v, const double* all) {
   const Param& s = param(i); const int id = i - FIRST;
   if (s.type == PType::Bool || s.type == PType::Trigger) return v > .5 ? "On" : "Off";

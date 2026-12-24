@@ -5,14 +5,14 @@
 #include <mutex>
 #include <vector>
 
-/* Kick Explorer como instrumento (VST3 y Standalone).
-   - El kick se calcula antes de que haga falta: un hilo mira las perillas cada 5 ms y, si cambiaron, lo calcula entero en uno
-     de SLOTS buffers ya reservados y lo publica. El hilo de audio solo lo reproduce, sin locks ni reservas de memoria.
-     Cuando el DAW exporta más rápido que en tiempo real, se calcula en el momento: el archivo sale como lo que se escucha.
-   - Cualquier nota MIDI dispara; la nota y la velocidad no cambian nada (la afinación la pone la key). Un golpe nuevo corta al
-     anterior con un fundido de 5 ms.
-   - El proyecto guarda las perillas y, en "ui", lo que es de la interfaz (el preset, los candados y la otra versión del A/B):
-     un texto que arma y entiende la página. */
+/* Kick Explorer as an instrument (VST3 and Standalone).
+   - The kick is rendered before it is needed: a thread checks the knobs every 5 ms and, if they changed, renders the whole kick
+     into one of SLOTS preallocated buffers and publishes it. The audio thread only plays it back, with no locks and no
+     allocations. When the DAW exports faster than real time, it is rendered on the spot: the file comes out the way you hear it.
+   - Any MIDI note triggers it; neither the note nor the velocity change anything (the key sets the tuning). A new hit cuts the
+     previous one with a 5 ms fade.
+   - The project saves the knobs and, in "ui", what belongs to the interface (the preset, the padlocks and the other version of
+     the A/B): a text that only the page writes and reads. */
 class KXProcessor : public juce::AudioProcessor, private juce::Timer, private juce::Thread {
 public:
   KXProcessor();
@@ -41,27 +41,27 @@ public:
   void getStateInformation(juce::MemoryBlock& destData) override;
   void setStateInformation(const void* data, int sizeInBytes) override;
 
-  /* ---- perillas (índices de kx::param) ---- */
+  /* ---- knobs (kx::param indexes) ---- */
   juce::RangedAudioParameter* param(int i) const { return params[(size_t)i]; }
   double paramValue(int i) const { return kx::snapValue(i, raw[(size_t)i]->load(std::memory_order_relaxed)); }
-  void currentValues(double* out) const;                       /* toda la tabla: numParams() valores */
-  /* mientras exista uno, no se calcula nada: para cambiar muchas perillas juntas (un preset) sin kicks a medio camino */
+  void currentValues(double* out) const;                       /* the whole table: numParams() values */
+  /* while one exists, nothing is rendered: to change many knobs at once (a preset) without half-way kicks */
   struct Hold { KXProcessor& p; explicit Hold(KXProcessor& q) : p(q) { p.hold_++; } ~Hold() { p.hold_--; } };
 
-  /* ---- para la interfaz ---- */
-  void audition();                                             /* tocar lo que acaba de cambiar (si el tema está sonando, no: se escucha en el próximo golpe) */
+  /* ---- for the interface ---- */
+  void audition();                                             /* play what has just changed (not while the song is playing: you hear it on the next hit) */
   long long renders() const { return published.load(); }
-  float playMs() const { return playMs_.load(std::memory_order_relaxed); }   /* dónde va el golpe, en ms (-1: no suena) */
+  float playMs() const { return playMs_.load(std::memory_order_relaxed); }   /* where the hit is, in ms (-1: not playing) */
   int hits() const { return hits_.load(std::memory_order_relaxed); }
-  float takePeak() { return peak_.exchange(0.f, std::memory_order_relaxed); }   /* el pico de salida desde la última lectura */
-  double hostBpm() const { return bpm_.load(std::memory_order_relaxed); }       /* 0: el host no lo dice */
+  float takePeak() { return peak_.exchange(0.f, std::memory_order_relaxed); }   /* the output peak since the last read */
+  double hostBpm() const { return bpm_.load(std::memory_order_relaxed); }       /* 0: the host doesn't say */
   void setUi(const juce::String& text, const juce::String& preset);
   juce::String ui() const { const juce::ScopedLock lk(uiMx); return ui_; }
   juce::String presetName() const { const juce::ScopedLock lk(uiMx); return preset_; }
-  int stateVersion() const { return stateVersion_.load(); }    /* sube cuando el host carga un estado: la interfaz se rearma */
+  int stateVersion() const { return stateVersion_.load(); }    /* goes up when the host loads a state: the interface reloads */
   juce::Point<int> editorSize{ 1150, 640 };
 
-  /* el kick como WAV de 24 bits a la frecuencia del proyecto, tal como suena (con "Escuchar"). Devuelve el archivo */
+  /* the kick as a 24-bit WAV at the project's sample rate, the way it sounds (including "Listen to"). Returns the file */
   juce::File exportWav(const juce::File& dir) const;
 
   static constexpr int SLOTS = 5, VOICES = 3;
@@ -100,7 +100,7 @@ private:
   std::atomic<double> bpm_{ 0 };
   juce::CriticalSection uiMx; juce::String ui_, preset_;
 
-  std::mutex renderMx;                                         /* el hilo de audio solo lo toma al exportar */
+  std::mutex renderMx;                                         /* the audio thread only takes it when exporting */
   kx::Synth synth;
   double last[kx::NP]; bool lastValid = false;
   double sr = 0; float fadeStep = 0;

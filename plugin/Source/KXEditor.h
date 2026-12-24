@@ -5,9 +5,9 @@
 #include <map>
 #include <set>
 
-/* La ventana del plugin: ui/kick-explorer.html en WebView2 y, abajo, una franja nativa con lo que una página no puede hacer
-   (arrastrar el WAV a una pista del DAW) y el volumen de salida. Lo que se dicen la página y el plugin está explicado en la
-   página, en "el puente con el plugin". Los textos de la franja los manda la página, en el idioma elegido. */
+/* The plugin window: ui/kick-explorer.html in WebView2 and, below it, a native strip with what a page can't do (dragging the
+   WAV onto a DAW track) and the output volume. What the page and the plugin say to each other is documented in the page, under
+   "the bridge with the plugin". The page sends the strip's texts, in the chosen language. */
 class KXEditor : public juce::AudioProcessorEditor, private juce::Timer {
 public:
   explicit KXEditor(KXProcessor&);
@@ -16,7 +16,7 @@ public:
   void resized() override;
 
 private:
-  /* los botones de la franja, con el mismo dibujo que los de la página */
+  /* the strip's buttons, drawn like the page's */
   struct StripButton : juce::Button {
     std::function<void(bool)> onHover;
     explicit StripButton(const juce::String& t) : juce::Button(t) {}
@@ -60,13 +60,13 @@ private:
   StripButton saveBtn{ "Save WAV" }, folderBtn{ "Open folder" };
   LevelBar level;
   std::unique_ptr<juce::SliderParameterAttachment> levelAtt;
-  std::unique_ptr<juce::WebBrowserComponent> web;              /* vacío si en la máquina falta WebView2 */
+  std::unique_ptr<juce::WebBrowserComponent> web;              /* empty if this machine doesn't have WebView2 */
   juce::HyperlinkButton getWebView;
   juce::String noWebView;
 
-  std::map<juce::String, int> index;                           /* id de la perilla -> su lugar en la tabla */
-  std::vector<double> lastSent;                                /* lo último que la página sabe de cada una */
-  std::set<int> held;                                          /* las que se están arrastrando */
+  std::map<juce::String, int> index;                           /* knob id -> its place in the table */
+  std::vector<double> lastSent;                                /* the last value the page knows of each one */
+  std::set<int> held;                                          /* the ones being dragged */
   bool ready = false, wasPlaying = false;
   int lastHits = 0, lastState = 0;
   double lastBpm = 0, lastRate = 0;

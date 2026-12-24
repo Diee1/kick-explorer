@@ -1,11 +1,11 @@
 #pragma once
 #include <juce_core/juce_core.h>
 
-/* Lo que Kick Explorer guarda en el disco:
-     Documentos/Kick Explorer            los WAV exportados
-     Documentos/Kick Explorer/Presets    los presets propios, uno por archivo y con el mismo formato que la carpeta presets/ del
-                                         repo: el que te guste se puede mandar tal cual
-     %APPDATA%/Kick Explorer             los datos del navegador de la interfaz y ui.log (sus errores) */
+/* What Kick Explorer saves to disk:
+     Documents/Kick Explorer            the exported WAVs
+     Documents/Kick Explorer/Presets    your own presets, one per file and in the same format as the repo's presets/ folder: if
+                                        you like one, you can send it as it is
+     %APPDATA%/Kick Explorer            the interface's browser data and ui.log (its errors) */
 namespace kxfiles {
 
 juce::File documents();
@@ -13,12 +13,12 @@ juce::File presets();
 juce::File appData();
 void log(const juce::String& line);
 
-/* un nombre que sirva para un archivo: sin los caracteres que Windows no acepta (el # de "F#m" sí se puede) */
+/* a name that works for a file: without the characters Windows rejects (the # in "F#m" is fine) */
 juce::String safeName(const juce::String& name, const juce::String& ifEmpty);
 
-/* [{ file, text }], en orden alfabético */
+/* [{ file, text }], in alphabetical order */
 juce::var listPresets(const juce::File& dir);
-/* guarda (o pisa, si ya había uno con ese nombre). Nunca pisa un preset distinto que por casualidad dé el mismo nombre de archivo */
+/* saves (or replaces, if there was one with that name). Never replaces a different preset that happens to give the same file name */
 juce::File savePreset(const juce::File& dir, const juce::String& name, const juce::String& text, bool toTrash = true);
 bool deletePreset(const juce::File& dir, const juce::String& file, bool toTrash = true);
 

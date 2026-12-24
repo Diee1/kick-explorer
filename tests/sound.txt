@@ -1,4 +1,4 @@
-receta diee0 44100 34354 1
+recipe diee0 44100 34354 1
 end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 curve=3.02 click=5.4 cdur=50 ctone=523 cq=1.46 drive=2.1 dtype=1 asym=0 hp=10 lp=20000 cflt=0 nhp=200 nlp=1000 plev=14.2 pdur=18.8 tlev=-60 tfreq=500 tdur=8 tsq=100 tsw=1 grit=100 gdrive=0 room=2 rtime=2000 rsize=150 rtone=16000 cut=776 ton=0 key=6 kmode=0 koct=0 ktgt=0 rtune=0 g_lev=-1.1 g_f=1007 g_n=4 g_spr=1.6 g_tilt=-30 g_dec=10 g_damp=1 g_noise=30 g_q=8 g_bend=4 g_bt=2 g_att=0.1 g_sat=0 g_tune=1 g_pre=0 cl_lev=-60 cl_from=60 cl_xf=30 cl_hold=120 cl_dec=300 cl_curve=2 cl_hp=10 cl_sat=0 m_clip=1.6 m_ctype=1 mon=0
 0 0.15809727568753368 0.15809727568753368
 22 -0.96605087898981334 -0.96605087898981334
@@ -40,7 +40,7 @@ end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 cur
 30919 0.0021064266367156036 -0.0054718441369168832
 32613 0.0037982575989798806 0.0019737225984429473
 34353 -9.3054200828296803e-06 3.6285754758875606e-05
-receta diee3 44100 34353 1
+recipe diee3 44100 34353 1
 end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 curve=3.02 click=5.4 cdur=50 ctone=523 cq=1.46 drive=2.1 dtype=1 asym=0 hp=10 lp=20000 cflt=0 nhp=200 nlp=1000 plev=14.2 pdur=18.8 tlev=-60 tfreq=500 tdur=8 tsq=100 tsw=1 grit=100 gdrive=0 room=2 rtime=2000 rsize=150 rtone=16000 cut=776 ton=0 key=3 kmode=0 koct=-1 ktgt=1 rtune=0 g_lev=-1.1 g_f=1007 g_n=4 g_spr=1.6 g_tilt=-30 g_dec=10 g_damp=1 g_noise=30 g_q=8 g_bend=4 g_bt=2 g_att=0.1 g_sat=0 g_tune=1 g_pre=0 cl_lev=-60 cl_from=60 cl_xf=30 cl_hold=120 cl_dec=300 cl_curve=2 cl_hp=10 cl_sat=0 m_clip=1.6 m_ctype=1 mon=0
 0 0.15809727568753368 0.15809727568753368
 22 -0.96605087898981334 -0.96605087898981334
@@ -82,7 +82,7 @@ end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 cur
 30919 0.0012818305455476486 -0.0009279334681960269
 32612 0.0003619905874381763 0.00026742108300899242
 34352 -2.7625319238540067e-05 -4.8325431700108707e-05
-receta diee20 44100 34353 1
+recipe diee20 44100 34353 1
 end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 curve=3.02 click=5.4 cdur=50 ctone=523 cq=1.46 drive=2.1 dtype=1 asym=0 hp=10 lp=20000 cflt=0 nhp=200 nlp=1000 plev=14.2 pdur=18.8 tlev=-60 tfreq=500 tdur=8 tsq=100 tsw=1 grit=100 gdrive=0 room=2 rtime=2000 rsize=150 rtone=16000 cut=776 ton=0 key=8 kmode=0 koct=0 ktgt=0 rtune=0 g_lev=-1.1 g_f=1007 g_n=4 g_spr=1.6 g_tilt=-30 g_dec=10 g_damp=1 g_noise=30 g_q=8 g_bend=4 g_bt=2 g_att=0.1 g_sat=0 g_tune=1 g_pre=0 cl_lev=-60 cl_from=60 cl_xf=30 cl_hold=120 cl_dec=300 cl_curve=2 cl_hp=10 cl_sat=0 m_clip=1.6 m_ctype=1 mon=0
 0 0.15809727568753368 0.15809727568753368
 22 -0.96605087898981334 -0.96605087898981334
@@ -124,7 +124,7 @@ end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 cur
 30919 0.0017325555967830375 -0.0027569214521377589
 32612 0.00281512467761882 -0.00073381769041233288
 34352 8.0048258244479319e-06 -6.3866576776305185e-05
-receta azar45 44100 55698 0
+recipe azar45 44100 55698 0
 end=65.05 start=1905 t1=13.8 t2=16 mix=82 trans=2.56 phase=38 att=9.3 hold=144 dec=1754 curve=0.58 click=-12.8 cdur=4.7 ctone=14952 cq=5.28 drive=14.1 dtype=2 asym=-2 hp=40 lp=738 cflt=0 nhp=98 nlp=1398 plev=24.2 pdur=0.8 tlev=-58.1 tfreq=631 tdur=1.6 tsq=16 tsw=1.66 grit=64 gdrive=7.3 room=65 rtime=55 rsize=50 rtone=691 cut=1260 ton=0 key=11 kmode=0 koct=0 ktgt=1 rtune=0 g_lev=10.7 g_f=187 g_n=3 g_spr=2.69 g_tilt=81 g_dec=10 g_damp=0.72 g_noise=50 g_q=1.9 g_bend=2.2 g_bt=1 g_att=4.21 g_sat=18.2 g_tune=1 g_pre=1 cl_lev=-8.83391008 cl_from=18 cl_xf=21.6 cl_hold=133.2 cl_dec=85 cl_curve=0.58 cl_hp=11 cl_sat=4.1 m_clip=6.2 m_ctype=1 mon=2
 0 0.0023489071171362797 0.0023489071171362797
 36 -0.026079646798636173 -0.026079646798636173
@@ -166,7 +166,7 @@ end=65.05 start=1905 t1=13.8 t2=16 mix=82 trans=2.56 phase=38 att=9.3 hold=144 d
 50130 0.18934309056293092 0.18934309056293092
 52877 0.35237659632498924 0.35237659632498924
 55697 0.005971630124907955 0.005971630124907955
-receta azar54 44100 46922 1
+recipe azar54 44100 46922 1
 end=117.26 start=134 t1=2.9 t2=59 mix=69 trans=-6.26 phase=169 att=21.2 hold=264 dec=741 curve=0.53 click=-39.2 cdur=0.6 ctone=280 cq=16.51 drive=35.9 dtype=2 asym=-36 hp=139 lp=634 cflt=1 nhp=10754 nlp=353 plev=1 pdur=2.3 tlev=-38.5 tfreq=6143 tdur=5.3 tsq=99 tsw=3.19 grit=14 gdrive=21 room=11 rtime=840 rsize=81 rtone=5088 cut=1061 ton=1 key=3 kmode=1 koct=-1 ktgt=1 rtune=1 g_lev=26.8 g_f=1633 g_n=1 g_spr=2.63 g_tilt=-5 g_dec=2.1 g_damp=1.36 g_noise=89 g_q=35.1 g_bend=22.7 g_bt=9 g_att=2.07 g_sat=4.5 g_tune=0 g_pre=0 cl_lev=-49.2 cl_from=373 cl_xf=6.9 cl_hold=254.7 cl_dec=14 cl_curve=2.5 cl_hp=146 cl_sat=17.3 m_clip=14.8 m_ctype=1 mon=0
 0 1.194861725304665e-06 1.194861725304665e-06
 30 -0.96605087898981334 -0.96605087898981334
@@ -208,7 +208,7 @@ end=117.26 start=134 t1=2.9 t2=59 mix=69 trans=-6.26 phase=169 att=21.2 hold=264
 42231 -0.37925152686526636 0.17777319753677481
 44545 -0.96605087898981334 -0.96605087898981334
 46921 -0.0019216245169175604 0.0031362190988502708
-receta azar63 44100 20462 1
+recipe azar63 44100 20462 1
 end=30.14 start=823 t1=6.3 t2=74 mix=42 trans=10.72 phase=174 att=12.5 hold=42.6 dec=328 curve=0.65 click=24.7 cdur=3.8 ctone=674 cq=3.05 drive=27.2 dtype=1 asym=29 hp=19 lp=609 cflt=0 nhp=1850 nlp=207 plev=0.4 pdur=0.3 tlev=4.7 tfreq=392 tdur=0.8 tsq=29 tsw=1.16 grit=39 gdrive=24.5 room=41 rtime=67 rsize=75 rtone=660 cut=461 ton=0 key=4 kmode=1 koct=0 ktgt=0 rtune=1 g_lev=-46.5 g_f=390 g_n=3 g_spr=1.31 g_tilt=-88 g_dec=77.2 g_damp=0.68 g_noise=98 g_q=39.4 g_bend=6.6 g_bt=0.2 g_att=1.41 g_sat=6.5 g_tune=1 g_pre=0 cl_lev=-13.53148114 cl_from=206 cl_xf=154.7 cl_hold=92.4 cl_dec=502 cl_curve=0.27 cl_hp=35 cl_sat=13.3 m_clip=12.9 m_ctype=0 mon=0
 0 0.0064518490656872143 0.0064518490656872143
 13 0.82711928792785616 0.82711928792785616
@@ -250,7 +250,7 @@ end=30.14 start=823 t1=6.3 t2=74 mix=42 trans=10.72 phase=174 att=12.5 hold=42.6
 18416 -0.21161187596791969 0.35825784624708851
 19425 0.42500482587836513 0.59977439474065852
 20461 0.0053993035672233267 0.005767077490097315
-receta azar72 44100 35284 0
+recipe azar72 44100 35284 0
 end=65.99 start=1436 t1=4.1 t2=8 mix=30 trans=-9.83 phase=146 att=72.6 hold=38.7 dec=93 curve=7.08 click=18.8 cdur=0.3 ctone=2201 cq=8.41 drive=23.2 dtype=2 asym=-90 hp=94 lp=501 cflt=1 nhp=110 nlp=4977 plev=24.5 pdur=38.4 tlev=22.4 tfreq=658 tdur=0.6 tsq=67 tsw=3.54 grit=91 gdrive=4.9 room=0 rtime=163 rsize=112 rtone=15642 cut=1196 ton=1 key=6 kmode=1 koct=0 ktgt=1 rtune=1 g_lev=-25.9 g_f=2727 g_n=4 g_spr=2.71 g_tilt=41 g_dec=2.7 g_damp=1.68 g_noise=36 g_q=1.2 g_bend=23 g_bt=0.4 g_att=4.26 g_sat=2.1 g_tune=1 g_pre=1 cl_lev=-30.8 cl_from=340 cl_xf=7.2 cl_hold=59.1 cl_dec=475 cl_curve=4.05 cl_hp=148 cl_sat=21.6 m_clip=6.2 m_ctype=1 mon=0
 0 -0.00080463136207885126 -0.00080463136207885126
 23 0.69987118262473191 0.69987118262473191
@@ -292,7 +292,7 @@ end=65.99 start=1436 t1=4.1 t2=8 mix=30 trans=-9.83 phase=146 att=72.6 hold=38.7
 31757 7.9429254670893804e-05 7.9429254670893804e-05
 33496 -1.8566560569998995e-06 -1.8566560569998995e-06
 35283 3.2477879475208969e-05 3.2477879475208969e-05
-receta azar81 44100 77924 1
+recipe azar81 44100 77924 1
 end=34.24 start=193 t1=9.5 t2=19 mix=44 trans=6.87 phase=123 att=53.7 hold=299.7 dec=1475 curve=0.54 click=-0.4 cdur=43.9 ctone=7858 cq=1.61 drive=0.6 dtype=1 asym=-80 hp=16 lp=582 cflt=1 nhp=64 nlp=452 plev=24.8 pdur=0.3 tlev=-11.5 tfreq=5955 tdur=10.1 tsq=22 tsw=2.88 grit=24 gdrive=12.7 room=90 rtime=1207 rsize=31 rtone=802 cut=1764 ton=0 key=11 kmode=0 koct=0 ktgt=1 rtune=0 g_lev=-47.6 g_f=498 g_n=1 g_spr=2.57 g_tilt=-3 g_dec=4.9 g_damp=1.73 g_noise=71 g_q=1.3 g_bend=15.1 g_bt=1 g_att=2.22 g_sat=21.6 g_tune=1 g_pre=0 cl_lev=-7.091231487 cl_from=210 cl_xf=1.4 cl_hold=187.2 cl_dec=1167 cl_curve=1.08 cl_hp=70 cl_sat=20.5 m_clip=23.2 m_ctype=0 mon=0
 0 0.00021950164571219239 0.00021950164571219239
 51 -0.63559057269180153 -0.63559057269180153
@@ -334,7 +334,7 @@ end=34.24 start=193 t1=9.5 t2=19 mix=44 trans=6.87 phase=123 att=53.7 hold=299.7
 70135 -0.94984591083955938 -0.96601555575363851
 73978 -0.9660254081074392 -0.96604877822798041
 77923 -0.0031786184016914568 0.0032083872782341632
-receta azar90 44100 54144 0
+recipe azar90 44100 54144 0
 end=33.53 start=420 t1=0.7 t2=7 mix=26 trans=1.26 phase=3 att=72.2 hold=222.3 dec=1091 curve=5.09 click=0 cdur=0.4 ctone=403 cq=8.62 drive=19.1 dtype=0 asym=-90 hp=108 lp=18050 cflt=0 nhp=194 nlp=2330 plev=15.6 pdur=10.3 tlev=-50.7 tfreq=2921 tdur=11.6 tsq=12 tsw=2.91 grit=4 gdrive=3.1 room=66 rtime=1076 rsize=41 rtone=1179 cut=1525 ton=1 key=5 kmode=1 koct=0 ktgt=1 rtune=1 g_lev=-50.6 g_f=547 g_n=4 g_spr=1.49 g_tilt=-64 g_dec=1.1 g_damp=0.94 g_noise=30 g_q=20.1 g_bend=15.8 g_bt=23.1 g_att=0.77 g_sat=18.9 g_tune=0 g_pre=1 cl_lev=-25.3 cl_from=82 cl_xf=22.9 cl_hold=168.9 cl_dec=24 cl_curve=0.69 cl_hp=89 cl_sat=1.6 m_clip=5 m_ctype=0 mon=2
 0 0.056138544906072355 0.056138544906072355
 35 0.27940326628228468 0.27940326628228468
@@ -376,7 +376,7 @@ end=33.53 start=420 t1=0.7 t2=7 mix=26 trans=1.26 phase=3 att=72.2 hold=222.3 de
 48732 5.1382715013694903e-05 5.1382715013694903e-05
 51402 0.00013021352863136837 0.00013021352863136837
 54143 3.1655361386800098e-05 3.1655361386800098e-05
-receta azar99 44100 63086 1
+recipe azar99 44100 63086 1
 end=39.34 start=1746 t1=19.2 t2=9 mix=74 trans=1.49 phase=12 att=76.6 hold=291.6 dec=212 curve=4.95 click=-59.9 cdur=27.6 ctone=1576 cq=11.55 drive=0 dtype=1 asym=26 hp=71 lp=447 cflt=0 nhp=449 nlp=2137 plev=24.5 pdur=55.1 tlev=-40.8 tfreq=592 tdur=0.5 tsq=76 tsw=2.93 grit=54 gdrive=27.4 room=38 rtime=650 rsize=117 rtone=11189 cut=1636 ton=1 key=7 kmode=1 koct=0 ktgt=1 rtune=0 g_lev=27.6 g_f=233 g_n=4 g_spr=1.37 g_tilt=78 g_dec=2.8 g_damp=0.68 g_noise=19 g_q=1.3 g_bend=3.9 g_bt=9 g_att=2.82 g_sat=15.7 g_tune=0 g_pre=0 cl_lev=-8.206573695 cl_from=324 cl_xf=1 cl_hold=171 cl_dec=235 cl_curve=0.52 cl_hp=22 cl_sat=23.5 m_clip=10.8 m_ctype=1 mon=0
 0 3.049215332255886e-07 3.049215332255886e-07
 41 0.96605087898981334 0.96605087898981334
@@ -418,7 +418,7 @@ end=39.34 start=1746 t1=19.2 t2=9 mix=74 trans=1.49 phase=12 att=76.6 hold=291.6
 56780 0.00011376952345005808 0.0004837984531035915
 59891 -3.5206612507752988e-05 -5.5047500646707318e-06
 63085 8.6739138941102951e-05 -9.239761745220669e-05
-receta azar108 44100 43936 0
+recipe azar108 44100 43936 0
 end=95.3 start=1196 t1=11.5 t2=23 mix=35 trans=-11.57 phase=82 att=69.8 hold=52.8 dec=120 curve=7.7 click=-26.7 cdur=0.2 ctone=3057 cq=0.4 drive=12.6 dtype=1 asym=93 hp=29 lp=562 cflt=1 nhp=1432 nlp=2695 plev=15 pdur=2.5 tlev=-11.7 tfreq=333 tdur=0.4 tsq=58 tsw=3.99 grit=38 gdrive=16.5 room=0 rtime=52 rsize=97 rtone=567 cut=1930 ton=1 key=6 kmode=0 koct=1 ktgt=0 rtune=0 g_lev=27.6 g_f=223 g_n=1 g_spr=2 g_tilt=-37 g_dec=78.7 g_damp=1.92 g_noise=99 g_q=7.6 g_bend=6 g_bt=1 g_att=1.88 g_sat=16.8 g_tune=0 g_pre=0 cl_lev=-36 cl_from=194 cl_xf=1.3 cl_hold=84.9 cl_dec=595 cl_curve=0.31 cl_hp=31 cl_sat=19.1 m_clip=22.9 m_ctype=1 mon=0
 0 0.00031216527405799818 0.00031216527405799818
 28 -0.96605087898981334 -0.96605087898981334
@@ -460,7 +460,7 @@ end=95.3 start=1196 t1=11.5 t2=23 mix=35 trans=-11.57 phase=82 att=69.8 hold=52.
 39544 -0.010306565101529488 -0.010306565101529488
 41710 0.023321211250732748 0.023321211250732748
 43935 0.0010780171402486704 0.0010780171402486704
-receta azar117 44100 59535 1
+recipe azar117 44100 59535 1
 end=99.49 start=671 t1=46.6 t2=47 mix=82 trans=0.66 phase=13 att=0 hold=37.5 dec=72 curve=1.34 click=-28 cdur=0.6 ctone=10398 cq=29.97 drive=14.4 dtype=2 asym=10 hp=11 lp=623 cflt=0 nhp=299 nlp=480 plev=9.7 pdur=0.9 tlev=-32.6 tfreq=367 tdur=2.5 tsq=10 tsw=1.67 grit=67 gdrive=11.2 room=93 rtime=1654 rsize=123 rtone=11950 cut=1347 ton=0 key=1 kmode=0 koct=-1 ktgt=1 rtune=1 g_lev=-4.6 g_f=3586 g_n=3 g_spr=2.97 g_tilt=-25 g_dec=3.8 g_damp=1.17 g_noise=6 g_q=6.4 g_bend=18 g_bt=21.5 g_att=0.72 g_sat=19.8 g_tune=1 g_pre=0 cl_lev=0.2081144904 cl_from=270 cl_xf=1.4 cl_hold=297 cl_dec=54 cl_curve=2.31 cl_hp=95 cl_sat=23.5 m_clip=19.4 m_ctype=0 mon=0
 0 0.010269752274379795 0.010269752274379795
 39 0.60489873031559482 0.60489873031559482
@@ -502,7 +502,7 @@ end=99.49 start=671 t1=46.6 t2=47 mix=82 trans=0.66 phase=13 att=0 hold=37.5 dec
 53584 -0.51633047981706337 -0.14147566928162464
 56520 0.48578857044536405 0.21674701970020543
 59534 0.001735759760358991 0.0049751013980136134
-receta azar126 44100 2954 1
+recipe azar126 44100 2954 1
 end=32.76 start=75 t1=34.5 t2=11 mix=64 trans=10.56 phase=44 att=10.1 hold=180.3 dec=32 curve=5.81 click=-57.2 cdur=0.4 ctone=9659 cq=13.43 drive=11.2 dtype=1 asym=-76 hp=226 lp=13935 cflt=0 nhp=133 nlp=9559 plev=11.6 pdur=7.8 tlev=-10.5 tfreq=4445 tdur=0.3 tsq=81 tsw=3.47 grit=20 gdrive=9.8 room=99 rtime=463 rsize=120 rtone=2941 cut=64 ton=1 key=6 kmode=1 koct=0 ktgt=1 rtune=1 g_lev=-10.4 g_f=2237 g_n=3 g_spr=2.51 g_tilt=-57 g_dec=23.7 g_damp=0.47 g_noise=41 g_q=9.6 g_bend=20 g_bt=2.3 g_att=1.95 g_sat=20.5 g_tune=1 g_pre=1 cl_lev=-19.9 cl_from=350 cl_xf=10.9 cl_hold=296.7 cl_dec=900 cl_curve=3.43 cl_hp=18 cl_sat=9.1 m_clip=18 m_ctype=0 mon=0
 0 0.0011787055188534692 0.0011787055188534692
 1 0.96584130380213462 0.96584130380213462
@@ -544,7 +544,7 @@ end=32.76 start=75 t1=34.5 t2=11 mix=64 trans=10.56 phase=44 att=10.1 hold=180.3
 2657 0.96595977084406881 0.96545566616261114
 2803 -0.9617008168880179 -0.17151403922413783
 2953 -0.0072632312728923383 0.0052544558178909788
-receta azar135 44100 29389 1
+recipe azar135 44100 29389 1
 end=36.87 start=71 t1=4.8 t2=160 mix=50 trans=-5.07 phase=150 att=52.1 hold=146.7 dec=36 curve=0.41 click=-11.6 cdur=8.8 ctone=717 cq=0.96 drive=24.1 dtype=1 asym=-64 hp=101 lp=219 cflt=1 nhp=5729 nlp=961 plev=27.2 pdur=9.9 tlev=-59.2 tfreq=2175 tdur=1.4 tsq=34 tsw=2.93 grit=27 gdrive=3.2 room=70 rtime=241 rsize=111 rtone=5789 cut=1208 ton=1 key=5 kmode=1 koct=0 ktgt=0 rtune=1 g_lev=14.1 g_f=299 g_n=1 g_spr=1.79 g_tilt=-22 g_dec=16.4 g_damp=1.64 g_noise=78 g_q=28.8 g_bend=3.5 g_bt=0.7 g_att=1.04 g_sat=27.7 g_tune=0 g_pre=1 cl_lev=-13.09554432 cl_from=311 cl_xf=8.2 cl_hold=45.3 cl_dec=15 cl_curve=0.55 cl_hp=15 cl_sat=12.7 m_clip=15.7 m_ctype=0 mon=0
 0 0.00017622419123656106 0.00017622419123656106
 19 -0.15673170080302562 -0.15673170080302562
@@ -586,7 +586,7 @@ end=36.87 start=71 t1=4.8 t2=160 mix=50 trans=-5.07 phase=150 att=52.1 hold=146.
 26451 -0.00027103200385396889 0.0019481531506474123
 27900 -0.00057786231864529825 -0.00078978698630981833
 29388 -2.3770865945041192e-05 0.00067793476960507774
-receta azar144 44100 16361 0
+recipe azar144 44100 16361 0
 end=62.77 start=198 t1=0.9 t2=42 mix=55 trans=11.97 phase=88 att=31.7 hold=239.4 dec=12 curve=0.33 click=-12.6 cdur=66.9 ctone=476 cq=1.14 drive=1.9 dtype=0 asym=80 hp=14 lp=16247 cflt=1 nhp=14200 nlp=7816 plev=12.3 pdur=9.1 tlev=13.9 tfreq=569 tdur=4.7 tsq=48 tsw=1.86 grit=70 gdrive=9.1 room=0 rtime=164 rsize=94 rtone=1174 cut=368 ton=1 key=3 kmode=1 koct=1 ktgt=1 rtune=1 g_lev=-36.5 g_f=3434 g_n=2 g_spr=2.52 g_tilt=39 g_dec=59.8 g_damp=0.03 g_noise=51 g_q=3.3 g_bend=7.7 g_bt=3.1 g_att=0.8 g_sat=4.8 g_tune=0 g_pre=1 cl_lev=-36.2 cl_from=282 cl_xf=10.5 cl_hold=286.8 cl_dec=62 cl_curve=2.55 cl_hp=15 cl_sat=1.6 m_clip=8.3 m_ctype=0 mon=0
 0 0.02300342262215984 0.02300342262215984
 10 0.88682858905432072 0.88682858905432072
@@ -628,7 +628,7 @@ end=62.77 start=198 t1=0.9 t2=42 mix=55 trans=11.97 phase=88 att=31.7 hold=239.4
 14725 -0.05213095655958052 -0.05213095655958052
 15531 -0.028822542106907642 -0.028822542106907642
 16360 -0.00027187469841528548 -0.00027187469841528548
-receta diee0 48000 37392 1
+recipe diee0 48000 37392 1
 end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 curve=3.02 click=5.4 cdur=50 ctone=523 cq=1.46 drive=2.1 dtype=1 asym=0 hp=10 lp=20000 cflt=0 nhp=200 nlp=1000 plev=14.2 pdur=18.8 tlev=-60 tfreq=500 tdur=8 tsq=100 tsw=1 grit=100 gdrive=0 room=2 rtime=2000 rsize=150 rtone=16000 cut=776 ton=0 key=6 kmode=0 koct=0 ktgt=0 rtune=0 g_lev=-1.1 g_f=1007 g_n=4 g_spr=1.6 g_tilt=-30 g_dec=10 g_damp=1 g_noise=30 g_q=8 g_bend=4 g_bt=2 g_att=0.1 g_sat=0 g_tune=1 g_pre=0 cl_lev=-60 cl_from=60 cl_xf=30 cl_hold=120 cl_dec=300 cl_curve=2 cl_hp=10 cl_sat=0 m_clip=1.6 m_ctype=1 mon=0
 0 0.12339242379800383 0.12339242379800383
 24 -0.96605087898981334 -0.96605087898981334
@@ -670,7 +670,7 @@ end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 cur
 33654 0.0024911499789372917 -0.0058889795530535013
 35498 0.0045890035000665675 0.0016944229527651876
 37391 -4.3421212985094449e-06 3.8576896004162844e-05
-receta diee3 48000 37390 1
+recipe diee3 48000 37390 1
 end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 curve=3.02 click=5.4 cdur=50 ctone=523 cq=1.46 drive=2.1 dtype=1 asym=0 hp=10 lp=20000 cflt=0 nhp=200 nlp=1000 plev=14.2 pdur=18.8 tlev=-60 tfreq=500 tdur=8 tsq=100 tsw=1 grit=100 gdrive=0 room=2 rtime=2000 rsize=150 rtone=16000 cut=776 ton=0 key=3 kmode=0 koct=-1 ktgt=1 rtune=0 g_lev=-1.1 g_f=1007 g_n=4 g_spr=1.6 g_tilt=-30 g_dec=10 g_damp=1 g_noise=30 g_q=8 g_bend=4 g_bt=2 g_att=0.1 g_sat=0 g_tune=1 g_pre=0 cl_lev=-60 cl_from=60 cl_xf=30 cl_hold=120 cl_dec=300 cl_curve=2 cl_hp=10 cl_sat=0 m_clip=1.6 m_ctype=1 mon=0
 0 0.12339242379800383 0.12339242379800383
 24 -0.96605087898981334 -0.96605087898981334
@@ -712,7 +712,7 @@ end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 cur
 33652 0.0019814265336701403 -0.0016701923131224215
 35496 0.00030854954918387256 -0.00012591825679123824
 37389 -4.525023108323843e-05 -4.3514704480415169e-05
-receta diee20 48000 37391 1
+recipe diee20 48000 37391 1
 end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 curve=3.02 click=5.4 cdur=50 ctone=523 cq=1.46 drive=2.1 dtype=1 asym=0 hp=10 lp=20000 cflt=0 nhp=200 nlp=1000 plev=14.2 pdur=18.8 tlev=-60 tfreq=500 tdur=8 tsq=100 tsw=1 grit=100 gdrive=0 room=2 rtime=2000 rsize=150 rtone=16000 cut=776 ton=0 key=8 kmode=0 koct=0 ktgt=0 rtune=0 g_lev=-1.1 g_f=1007 g_n=4 g_spr=1.6 g_tilt=-30 g_dec=10 g_damp=1 g_noise=30 g_q=8 g_bend=4 g_bt=2 g_att=0.1 g_sat=0 g_tune=1 g_pre=0 cl_lev=-60 cl_from=60 cl_xf=30 cl_hold=120 cl_dec=300 cl_curve=2 cl_hp=10 cl_sat=0 m_clip=1.6 m_ctype=1 mon=0
 0 0.12339242379800383 0.12339242379800383
 24 -0.96605087898981334 -0.96605087898981334
@@ -754,7 +754,7 @@ end=49 start=268 t1=31.9 t2=47 mix=34 trans=0 phase=19 att=20 hold=0 dec=604 cur
 33653 0.0022401068160489714 -0.0057865021892778389
 35497 0.0025760178335924792 -0.001142034554856649
 37390 1.3392188645595947e-05 -4.9748327173706203e-05
-receta azar45 48000 58512 1
+recipe azar45 48000 58512 1
 end=66.94 start=108 t1=25.7 t2=78 mix=7 trans=8.57 phase=62 att=64.5 hold=108.3 dec=286 curve=1.35 click=2.3 cdur=11.5 ctone=125 cq=4.75 drive=10.5 dtype=0 asym=-73 hp=37 lp=1563 cflt=1 nhp=9407 nlp=339 plev=2.7 pdur=37 tlev=-44.5 tfreq=3224 tdur=0.9 tsq=66 tsw=3.14 grit=51 gdrive=3.1 room=73 rtime=169 rsize=40 rtone=531 cut=1216 ton=0 key=8 kmode=1 koct=-1 ktgt=0 rtune=1 g_lev=-9.4 g_f=235 g_n=3 g_spr=2.27 g_tilt=-63 g_dec=2.5 g_damp=0.2 g_noise=52 g_q=6 g_bend=18.6 g_bt=0.8 g_att=4.69 g_sat=29.2 g_tune=1 g_pre=1 cl_lev=-14.92584405 cl_from=124 cl_xf=106.9 cl_hold=156 cl_dec=1235 cl_curve=1.01 cl_hp=98 cl_sat=22.6 m_clip=9 m_ctype=1 mon=0
 0 1.3676166902995662e-05 1.3676166902995662e-05
 38 -0.88240932722018472 -0.88240932722018472
@@ -796,7 +796,7 @@ end=66.94 start=108 t1=25.7 t2=78 mix=7 trans=8.57 phase=62 att=64.5 hold=108.3 
 52663 -0.044987806605118662 -0.036434288717441136
 55548 0.039837275485369548 0.044164096894497872
 58511 -0.00018185396834727354 -0.00023861242140187311
-receta azar54 48000 87264 1
+recipe azar54 48000 87264 1
 end=111.13 start=1204 t1=12.8 t2=105 mix=46 trans=-9.4 phase=94 att=20.9 hold=28.8 dec=1921 curve=0.21 click=-44.6 cdur=0.8 ctone=952 cq=24.44 drive=16.3 dtype=1 asym=99 hp=13 lp=13872 cflt=0 nhp=4878 nlp=597 plev=4.1 pdur=0.7 tlev=3.1 tfreq=5698 tdur=0.5 tsq=62 tsw=1.63 grit=16 gdrive=34.9 room=84 rtime=243 rsize=132 rtone=1270 cut=1815 ton=0 key=0 kmode=1 koct=0 ktgt=1 rtune=1 g_lev=-36.7 g_f=432 g_n=3 g_spr=2.12 g_tilt=-37 g_dec=16.3 g_damp=0.71 g_noise=88 g_q=6.4 g_bend=23.6 g_bt=0.3 g_att=3.63 g_sat=14.1 g_tune=0 g_pre=0 cl_lev=-37.2 cl_from=40 cl_xf=6.2 cl_hold=224.4 cl_dec=19 cl_curve=0.33 cl_hp=13 cl_sat=12.6 m_clip=9.5 m_ctype=0 mon=0
 0 9.1950851329383317e-05 9.1950851329383317e-05
 57 0.55759146714570296 0.55759146714570296
@@ -838,7 +838,7 @@ end=111.13 start=1204 t1=12.8 t2=105 mix=46 trans=-9.4 phase=94 att=20.9 hold=28
 78542 -0.95759066315111074 -0.96566499054591814
 82845 0.66410875815104253 0.9652772742445308
 87263 0.0059661447703650925 0.0061999903975685456
-receta azar63 48000 47568 1
+recipe azar63 48000 47568 1
 end=62.78 start=398 t1=2.4 t2=7 mix=41 trans=-8.95 phase=107 att=4.6 hold=130.5 dec=18 curve=0.33 click=-59.5 cdur=86 ctone=541 cq=22.95 drive=12.3 dtype=1 asym=-77 hp=105 lp=11279 cflt=0 nhp=73 nlp=9802 plev=26.9 pdur=34.1 tlev=-11.6 tfreq=613 tdur=0.9 tsq=71 tsw=3.69 grit=86 gdrive=3.5 room=97 rtime=1702 rsize=51 rtone=14348 cut=988 ton=0 key=9 kmode=1 koct=0 ktgt=0 rtune=1 g_lev=-2.4 g_f=192 g_n=1 g_spr=2.75 g_tilt=-91 g_dec=1.3 g_damp=0.6 g_noise=65 g_q=2.5 g_bend=5.4 g_bt=11.2 g_att=4.99 g_sat=12.4 g_tune=1 g_pre=1 cl_lev=0.3542062053 cl_from=284 cl_xf=6.6 cl_hold=54 cl_dec=168 cl_curve=0.66 cl_hp=61 cl_sat=3.4 m_clip=17.9 m_ctype=1 mon=0
 0 0.00016848937829154793 0.00016848937829154793
 31 0.82848297216243727 0.82848297216243727
@@ -880,7 +880,7 @@ end=62.78 start=398 t1=2.4 t2=7 mix=41 trans=-8.95 phase=107 att=4.6 hold=130.5 
 42813 -0.96605087898981334 -0.42011542604662683
 45158 0.96605087898981334 0.96605087898981334
 47567 0.0037945892510192459 -0.0011735557593966187
-receta azar72 48000 34710 0
+recipe azar72 48000 34710 0
 end=87.82 start=991 t1=4.9 t2=79 mix=22 trans=3.64 phase=174 att=43.3 hold=262.8 dec=132 curve=1.95 click=16.6 cdur=1 ctone=230 cq=5.29 drive=9.6 dtype=0 asym=-76 hp=56 lp=1420 cflt=1 nhp=488 nlp=382 plev=35.8 pdur=0.3 tlev=-33.1 tfreq=484 tdur=36.1 tsq=51 tsw=1.94 grit=40 gdrive=30.9 room=0 rtime=384 rsize=57 rtone=2407 cut=1227 ton=1 key=0 kmode=1 koct=1 ktgt=0 rtune=0 g_lev=10.1 g_f=3692 g_n=3 g_spr=2.36 g_tilt=58 g_dec=1.7 g_damp=2 g_noise=96 g_q=1.1 g_bend=0.7 g_bt=0.3 g_att=2.55 g_sat=11.3 g_tune=1 g_pre=1 cl_lev=-3.6 cl_from=319 cl_xf=76.5 cl_hold=147.6 cl_dec=257 cl_curve=2.05 cl_hp=91 cl_sat=21.5 m_clip=0.9 m_ctype=1 mon=0
 0 0.0031263236086275146 0.0031263236086275146
 22 0.69446314168632806 0.69446314168632806
@@ -922,7 +922,7 @@ end=87.82 start=991 t1=4.9 t2=79 mix=22 trans=3.64 phase=174 att=43.3 hold=262.8
 31240 0.020462744944764962 0.020462744944764962
 32951 0.00052363821379439884 0.00052363821379439884
 34709 -3.2655421831501524e-05 -3.2655421831501524e-05
-receta azar81 48000 74568 1
+recipe azar81 48000 74568 1
 end=37.39 start=1105 t1=10.1 t2=376 mix=38 trans=6.81 phase=87 att=75.5 hold=126 dec=629 curve=0.68 click=16.5 cdur=130 ctone=2515 cq=0.32 drive=16.4 dtype=0 asym=43 hp=94 lp=2154 cflt=1 nhp=92 nlp=1248 plev=35 pdur=1.3 tlev=1 tfreq=2914 tdur=11.9 tsq=12 tsw=1.45 grit=18 gdrive=12.1 room=59 rtime=673 rsize=86 rtone=10605 cut=1672 ton=1 key=6 kmode=1 koct=0 ktgt=1 rtune=1 g_lev=-35.2 g_f=443 g_n=3 g_spr=2.67 g_tilt=-30 g_dec=60.1 g_damp=1.28 g_noise=28 g_q=31 g_bend=23.7 g_bt=11.6 g_att=2.04 g_sat=11.1 g_tune=1 g_pre=0 cl_lev=-13.77442634 cl_from=118 cl_xf=5.7 cl_hold=60.6 cl_dec=11 cl_curve=0.47 cl_hp=43 cl_sat=21.9 m_clip=3.4 m_ctype=0 mon=0
 0 0.018418889882159596 0.018418889882159596
 49 -0.1175908057315635 -0.1175908057315635
@@ -964,7 +964,7 @@ end=37.39 start=1105 t1=10.1 t2=376 mix=38 trans=6.81 phase=87 att=75.5 hold=126
 67115 0.0042793120293369109 0.002934863717984227
 70792 -0.00011380174866498185 0.00041353199116806925
 74567 0.00061965701828075399 0.0011368860018682028
-receta azar90 48000 472 0
+recipe azar90 48000 472 0
 end=68.43 start=314 t1=3.1 t2=500 mix=63 trans=-7.65 phase=67 att=40.5 hold=60 dec=22 curve=0.63 click=-26.2 cdur=80.3 ctone=2227 cq=1.98 drive=26 dtype=2 asym=58 hp=40 lp=8176 cflt=0 nhp=4818 nlp=1738 plev=7 pdur=42.2 tlev=-30.8 tfreq=230 tdur=0.4 tsq=48 tsw=3.35 grit=97 gdrive=15.9 room=52 rtime=88 rsize=60 rtone=10873 cut=1830 ton=0 key=4 kmode=1 koct=-1 ktgt=0 rtune=1 g_lev=-29.6 g_f=1366 g_n=2 g_spr=2.1 g_tilt=-38 g_dec=1.3 g_damp=0.22 g_noise=75 g_q=15.5 g_bend=18.1 g_bt=1.2 g_att=4.83 g_sat=11 g_tune=1 g_pre=0 cl_lev=-45.6 cl_from=85 cl_xf=4.6 cl_hold=153.6 cl_dec=11 cl_curve=0.6 cl_hp=40 cl_sat=1.5 m_clip=15.7 m_ctype=0 mon=1
 0 -0 -0
 0 -0 -0
@@ -1006,7 +1006,7 @@ end=68.43 start=314 t1=3.1 t2=500 mix=63 trans=-7.65 phase=67 att=40.5 hold=60 d
 423 -9.9271033898962381e-07 -9.9271033898962381e-07
 447 -2.9535771233849154e-05 -2.9535771233849154e-05
 471 3.4290060950737471e-05 3.4290060950737471e-05
-receta azar99 48000 46944 1
+recipe azar99 48000 46944 1
 end=58.82 start=285 t1=10.5 t2=15 mix=55 trans=-6.35 phase=171 att=25.3 hold=50.4 dec=38 curve=1.74 click=-38.2 cdur=82.1 ctone=917 cq=4.55 drive=13.7 dtype=0 asym=17 hp=181 lp=1027 cflt=1 nhp=842 nlp=7342 plev=13.3 pdur=2.8 tlev=-53.8 tfreq=3501 tdur=1.4 tsq=9 tsw=1.52 grit=6 gdrive=1 room=91 rtime=553 rsize=40 rtone=15218 cut=975 ton=0 key=1 kmode=0 koct=-1 ktgt=0 rtune=1 g_lev=-49.7 g_f=1704 g_n=4 g_spr=2.83 g_tilt=18 g_dec=17.9 g_damp=0.3 g_noise=1 g_q=11 g_bend=23.5 g_bt=1.5 g_att=0.89 g_sat=24.5 g_tune=0 g_pre=0 cl_lev=0.6024205014 cl_from=278 cl_xf=14.6 cl_hold=181.2 cl_dec=1441 cl_curve=1.68 cl_hp=117 cl_sat=3.9 m_clip=6.3 m_ctype=0 mon=0
 0 0.00016387855642769142 0.00016387855642769142
 30 -0.12201205833772093 -0.12201205833772093
@@ -1048,7 +1048,7 @@ end=58.82 start=285 t1=10.5 t2=15 mix=55 trans=-6.35 phase=171 att=25.3 hold=50.
 42251 0.20768305810455737 0.18691175750052344
 44566 -0.33943096263954792 -0.34666532396444205
 46943 -0.001165941424277899 -0.0011821324268247589
-receta azar108 48000 21468 0
+recipe azar108 48000 21468 0
 end=86.98 start=349 t1=4.2 t2=41 mix=18 trans=-4.77 phase=145 att=36.4 hold=81 dec=132 curve=1.7 click=-43.8 cdur=42.3 ctone=109 cq=3.12 drive=5.7 dtype=0 asym=-96 hp=83 lp=10380 cflt=0 nhp=233 nlp=15701 plev=21.8 pdur=61.5 tlev=-36.7 tfreq=756 tdur=4.2 tsq=69 tsw=2.16 grit=90 gdrive=21 room=0 rtime=388 rsize=123 rtone=4851 cut=789 ton=1 key=8 kmode=0 koct=1 ktgt=0 rtune=1 g_lev=-29.9 g_f=2008 g_n=3 g_spr=1.95 g_tilt=-9 g_dec=32.8 g_damp=1.24 g_noise=42 g_q=18 g_bend=21.9 g_bt=0.4 g_att=0.45 g_sat=21.6 g_tune=1 g_pre=0 cl_lev=-19.6 cl_from=134 cl_xf=157.8 cl_hold=223.5 cl_dec=79 cl_curve=0.72 cl_hp=118 cl_sat=12.4 m_clip=14 m_ctype=0 mon=0
 0 0.000175360327195659 0.000175360327195659
 14 -0.096680323983723407 -0.096680323983723407
@@ -1090,7 +1090,7 @@ end=86.98 start=349 t1=4.2 t2=41 mix=18 trans=-4.77 phase=145 att=36.4 hold=81 d
 19321 -0.36565662746036731 -0.36565662746036731
 20380 0.019728469574051558 0.019728469574051558
 21467 3.1806220930330562e-05 3.1806220930330562e-05
-receta azar117 48000 45062 1
+recipe azar117 48000 45062 1
 end=35.78 start=1621 t1=3 t2=27 mix=91 trans=-5.68 phase=96 att=76.5 hold=231.9 dec=60 curve=2.86 click=6.3 cdur=0.5 ctone=1729 cq=5.66 drive=15.5 dtype=1 asym=-12 hp=189 lp=802 cflt=1 nhp=189 nlp=2149 plev=14.2 pdur=1.8 tlev=-31.5 tfreq=4543 tdur=2.5 tsq=53 tsw=1.78 grit=71 gdrive=32 room=42 rtime=65 rsize=47 rtone=3342 cut=1212 ton=1 key=8 kmode=1 koct=1 ktgt=0 rtune=0 g_lev=-40.5 g_f=227 g_n=3 g_spr=2.49 g_tilt=43 g_dec=6.8 g_damp=0.96 g_noise=7 g_q=5.5 g_bend=21.3 g_bt=1.5 g_att=4.19 g_sat=22.8 g_tune=0 g_pre=1 cl_lev=-7.171763103 cl_from=100 cl_xf=116.5 cl_hold=90.6 cl_dec=660 cl_curve=0.27 cl_hp=21 cl_sat=0.5 m_clip=5.1 m_ctype=0 mon=0
 0 0.0024751060505744712 0.0024751060505744712
 29 -0.58731082808393542 -0.58731082808393542
@@ -1132,7 +1132,7 @@ end=35.78 start=1621 t1=3 t2=27 mix=91 trans=-5.68 phase=96 att=76.5 hold=231.9 
 40557 -0.083581963200167475 -0.057335168915003516
 42779 -0.0019710118968769828 0.0012922116812226869
 45061 -2.1404843416380546e-05 -3.1710441990698842e-05
-receta azar126 48000 43656 1
+recipe azar126 48000 43656 1
 end=53.81 start=143 t1=1.2 t2=14 mix=14 trans=1.17 phase=157 att=59.3 hold=279.6 dec=80 curve=0.48 click=-21 cdur=0.4 ctone=3073 cq=10.72 drive=26.9 dtype=1 asym=-83 hp=111 lp=13522 cflt=0 nhp=225 nlp=343 plev=15 pdur=20.7 tlev=6.8 tfreq=502 tdur=7.8 tsq=23 tsw=1.95 grit=82 gdrive=17.1 room=75 rtime=218 rsize=79 rtone=2304 cut=1676 ton=1 key=8 kmode=1 koct=0 ktgt=1 rtune=1 g_lev=24.2 g_f=240 g_n=3 g_spr=1.78 g_tilt=64 g_dec=4.4 g_damp=0.89 g_noise=11 g_q=6 g_bend=6.6 g_bt=28.2 g_att=1.28 g_sat=6.7 g_tune=0 g_pre=1 cl_lev=-2.5 cl_from=109 cl_xf=42.2 cl_hold=242.4 cl_dec=269 cl_curve=0.34 cl_hp=53 cl_sat=3.2 m_clip=9.1 m_ctype=0 mon=0
 0 0.10780930050961525 0.10780930050961525
 28 0.93767020793486022 0.93767020793486022
@@ -1174,7 +1174,7 @@ end=53.81 start=143 t1=1.2 t2=14 mix=14 trans=1.17 phase=157 att=59.3 hold=279.6
 39292 0.0010912494196421317 0.0012766697371231128
 41444 -0.00010014363397130539 9.7436623212878635e-05
 43655 5.0007869996934707e-05 2.0649070939560038e-05
-receta azar135 48000 49083 0
+recipe azar135 48000 49083 0
 end=55.9 start=1098 t1=1.1 t2=41 mix=9 trans=-11.21 phase=4 att=23.1 hold=200.4 dec=672 curve=3.92 click=-23.7 cdur=98.1 ctone=4267 cq=1.67 drive=25.1 dtype=1 asym=-42 hp=29 lp=9335 cflt=1 nhp=55 nlp=15350 plev=4.6 pdur=40.4 tlev=-31.8 tfreq=803 tdur=7.6 tsq=75 tsw=3.79 grit=88 gdrive=20.1 room=5 rtime=609 rsize=96 rtone=11585 cut=1188 ton=0 key=7 kmode=0 koct=1 ktgt=1 rtune=1 g_lev=16.8 g_f=440 g_n=3 g_spr=2.21 g_tilt=-96 g_dec=4 g_damp=1.16 g_noise=19 g_q=23.6 g_bend=16.6 g_bt=1.5 g_att=1.37 g_sat=14.6 g_tune=0 g_pre=1 cl_lev=-3.259109478 cl_from=277 cl_xf=169.5 cl_hold=121.2 cl_dec=353 cl_curve=1.8 cl_hp=23 cl_sat=9.2 m_clip=11.4 m_ctype=0 mon=2
 0 0.090955874962055622 0.090955874962055622
 32 -0.88815810199592882 -0.88815810199592882
@@ -1216,7 +1216,7 @@ end=55.9 start=1098 t1=1.1 t2=41 mix=9 trans=-11.21 phase=4 att=23.1 hold=200.4 
 44177 -1.7632414618236115e-06 -1.7632414618236115e-06
 46597 5.0205479886961892e-05 5.0205479886961892e-05
 49082 -3.3503001157333826e-05 -3.3503001157333826e-05
-receta azar144 48000 35686 0
+recipe azar144 48000 35686 0
 end=42.59 start=308 t1=8.5 t2=200 mix=83 trans=6.38 phase=129 att=47.5 hold=125.4 dec=147 curve=1.25 click=26.3 cdur=60.5 ctone=3271 cq=27.01 drive=12.3 dtype=1 asym=-81 hp=78 lp=1200 cflt=1 nhp=11447 nlp=235 plev=7.6 pdur=0.4 tlev=-7.7 tfreq=2135 tdur=38.4 tsq=75 tsw=3.56 grit=82 gdrive=19 room=0 rtime=264 rsize=138 rtone=1185 cut=1382 ton=0 key=10 kmode=0 koct=-1 ktgt=1 rtune=1 g_lev=-43.5 g_f=274 g_n=2 g_spr=1.64 g_tilt=16 g_dec=2.1 g_damp=1.6 g_noise=19 g_q=35.9 g_bend=6.6 g_bt=17.6 g_att=2.67 g_sat=6.7 g_tune=0 g_pre=0 cl_lev=-16.8 cl_from=385 cl_xf=21.3 cl_hold=67.8 cl_dec=230 cl_curve=1.58 cl_hp=14 cl_sat=20.1 m_clip=19.5 m_ctype=0 mon=0
 0 0.0004131260573309354 0.0004131260573309354
 23 0.24575313019641287 0.24575313019641287

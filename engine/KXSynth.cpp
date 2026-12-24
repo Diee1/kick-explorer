@@ -6,7 +6,7 @@ using lab::TAU; using lab::PI; using lab::jsRound;
 
 namespace kx {
 
-/* id, nombre, grupo, mínimo, máximo, paso, neutro, unidad, logarítmica */
+/* id, name, group, min, max, step, neutral, unit, logarithmic */
 const Spec SPECS[NP] = {
   { "end",   "End note",          "tone",   30,   120,   .01,  50,    "Hz", true },
   { "start", "Start pitch",       "tone",   40,   2000,  1,    300,   "Hz", true },
@@ -51,7 +51,7 @@ const Spec SPECS[NP] = {
   { "koct",  "Octave",            "key",    -1,   1,     1,    0,     "",   false },
   { "ktgt",  "Tune to",           "key",    0,    1,     1,    0,     "",   false },
   { "rtune", "Resonances",        "room",   0,    1,     1,    0,     "",   false },
-  /* golpe (madera) */
+  /* knock (wood) */
   { "g_lev",   "Level",           "knock",  -60,  30,    .1,   -60,   "dB", false },
   { "g_f",     "Pitch",           "knock",  150,  5000,  1,    1000,  "Hz", true },
   { "g_n",     "Resonances",      "knock",  1,    4,     1,    3,     "",   false },
@@ -67,7 +67,7 @@ const Spec SPECS[NP] = {
   { "g_sat",   "Hardness",        "knock",  0,    30,    .1,   0,     "dB", false },
   { "g_tune",  "Tuning",          "knock",  0,    1,     1,    1,     "",   false },
   { "g_pre",   "Position",        "knock",  0,    1,     1,    0,     "",   false },
-  /* cola */
+  /* tail */
   { "cl_lev",   "Level",          "tail",   -60,  12,    .1,   -60,   "dB", false },
   { "cl_from",  "Starts at",      "tail",   0,    400,   1,    60,    "ms", false },
   { "cl_xf",    "Fade in",        "tail",   1,    200,   .1,   30,    "ms", true },
@@ -76,11 +76,11 @@ const Spec SPECS[NP] = {
   { "cl_curve", "Decay curve",    "tail",   .2,   8,     .01,  2,     "×",  true },
   { "cl_hp",    "High-pass",      "tail",   10,   150,   1,    10,    "Hz", true },
   { "cl_sat",   "Saturation",     "tail",   0,    24,    .1,   0,     "dB", false },
-  /* salida */
+  /* output */
   { "m_clip",  "Clipper",         "out",    0,    24,    .1,   0,     "dB", false },
   { "m_ctype", "Clipper type",    "out",    0,    1,     1,    0,     "",   false },
   { "mon",     "Listen to",       "out",    0,    3,     1,    0,     "",   false },
-  /* interruptores */
+  /* switches */
   { "g_on",    "On",              "knock",  0,    1,     1,    1,     "",   false },
   { "c_on",    "On",              "click",  0,    1,     1,    1,     "",   false },
   { "p_on",    "On",              "punch",  0,    1,     1,    1,     "",   false },
@@ -91,36 +91,36 @@ const Spec SPECS[NP] = {
   { "m_on",    "Clipper on",      "out",    0,    1,     1,    1,     "",   false },
 };
 
-const char* const FABRICA_NAME = "Diee Kick";
-const double FABRICA[NP] = {
+const char* const FACTORY_NAME = "Diee Kick";
+const double FACTORY[NP] = {
   49, 268, 31.9, 47, 34, 0, 19, 20, 0, 604, 3.02, 5.4, 50, 523, 1.46, 2.1, 1, 0, 10, 20000,
   0, 200, 1000, 14.2, 18.8, -60, 500, 8, 100, 1, 100, 0, 2, 2000, 150, 16000, 776,
   0, 6, 0, 0, 0, 0,
-  /* golpe */
+  /* knock */
   -1.1, 1007, 4, 1.6, -30, 10, 1, 30, 8, 4, 2, .1, 0, 1, 0,
-  /* cola: apagada (los demás valores, donde conviene empezar a probar) */
+  /* tail: off (the other values are a good place to start) */
   -60, 60, 30, 120, 300, 2, 10, 0,
-  /* salida */
+  /* output */
   1.6, 1, 0,
-  /* interruptores */
+  /* switches */
   1, 1, 1, 1, 1, 1, 1, 1,
 };
 
 void defaults(double* p) { for (int i = 0; i < NP; i++) p[i] = SPECS[i].def; }
-void fabrica(double* p) { for (int i = 0; i < NP; i++) p[i] = FABRICA[i]; }
+void factory(double* p) { for (int i = 0; i < NP; i++) p[i] = FACTORY[i]; }
 
 static const double PEAK = std::pow(10.0, -.3 / 20), FLOOR_ = std::pow(10.0, -90.0 / 20);
 static constexpr double SQRT1_2 = 0.7071067811865476;
-/* room: combs y allpass de Freeverb (Jezar at Dreampoint, 2000, dominio público), en muestras a 44,1 kHz; el derecho,
-   23 muestras más largo (el "stereo spread" de Freeverb) */
+/* room: Freeverb's combs and allpasses (Jezar at Dreampoint, 2000, public domain), in samples at 44.1 kHz; the right channel
+   is 23 samples longer (Freeverb's "stereo spread") */
 static const int COMBS[4] = { 1116, 1277, 1422, 1557 }, APS[2] = { 556, 341 };
 static constexpr int SPREAD = 23; static constexpr double ROOM_HP = 120;
-static const int SCALES[2][7] = { { 0, 2, 3, 5, 7, 8, 10 }, { 0, 2, 4, 5, 7, 9, 11 } };   /* menor natural y mayor */
+static const int SCALES[2][7] = { { 0, 2, 3, 5, 7, 8, 10 }, { 0, 2, 4, 5, 7, 9, 11 } };   /* natural minor and major */
 static int I(double v) { return (int)v; }
 static double shape(double x, int type) {
-  if (type == 1) return x > 1 ? 1 : (x < -1 ? -1 : x);     /* dura: recorte */
-  if (type == 2) return std::sin(x * PI / 2);              /* plegado */
-  return std::tanh(x);                                     /* suave */
+  if (type == 1) return x > 1 ? 1 : (x < -1 ? -1 : x);     /* hard: clipping */
+  if (type == 2) return std::sin(x * PI / 2);              /* fold */
+  return std::tanh(x);                                     /* soft */
 }
 static double hzOf(double n) { return 440 * std::pow(2.0, (n - 69) / 12); }
 static int scalePcs(const double* p, int* out) {
@@ -128,7 +128,7 @@ static int scalePcs(const double* p, int* out) {
   for (int i = 0; i < 7; i++) out[i] = (r + s[i]) % 12;
   return 7;
 }
-/* la nota más cercana a f entre las clases pcs (0 Do … 11 Si) */
+/* the note closest to f among the pitch classes pcs (0 C … 11 B) */
 static double nearest(double f, const int* pcs, int n) {
   double m = 12 * std::log2(f / 440) + 69, best = 0, bd = 1e9;
   for (int i = 0; i < n; i++) {
@@ -137,8 +137,8 @@ static double nearest(double f, const int* pcs, int n) {
   }
   return hzOf(best);
 }
-/* Sin key, lo que diga Transponer. Con key, la nota propia del kick (la más cercana a la nota final) va por el camino
-   más corto (-6 a +5 semitonos) a la tónica (o a la quinta), más la octava, y la nota final queda exacta. */
+/* Without a key, whatever Transpose says. With a key, the kick's own note (the one closest to the end note) takes the
+   shortest way (-6 to +5 semitones) to the root (or the fifth), plus the octave, and the end note lands exactly on it. */
 double ratio(const double* p) {
   int key = I(p[KEY]);
   if (key < 1) return std::pow(2.0, p[TRANS] / 12);
@@ -156,12 +156,12 @@ static double clickHz(const double* p) {
 
 double maxSeconds() {
   double body = SPECS[ATT].max + SPECS[HOLD].max + SPECS[DEC].max;
-  double cola = SPECS[CL_FROM].max + SPECS[CL_XF].max + SPECS[CL_HOLD].max + SPECS[CL_DEC].max;
-  return std::fmax(body, cola) / 1000 + .05 + SPECS[RTIME].max / 1000;
+  double tail = SPECS[CL_FROM].max + SPECS[CL_XF].max + SPECS[CL_HOLD].max + SPECS[CL_DEC].max;
+  return std::fmax(body, tail) / 1000 + .05 + SPECS[RTIME].max / 1000;
 }
 
-/* ---------- el golpe de madera: hasta 4 resonancias (síntesis modal) ---------- */
-struct Golpe {
+/* ---------- the wooden knock: up to 4 resonances (modal synthesis) ---------- */
+struct Knock {
   int n = 0; bool on = false;
   double f[4] = {}, a[4] = {}, tau[4] = {}, ng[4] = {}, ph[4] = {};
   double lev = 0, nz = 0, bend = 0, bt = 1, att = 0, gs = 0, gsn = 1, sr = 1, len = 0;
@@ -176,23 +176,23 @@ struct Golpe {
     double f0 = p[G_F], dec = p[G_DEC] / 1000, asum = 0, tmax = 0;
     for (int k = 0; k < n; k++) {
       double fk = f0 * std::pow(p[G_SPR], k);
-      if (np) fk = nearest(fk, pcs, np);                     /* con key, ninguna resonancia desafina */
+      if (np) fk = nearest(fk, pcs, np);                     /* with a key, no resonance is out of tune */
       fk = std::fmin(fk, sr * .45);
       f[k] = fk;
-      a[k] = std::pow(10.0, (p[G_TILT] / 100) * k * 6 / 20); /* ±6 dB por resonancia con la perilla al extremo */
+      a[k] = std::pow(10.0, (p[G_TILT] / 100) * k * 6 / 20); /* ±6 dB per resonance with the knob at either end */
       asum += a[k];
       tau[k] = dec * std::pow(f0 / fk, p[G_DAMP]);
       tmax = std::fmax(tmax, tau[k]);
       bp[k].set(lab::BP, fk, p[G_Q], sr);
-      /* el ruido filtrado, con más o menos el mismo nivel que el seno (ruido blanco uniforme: RMS 0,577; un pasabanda
-         deja pasar ~ (pi/2)·(f/Q) del ancho total sr/2) */
+      /* the filtered noise, at roughly the same level as the sine (uniform white noise: RMS 0.577; a band-pass lets
+         through about (pi/2)·(f/Q) of the full width sr/2) */
       double frac = std::fmin(1.0, (PI / 2) * (fk / p[G_Q]) / (sr / 2));
       ng[k] = SQRT1_2 / (0.5773502691896258 * std::sqrt(frac));
       ph[k] = 0;
     }
     for (int k = 0; k < n; k++) a[k] /= asum;
     rng = lab::Rng(777);
-    len = att + tmax * 12;                                  /* hasta ~-100 dB */
+    len = att + tmax * 12;                                  /* down to about -100 dB */
   }
   double next(double t) {
     double b = std::pow(2.0, bend * std::exp(-t / bt)), w = rng.next() * 2 - 1, s = 0;
@@ -209,8 +209,8 @@ struct Golpe {
   }
 };
 
-/* ---------- la cola: el mismo seno del cuerpo con su propia envolvente ---------- */
-struct Cola {
+/* ---------- the tail: the body's own sine with a separate envelope ---------- */
+struct Tail {
   bool on = false; double lev = 0, from = 0, xf = 1, hold = 0, dec = 1, cv = 1, gs = 1, gsn = 1, len = 0; bool hp = false;
   lab::BQLin f;
   void init(const double* p, double sr) {
@@ -239,8 +239,8 @@ void Synth::prepare(double sampleRate) {
   L = R = ysum.data(); length = 0; stereo = false;
 }
 
-/* room: 4 combs en paralelo (y[n] = x[n-D] + g·y[n-D], con g según el tiempo), 2 allpass en serie y un pasa bajos.
-   Afinado: cada comb resuena en la nota de la escala más cercana, igual en los dos canales. */
+/* room: 4 parallel combs (y[n] = x[n-D] + g·y[n-D], with g set by the time), 2 allpasses in series and a low-pass.
+   In key: each comb rings on the closest note of the scale, the same in both channels. */
 void Synth::roomChannel(const double* x, int N, const double* p, int extra, double* res) {
   double sz = p[RSIZE] / 100 * sr / 44100, rt = p[RTIME] / 1000;
   int pcs[7]; int np = (p[RTUNE] >= .5 && I(p[KEY]) > 0) ? scalePcs(p, pcs) : 0;
@@ -267,7 +267,7 @@ void Synth::roomChannel(const double* x, int N, const double* p, int extra, doub
 }
 
 int Synth::render(const double* recipe) {
-  /* ---- los interruptores: un bloque apagado no hace nada, pero conserva sus valores ---- */
+  /* ---- the switches: a block that is off does nothing, but keeps its values ---- */
   double p[NP]; for (int i = 0; i < NP; i++) p[i] = recipe[i];
   if (p[G_ON] < .5) p[G_LEV] = -60;
   if (p[P_ON] < .5) p[PLEV] = 0;
@@ -277,13 +277,13 @@ int Synth::render(const double* recipe) {
   if (p[M_ON] < .5) p[M_CLIP] = 0;
   const bool clickOn = p[C_ON] >= .5, satOn = p[S_ON] >= .5, filtOn = p[F_ON] >= .5;
 
-  /* ---- el golpe muestra a muestra ---- */
+  /* ---- the hit, sample by sample ---- */
   double k = ratio(p), fEnd = p[END] * k, fSt = p[START] * k;
   double t1 = p[T1] / 1000, t2 = p[T2] / 1000, w = p[MIX] / 100;
   double att = p[ATT] / 1000, hold = p[HOLD] / 1000, dec = p[DEC] / 1000, cv = p[CURVE];
   double room = p[ROOM] / 100;
-  Golpe G; G.init(p, sr);
-  Cola C; C.init(p, sr);
+  Knock G; G.init(p, sr);
+  Tail C; C.init(p, sr);
   double len = att + hold + dec;
   if (C.on) len = std::fmax(len, C.len);
   if (G.on) len = std::fmax(len, G.len);
@@ -309,7 +309,7 @@ int Synth::render(const double* recipe) {
     double f = fEnd + (fSt - fEnd) * (w * std::exp(-t / t1) + (1 - w) * std::exp(-t / t2));
     double sine = std::sin(TAU * ph), body = sine;
     ph += f / sr; if (ph >= 1) ph -= 1;
-    if (gm > 0) body += gm * (std::tanh(body * gk) / gn - body);     /* textura: antes de la envolvente */
+    if (gm > 0) body += gm * (std::tanh(body * gk) / gn - body);     /* texture: before the envelope */
     double a;
     if (t < att) a = t / att;
     else if (t < att + hold) a = 1;
@@ -325,7 +325,7 @@ int Synth::render(const double* recipe) {
     }
     x *= 1 + pk * std::exp(-t / pd);                                 /* punch */
     double gv = G.on ? G.next(t) : 0;
-    if (pre && G.on) x += gv;                                        /* el golpe, por la saturación del cuerpo */
+    if (pre && G.on) x += gv;                                        /* the knock, through the body's saturation */
     if (satOn) x = shape(x * g + bias, ty) - off;
     double yb_ = filtOn ? lp1.run(hp1.run(x)) : x;
     double cv_ = C.on ? C.next(t, sine) : 0;
@@ -335,7 +335,7 @@ int Synth::render(const double* recipe) {
     if (C.on) ysm += cv_;
     Y[n] = ysm;
   }
-  /* ---- room (no toca el sub: queda mono) ---- */
+  /* ---- room (leaves the sub alone: it stays mono) ---- */
   double* Lb = Y; double* Rb = Y;
   if (room > 0) {
     lab::BQLin hs; hs.set(lab::HP, ROOM_HP, SQRT1_2, sr);
@@ -348,12 +348,12 @@ int Synth::render(const double* recipe) {
     for (int n = 0; n < N; n++) Rb[n] = Y[n] + room * Rb[n];
   }
   bool st = room > 0;
-  /* ---- clipper final ---- */
+  /* ---- final clipper ---- */
   if (p[M_CLIP] > 0) {
     double gc = std::pow(10.0, p[M_CLIP] / 20); int ct = I(p[M_CTYPE]) == 1 ? 1 : 0;
     for (int n = 0; n < N; n++) { Lb[n] = shape(Lb[n] * gc, ct); if (st) Rb[n] = shape(Rb[n] * gc, ct); }
   }
-  /* ---- corte (con 3 ms de fundido), normalizado con la mezcla y recorte hasta el silencio ---- */
+  /* ---- cut (with a 3 ms fade), normalized to the mix, and trimmed at the silence ---- */
   if (p[CUT] > 0) {
     int c0 = (int)jsRound(p[CUT] / 1000 * sr), c1 = (int)jsRound(.003 * sr);
     for (int n = c0; n < N; n++) {
@@ -371,7 +371,7 @@ int Synth::render(const double* recipe) {
   }
   length = N > 0 ? last + 1 : 0;
   layer[0] = Gb; layer[1] = B; layer[2] = Cb;
-  /* ---- Escuchar: una capa sola, con la misma ganancia que en la mezcla ---- */
+  /* ---- Listen to: one layer alone, with the same gain as in the mix ---- */
   int mon = I(p[MON]);
   if (mon >= 1 && mon <= 3) {
     const double* src = mon == 1 ? Gb : (mon == 2 ? B : Cb);
