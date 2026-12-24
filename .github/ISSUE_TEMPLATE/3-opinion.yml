@@ -1,0 +1,17 @@
+name: Opinion or idea / Opinión o idea / Opinião ou ideia
+description: Praise, criticism, something you miss, or how it went in your DAW.
+title: ""
+labels: [feedback]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Go ahead
+      description: English, Spanish or Portuguese. Be as blunt as you want about the plugin, and respectful with people.
+    validations:
+      required: true
+  - type: input
+    id: use
+    attributes:
+      label: What do you make, and in which DAW?
+      description: Optional. It helps to understand what you're looking for.

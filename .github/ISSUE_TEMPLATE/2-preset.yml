@@ -1,0 +1,45 @@
+name: Share a preset / Compartir un preset / Compartilhar um preset
+description: A kick you made, in any style. It can come with the next version, with your name on it.
+title: "[Preset] "
+labels: [preset]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of the kick
+      description: Up to 40 characters. Please don't use the name of a brand, a library or another artist.
+    validations:
+      required: true
+  - type: input
+    id: style
+    attributes:
+      label: Style
+      placeholder: Tech house, afro house, hard techno...
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: How do you want to be credited?
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: The recipe
+      description: Press Copy in Kick Explorer and paste it here.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What is it good for?
+      description: Tempo, the kind of bass it goes with, or a link to hear it in a track of yours.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: One last thing
+      options:
+        - label: I made this recipe, and I agree to share it under the project's license (AGPL-3.0). The kicks people make with it are theirs.
+          required: true
