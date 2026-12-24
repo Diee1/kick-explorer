@@ -8,6 +8,10 @@ endif()
 # PLUGIN_CODE and PLUGIN_MANUFACTURER_CODE identify the plugin in saved projects: never change them
 juce_add_plugin(KickExplorer
   COMPANY_NAME "Diee"
+  COMPANY_WEBSITE "https://github.com/Diee1/kick-explorer"
+  COMPANY_COPYRIGHT "Copyright (C) 2026 Diee_1. Free software under the AGPL-3.0"
+  DESCRIPTION "Kick drum synthesizer"
+  ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/icon.png"
   PLUGIN_MANUFACTURER_CODE Diee
   PLUGIN_CODE Kexp
   FORMATS VST3 Standalone
@@ -29,6 +33,7 @@ target_compile_definitions(KickExplorer PUBLIC
   JUCE_WEB_BROWSER=1
   JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1
   JUCE_USE_CURL=0
+  JUCE_USE_FLAC=0 JUCE_USE_OGGVORBIS=0 JUCE_USE_OPUS=0 JUCE_USE_MP3AUDIOFORMAT=0 JUCE_USE_WINDOWS_MEDIA_FORMAT=0   # it reads no audio files
   JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(KickExplorer
   PRIVATE kx_engine KxUiData juce::juce_audio_utils juce::juce_gui_extra

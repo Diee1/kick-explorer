@@ -1,5 +1,5 @@
 /* The page's synthesizer (KX_SYNTH, in ui/kick-explorer.html) must sound the same as the plugin's (engine/KXSynth.cpp).
-   Compares the knobs table, the factory kick and random recipes at 44.1 and 48 kHz.
+   Compares the version, the knobs table, the factory kick and random recipes at 44.1 and 48 kHz.
    Usage: node tests/check_js.js path/to/kx_test.exe [count=60]
    Passes if the lengths match and the worst difference is below 1e-9. */
 "use strict";
@@ -13,6 +13,10 @@ if(!exe){ console.error("usage: node tests/check_js.js kx_test.exe [count]"); pr
 let fails = 0;
 function fail(t){ fails++; console.log("FAIL: " + t); }
 function run(args){ const r = spawnSync(exe, args, { encoding:"utf8" }); if(r.status !== 0) throw new Error("kx_test " + args.join(" ") + ": " + r.stderr); return r.stdout.trim().split(/\r?\n/); }
+
+/* the version shown when hovering over the name: it is what a bug report asks for */
+const version = /project\(KickExplorer VERSION (\S+)/.exec(fs.readFileSync(path.join(__dirname, "../CMakeLists.txt"), "utf8"))[1];
+if(!html.includes(`data-n="Kick Explorer ${version}"`)) fail(`the page doesn't say it is version ${version}, the one in CMakeLists.txt`);
 
 /* the table and the factory kick */
 const table = run(["--table"]).map(l => l.trim().split(/\s+/)), ids = table.map(t => t[0]);

@@ -1,0 +1,62 @@
+# Builds the plugin on a clean Windows machine and runs every test, on each push and each pull request.
+# The zip is in the run's page, under Artifacts. Pushing a tag like v0.9.0 also drafts the release with it.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install the WebView2 runtime if it isn't there
+        shell: pwsh
+        run: |
+          $key = 'Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $found = 'HKLM:\SOFTWARE\WOW6432Node', 'HKLM:\SOFTWARE', 'HKCU:\Software' | Where-Object { (Get-ItemProperty "$_\$key" -ErrorAction SilentlyContinue).pv }
+          if ($found) { "It's already installed"; exit 0 }
+          Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile "$env:RUNNER_TEMP\webview2.exe"
+          Start-Process "$env:RUNNER_TEMP\webview2.exe" -ArgumentList '/silent', '/install' -Wait
+
+      - name: Configure
+        run: cmake -S . -B build
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Test
+        run: ctest --test-dir build -C Release -j2 --output-on-failure
+      - name: Package
+        run: node tools/package.js
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Kick-Explorer-Windows
+          path: out/*.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: gh run download "$GITHUB_RUN_ID" -n Kick-Explorer-Windows -D out
+      - name: Draft the release (it isn't public until someone publishes it)
+        run: gh release create "$GITHUB_REF_NAME" out/*.zip --draft --verify-tag --title "Kick Explorer ${GITHUB_REF_NAME#v}" --notes-file CHANGELOG.md

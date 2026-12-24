@@ -8,7 +8,7 @@ const args = process.argv.slice(2), si = args.indexOf("--shots"), SHOTS = si >= 
 if(!EXE || !VST3){ console.error('usage: node tests/vst3_test.js kx_plugintest.exe "Kick Explorer.vst3"'); process.exit(2); }
 const RUNTIME = "\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}";                                 /* how Microsoft says to detect the WebView2 runtime */
 if(!["HKLM\\SOFTWARE\\WOW6432Node", "HKLM\\SOFTWARE", "HKCU\\Software"].some(k => spawnSync("reg", ["query", k + RUNTIME, "/v", "pv"]).status === 0)){ console.log("skipped: the WebView2 runtime isn't installed"); process.exit(2); }
-const HOME = fs.mkdtempSync(path.join(os.tmpdir(), "kxvst-")), PRESETS = path.join(HOME, "Documents", "Presets"), DOCS = path.join(HOME, "Documents");
+const HOME = fs.mkdtempSync(path.join(os.tmpdir(), "kx José ñandú ")), PRESETS = path.join(HOME, "Documents", "Presets"), DOCS = path.join(HOME, "Documents");
 const freePort = () => new Promise(ok => { const s = net.createServer().listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => ok(p)); }); });
 
 async function host(){
