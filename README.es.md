@@ -8,7 +8,7 @@ Un sintetizador de kicks para techno: plugin VST3 y programa suelto para Windows
 
 **[Descargar](https://github.com/Diee1/kick-explorer/releases)** · [Guía](docs/guide.es.md) · [Todas las perillas](docs/knobs.es.md) · [In English](README.md)
 
-Hago techno y quería mis propios kicks, no los samples de otro. De ahí salió Kick Explorer: un lugar para desarmar un kick, mover cada parte y escuchar qué hace. Tiene muchas perillas a propósito. Si necesitás un kick en diez segundos, un pack de samples es más rápido. Si querés saber por qué funciona el tuyo, esto es para vos.
+Hago techno y quería libertad total para personalizar mi sonido, así que creé mi propio motor de audio. Empecé por lo que considero la base de todo, el 4 to the floor, y de esos primeros prototipos salió Kick Explorer: un lugar para crear y desarmar tu propio kick, mover cada parte y escuchar qué hace. Tiene muchas perillas a propósito. Si necesitás un kick en diez segundos, un pack de samples es más rápido. Si querés saber por qué funciona el tuyo, esto es para vos.
 
 ## Qué podés hacer
 
@@ -40,13 +40,13 @@ No pide cuenta, no manda estadísticas y no se conecta a internet por su cuenta.
 
 **¿Solo querés escucharlo?** Bajá [`ui/kick-explorer.html`](ui/kick-explorer.html) y abrilo en Edge o Chrome. Es el mismo sintetizador y no hay que instalar nada.
 
-## Se buscan presets
+## Se buscan presets, sumate
 
 Los tres presets son de techno porque es lo que hago. Si hiciste un kick que te gusta, del estilo que sea, [compartí la receta](https://github.com/Diee1/kick-explorer/issues/new?template=2-preset.yml) y puede venir en la próxima versión, con tu nombre.
 
-## Rompelo, criticalo
+## Rompelo, criticalo, auditalo, hacelo tuyo
 
-Es mi primer plugin público. Usalo, rompelo, decime qué le falta y qué suena mal. Con el plugin podés ser todo lo duro que quieras; con las personas, respeto. [Abrí un issue](https://github.com/Diee1/kick-explorer/issues/new/choose) en castellano, inglés o portugués.
+Es mi primer plugin público. Usalo, auditalo, rompelo, decime qué le falta y qué suena mal. Con el plugin podés ser todo lo duro que quieras; con las personas, respeto. [Abrí un issue](https://github.com/Diee1/kick-explorer/issues/new/choose) en castellano, inglés o portugués.
 
 Para ayudar con el código, los textos o los presets, empezá por [CONTRIBUTING.md](CONTRIBUTING.md) (está en inglés, pero podés escribir en castellano).
 
@@ -67,11 +67,11 @@ El primer `cmake` baja JUCE y el SDK de WebView2 de Microsoft. La última línea
 
 En macOS y Linux todavía no lo probó nadie. El sintetizador, en `engine/`, es C++ puro, sin nada de Windows, así que debería poder hacerse, y toda ayuda es bienvenida.
 
-## Cómo se hizo
+## ¿Cómo se hizo?
 
-Yo decido qué tiene que hacer, escucho, y lo mando de vuelta cuando no está bien. El código lo escribe un agente de IA (Claude Code), con una regla: medí, no infieras. El sintetizador está dos veces, en C++ para el plugin y en JavaScript para la página, y una prueba controla que los dos hagan el mismo kick. Otras pruebas recorren la interfaz con clics en un navegador de verdad, cargan el plugin terminado como lo haría un DAW y controlan que un proyecto suene igual después de guardarlo y abrirlo.
+Yo decido todo lo que tiene que hacer, escucho, pruebo y se lo mando de vuelta al agente cuando quiero modificar o personalizar algo, o cuando algo no está bien. El código lo escribe un agente de IA (Claude Code), con una regla: medí, no infieras. El sintetizador está dos veces, en C++ para el plugin y en JavaScript para la página, y una prueba controla que los dos hagan el mismo kick. Otras pruebas recorren la interfaz con clics en un navegador de verdad, cargan el plugin terminado como lo haría un DAW y controlan que un proyecto suene igual después de guardarlo y abrirlo.
 
-## Gracias
+## ¡Gracias!
 
 - [JUCE](https://juce.com), el framework con el que está hecho el plugin, usado bajo la AGPL-3.0.
 - Jezar at Dreampoint, por Freeverb, de donde sale el room.

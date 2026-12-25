@@ -8,7 +8,7 @@ A kick drum synthesizer for techno: a VST3 plugin and a standalone app for Windo
 
 **[Download](https://github.com/Diee1/kick-explorer/releases)** · [Guide](docs/guide.md) · [Every knob](docs/knobs.md) · [En español](README.es.md)
 
-I make techno, and I wanted my own kicks instead of someone else's samples. Kick Explorer came out of that: a place to take a kick apart, move each piece and hear what it does. It has a lot of knobs on purpose. If you need a kick in ten seconds, a sample pack is faster. If you want to know why yours works, this is for you.
+I make techno and I wanted total freedom to shape my own sound, so I made my own audio engine. I started with what I see as the base of everything, the four to the floor, and Kick Explorer came out of those first prototypes: a place to build your own kick and take it apart, move each piece and hear what it does. It has a lot of knobs on purpose. If you need a kick in ten seconds, a sample pack is faster. If you want to know why yours works, this is for you.
 
 ## What you can do
 
@@ -40,13 +40,13 @@ It has no account, no telemetry and no internet connection of its own. Your pres
 
 **Just want to hear it?** Download [`ui/kick-explorer.html`](ui/kick-explorer.html) and open it in Edge or Chrome. It's the same synth, and there is nothing to install.
 
-## Presets wanted
+## Presets wanted, join in
 
 The three presets are techno because that's what I make. If you made a kick you like, in any style, [share the recipe](https://github.com/Diee1/kick-explorer/issues/new?template=2-preset.yml) and it can come with the next version, with your name on it.
 
-## Break it, criticize it
+## Break it, criticize it, audit it, make it yours
 
-This is my first public plugin. Use it, break it, tell me what's missing and what sounds wrong. Be as blunt as you want about the plugin, and respectful with people. [Open an issue](https://github.com/Diee1/kick-explorer/issues/new/choose) in English, Spanish or Portuguese.
+This is my first public plugin. Use it, audit it, break it, tell me what's missing and what sounds wrong. Be as blunt as you want about the plugin, and respectful with people. [Open an issue](https://github.com/Diee1/kick-explorer/issues/new/choose) in English, Spanish or Portuguese.
 
 To help with the code, the texts or the presets, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -67,11 +67,11 @@ The first `cmake` downloads JUCE and Microsoft's WebView2 SDK. The last line cop
 
 Nobody has tried macOS or Linux yet. The synth in `engine/` is plain C++ with no Windows code, so it should be possible, and help is welcome.
 
-## How it was made
+## How was it made?
 
-I decide what it has to do, listen, and send it back when it isn't right. An AI agent (Claude Code) writes the code, under one rule: measure, don't guess. The synth exists twice, in C++ for the plugin and in JavaScript for the page, and a test checks that both make the same kick. Other tests click through the interface in a real browser, load the finished plugin the way a DAW does, and check that a project sounds the same after saving and opening it.
+I decide everything it has to do, listen, test, and send it back to the agent when I want to change or personalize something, or when something isn't right. An AI agent (Claude Code) writes the code, under one rule: measure, don't guess. The synth exists twice, in C++ for the plugin and in JavaScript for the page, and a test checks that both make the same kick. Other tests click through the interface in a real browser, load the finished plugin the way a DAW does, and check that a project sounds the same after saving and opening it.
 
-## Thanks
+## Thank you!
 
 - [JUCE](https://juce.com), the framework the plugin is built with, used under the AGPL-3.0.
 - Jezar at Dreampoint, for Freeverb, which the room comes from.
