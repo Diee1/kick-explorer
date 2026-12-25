@@ -13,9 +13,11 @@ async function find(port){
 async function connect(url, name, shots){
   const ws = new WebSocket(url); await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
   let id = 0; const wait = new Map(), errors = [];
-  ws.onmessage = m => { const o = JSON.parse(m.data); if(o.id){ const p = wait.get(o.id); wait.delete(o.id); o.error ? p[1](new Error(o.error.message)) : p[0](o.result); }
+  ws.onmessage = m => { const o = JSON.parse(m.data); if(o.id){ const p = wait.get(o.id); if(!p) return; wait.delete(o.id); o.error ? p[1](new Error(o.error.message)) : p[0](o.result); }
     else if(o.method === "Runtime.exceptionThrown") errors.push(o.params.exceptionDetails.exception?.description || o.params.exceptionDetails.text); };
-  const send = (method, params) => new Promise((ok, no) => { wait.set(++id, [ok, no]); ws.send(JSON.stringify({ id, method, params:params || {} })); });
+  /* an answer that never comes is a failure, not a test that hangs forever */
+  const send = (method, params) => new Promise((ok, no) => { const k = ++id, t = setTimeout(() => { wait.delete(k); no(new Error(name + ": no answer to " + method)); }, 60000);
+    wait.set(k, [r => { clearTimeout(t); ok(r); }, e => { clearTimeout(t); no(e); }]); ws.send(JSON.stringify({ id:k, method, params:params || {} })); });
   await send("Runtime.enable"); await send("Page.enable");
   const T = { name, errors, send, end:() => ws.close(),
     loaded: async () => { for(let i = 0; i < 200; i++){ const r = await send("Runtime.evaluate", { expression:'document.readyState === "complete" && typeof WAVE === "object" && !!WAVE', returnByValue:true }); if(r.result.value) return; await sleep(50); } throw new Error(name + ": the page didn't load"); },

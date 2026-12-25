@@ -16,7 +16,7 @@ if(!EXE){ console.error("can't find Edge or Chrome: pass the path"); process.exi
 const PAGE = "file:///" + path.join(__dirname, "../ui/kick-explorer.html").replace(/\\/g, "/").replace(/^\//, "").replace(/ /g, "%20");
 
 /* one browser per test, each with its own profile (clean localStorage) */
-const OPEN = [];
+const OPEN = [], LEFT = [];     /* LEFT: profiles the browser was still holding when it closed */
 async function open(name, w, h, lang, dpr, before){
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kxui-"));
   const proc = spawn(EXE, ["--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--mute-audio", "--disable-audio-output", "--autoplay-policy=no-user-gesture-required", "--lang=" + lang, "--user-data-dir=" + dir,
@@ -30,7 +30,7 @@ async function open(name, w, h, lang, dpr, before){
   if(before) await send("Page.addScriptToEvaluateOnNewDocument", { source:before });
   await send("Page.navigate", { url:PAGE });
   await T.loaded();
-  T.close = async () => { if(T.closed) return; T.closed = true; try{ await Promise.race([send("Browser.close"), sleep(1500)]); }catch(e){} proc.kill(); await sleep(300); try{ fs.rmSync(dir, { recursive:true, force:true, maxRetries:5, retryDelay:200 }); }catch(e){} };
+  T.close = async () => { if(T.closed) return; T.closed = true; try{ await Promise.race([send("Browser.close"), sleep(1500)]); }catch(e){} proc.kill(); if(proc.exitCode === null && proc.signalCode === null) await Promise.race([new Promise(r => proc.once("exit", r)), sleep(5000)]); await sleep(300); try{ fs.rmSync(dir, { recursive:true, force:true, maxRetries:10, retryDelay:200 }); }catch(e){ LEFT.push(dir); } };
   OPEN.push(T); return T;
 }
 const row = id => `.row[data-p="${id}"] .bar`;
@@ -211,8 +211,11 @@ async function plugin(){
 }
 
 (async () => {
-  const jobs = [layout("es-AR", "es"), layout("en-US", "en"), layout("pt-BR", "pt"), knobs(), locks(), truth(), plugin()];
-  (await Promise.allSettled(jobs)).forEach(r => { if(r.status === "rejected") check(false, "a test broke off", String(r.reason && r.reason.stack || r.reason).slice(0, 600)); });
+  /* two browsers at a time, so it doesn't choke a small computer */
+  const jobs = [truth, plugin, locks, knobs, () => layout("es-AR", "es"), () => layout("en-US", "en"), () => layout("pt-BR", "pt")];
+  const worker = async () => { while(jobs.length){ const job = jobs.shift(); try{ await job(); }catch(e){ check(false, "a test broke off", String(e && e.stack || e).slice(0, 600)); } } };
+  await Promise.all([worker(), worker()]);
   await Promise.all(OPEN.map(T => T.close()));
+  for(const dir of LEFT) for(let i = 0; ; i++){ try{ fs.rmSync(dir, { recursive:true, force:true }); break; }catch(e){ if(i === 20){ console.log("  couldn't delete " + dir + ": " + e.code); break; } await sleep(500); } }
   console.log(`${score.count} checks, ${score.fails} failures`); process.exit(score.fails ? 1 : 0);
 })();
