@@ -81,6 +81,8 @@ Yo decido todo lo que tiene que hacer, escucho, pruebo y se lo mando de vuelta a
 
 ## Licencia
 
+Copyright (C) 2026 Diee_1.
+
 [AGPL-3.0](LICENSE.md). Los kicks que hagas son tuyos, para cualquier tema, comercial o no. Si distribuís una versión modificada de Kick Explorer, su código también tiene que ser abierto, con la misma licencia.
 
 Hecho por [Diee_1](https://github.com/Diee1) en Mar del Plata, Argentina.

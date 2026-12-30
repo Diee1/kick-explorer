@@ -81,6 +81,8 @@ I decide everything it has to do, listen, test, and send it back to the agent wh
 
 ## License
 
+Copyright (C) 2026 Diee_1.
+
 [AGPL-3.0](LICENSE.md). The kicks you make are yours, for any track, commercial or not. If you distribute a modified version of Kick Explorer, its code has to be open too, under the same license.
 
 Made by [Diee_1](https://github.com/Diee1) in Mar del Plata, Argentina.
