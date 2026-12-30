@@ -38,7 +38,7 @@ You need 64-bit Windows 10 or 11. So far I've only used it in FL Studio 21 on Wi
 
 It has no account, no telemetry and no internet connection of its own. Your presets and WAVs go to `Documents\Kick Explorer`. To remove the plugin, delete its folder.
 
-**Just want to hear it?** Download [`ui/kick-explorer.html`](ui/kick-explorer.html) and open it in Edge or Chrome. It's the same synth, and there is nothing to install.
+**Just want to hear it?** [Play it in your browser](https://diee1.github.io/kick-explorer/). It's the same synth, and there is nothing to install. It's more comfortable on a computer; on a phone, turn it sideways.
 
 ## Presets wanted, join in
 

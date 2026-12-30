@@ -1,0 +1,30 @@
+# Puts the interface on the web, where it plays by itself: https://diee1.github.io/kick-explorer/
+name: Web version
+
+on:
+  push:
+    branches: [main]
+    paths: [ui/**, tools/site.js, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: node tools/site.js out/site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out/site
+      - id: deploy
+        uses: actions/deploy-pages@v4

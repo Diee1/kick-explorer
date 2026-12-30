@@ -38,7 +38,7 @@ Hace falta Windows 10 u 11 de 64 bits. Hasta ahora lo usé solo en FL Studio 21,
 
 No pide cuenta, no manda estadísticas y no se conecta a internet por su cuenta. Tus presets y tus WAV van a `Documentos\Kick Explorer`. Para sacar el plugin, borrá su carpeta.
 
-**¿Solo querés escucharlo?** Bajá [`ui/kick-explorer.html`](ui/kick-explorer.html) y abrilo en Edge o Chrome. Es el mismo sintetizador y no hay que instalar nada.
+**¿Solo querés escucharlo?** [Tocalo en el navegador](https://diee1.github.io/kick-explorer/). Es el mismo sintetizador y no hay que instalar nada. En la compu es más cómodo; en el celu, ponelo acostado.
 
 ## Se buscan presets, sumate
 
