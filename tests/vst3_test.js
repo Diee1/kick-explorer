@@ -11,8 +11,11 @@ if(!["HKLM\\SOFTWARE\\WOW6432Node", "HKLM\\SOFTWARE", "HKCU\\Software"].some(k =
 const HOME = fs.mkdtempSync(path.join(os.tmpdir(), "kx José ñandú ")), PRESETS = path.join(HOME, "Documents", "Presets"), DOCS = path.join(HOME, "Documents");
 const freePort = () => new Promise(ok => { const s = net.createServer().listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => ok(p)); }); });
 
+/* WebView2 ignores WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS when the program runs as administrator, as on GitHub's machines. There, build.yml
+   puts the same arguments in the machine's registry, with a fixed port, and says which one in KX_DEBUG_PORT. */
+const FIXED = +process.env.KX_DEBUG_PORT || 0;
 async function host(){
-  const port = await freePort(), proc = spawn(EXE, ["--window", VST3], { stdio:["pipe", "pipe", "inherit"], env:Object.assign({}, process.env, { KICK_EXPLORER_HOME:HOME,
+  const port = FIXED || await freePort(), proc = spawn(EXE, ["--window", VST3], { stdio:["pipe", "pipe", "inherit"], env:Object.assign({}, process.env, { KICK_EXPLORER_HOME:HOME }, FIXED ? {} : {
     /* the window is off screen: make the browser draw it anyway */
     WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:`--remote-debugging-port=${port} --disable-features=CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding` }) });
   let buf = "", next = []; proc.stdout.on("data", d => { buf += d; let i; while((i = buf.indexOf("\n")) >= 0){ const l = buf.slice(0, i); buf = buf.slice(i + 1); const f = next.shift(); if(f) f(JSON.parse(l)); else console.log("  host: " + l); } });

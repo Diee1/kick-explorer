@@ -35,6 +35,14 @@ jobs:
         run: cmake -S . -B build
       - name: Build
         run: cmake --build build --config Release --parallel
+      # The runner is an administrator, and then WebView2 only takes its arguments from the machine's registry (see tests/vst3_test.js)
+      - name: Let the window test look inside the plugin's page
+        shell: pwsh
+        run: |
+          $key = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item $key -Force | Out-Null
+          Set-ItemProperty $key 'kx_plugintest.exe' '--remote-debugging-port=9333 --disable-features=CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding'
+          'KX_DEBUG_PORT=9333' >> $env:GITHUB_ENV
       - name: Test
         run: ctest --test-dir build -C Release -j2 --output-on-failure
       - name: Package
