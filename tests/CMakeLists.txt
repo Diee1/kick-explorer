@@ -25,7 +25,7 @@ if(KX_PLUGIN)
   if(NODE_EXE)
     add_test(NAME plugin COMMAND kx_plugintest ${NODE_EXE} ${CMAKE_CURRENT_SOURCE_DIR}/wav_ref.js)
     add_test(NAME window COMMAND ${NODE_EXE} ${CMAKE_CURRENT_SOURCE_DIR}/vst3_test.js $<TARGET_FILE:kx_plugintest> ${KX_VST3})   # the .vst3 with its window open
-    set_tests_properties(window PROPERTIES SKIP_RETURN_CODE 2)    # skipped without the WebView2 runtime
+    set_tests_properties(window PROPERTIES SKIP_RETURN_CODE 2 RUN_SERIAL TRUE)    # skipped without the WebView2 runtime. On its own: a small computer is slow to open the window
   else()
     add_test(NAME plugin COMMAND kx_plugintest)
   endif()

@@ -5,10 +5,11 @@ const fs = require("fs"), path = require("path"), sleep = ms => new Promise(r =>
 /* waits for something to come true, for up to 8 s, and returns it: a busy computer takes longer than a fixed wait allows for */
 async function until(f){ let r; for(const end = Date.now() + 8000;;){ try{ r = await f(); }catch(e){ r = false; } if(r || Date.now() > end) return r; await sleep(40); } }
 
-/* the address of the page open on that port (waits for it to show up) */
-async function find(port){
-  for(let i = 0; i < 300; i++){ try{ const t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === "page" && t.webSocketDebuggerUrl); if(t) return t.webSocketDebuggerUrl; }catch(e){} await sleep(50); }
-  throw new Error("there is no page on port " + port);
+/* the address of the page open on that port (waits for it to show up, for up to `wait` ms) */
+async function find(port, wait = 30000){
+  let last = "nothing";
+  for(const end = Date.now() + wait; Date.now() < end;){ try{ const l = await (await fetch(`http://127.0.0.1:${port}/json`)).json(), t = l.find(t => t.type === "page" && t.webSocketDebuggerUrl); if(t) return t.webSocketDebuggerUrl; last = "these targets: " + JSON.stringify(l.map(t => [t.type, t.url])); }catch(e){ last = String(e.cause && e.cause.code || e); } await sleep(50); }
+  throw new Error(`there is no page on port ${port} after ${wait / 1000} s. Last answer: ${last}`);
 }
 async function connect(url, name, shots){
   const ws = new WebSocket(url); await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });

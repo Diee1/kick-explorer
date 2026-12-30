@@ -17,9 +17,18 @@ async function host(){
     WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:`--remote-debugging-port=${port} --disable-features=CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding` }) });
   let buf = "", next = []; proc.stdout.on("data", d => { buf += d; let i; while((i = buf.indexOf("\n")) >= 0){ const l = buf.slice(0, i); buf = buf.slice(i + 1); const f = next.shift(); if(f) f(JSON.parse(l)); else console.log("  host: " + l); } });
   const ended = new Promise(ok => proc.on("exit", ok));
-  const H = { ask:cmd => new Promise(ok => { next.push(ok); proc.stdin.write(cmd + "\n"); }), values:() => H.ask("values"), page:async name => { const T = await connect(await find(port), name, SHOTS); await T.loaded(); await until(() => T.js("return READY")); return T; },
+  const H = { ask:cmd => new Promise(ok => { next.push(ok); proc.stdin.write(cmd + "\n"); }), values:() => H.ask("values"), page:async name => { const T = await connect(await find(port, 90000), name, SHOTS); await T.loaded(); await until(() => T.js("return READY")); return T; },
     quit:async () => { proc.stdin.write("quit\n"); return Promise.race([ended, sleep(8000).then(() => { proc.kill(); return "it didn't close"; })]); } };
   return H;
+}
+/* when the window never shows its page, what there was: it's the only way to know on a computer nobody is looking at */
+function diagnose(){
+  const ps = c => { const r = spawnSync("powershell", ["-NoProfile", "-Command", c], { encoding:"utf8", timeout:30000 }); return (r.stdout || r.stderr || String(r.error || "")).trim(); };
+  console.log("  running as administrator: " + ps("([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')"));
+  console.log("  browsers of WebView2:\n" + (ps("Get-CimInstance Win32_Process -Filter \"Name='msedgewebview2.exe'\" | ? { $_.CommandLine -match 'kx Jos' -and $_.CommandLine -notmatch '--type=' } | % { $_.CommandLine }") || "none"));
+  const data = path.join(HOME, "AppData"), list = d => { try{ return fs.readdirSync(d).join(", ") || "empty"; }catch(e){ return "doesn't exist"; } };
+  console.log("  data folder: " + list(data) + " | WebView2: " + list(path.join(data, "WebView2")) + " | EBWebView: " + list(path.join(data, "WebView2", "EBWebView")).slice(0, 400));
+  const log = path.join(data, "ui.log"); if(fs.existsSync(log)) console.log("  ui.log: " + fs.readFileSync(log, "utf8").slice(0, 1000));
 }
 const row = id => `.row[data-p="${id}"] .bar`, near = (a, b) => Math.abs(a - b) <= 1e-5 * Math.max(1, Math.abs(b));
 /* what the plugin has and what the page shows must be the same */
@@ -51,7 +60,7 @@ async function agree(H, T, what){ let v, p, bad; await sleep(120); await until(a
   H = await host(); T = await H.page("vst3 again"); check(await T.js("return LANG") === "pt", "the language stays chosen"); await H.ask("load " + proj); check(await until(async () => await T.js(look) === s1), "loading the project with the window open updates it", [s1.slice(-90), (await T.js(look)).slice(-90)]); await agree(H, T, "same as the plugin");
   await T.click("#pname"); await sleep(100); await T.click("#menu .del"); check(await until(() => !fs.existsSync(f)), "deleting a preset removes the file"); check(!T.errors.length, "no JavaScript errors", T.errors); T.end(); check(await H.quit() === 0, "and it closes cleanly");
   const log = path.join(HOME, "AppData", "ui.log"); check(!fs.existsSync(log), "ui.log is empty", fs.existsSync(log) ? fs.readFileSync(log, "utf8").slice(0, 500) : ""); console.log(`  ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-})().catch(e => check(false, "the test broke off", String(e && e.stack || e).slice(0, 800))).finally(async () => {
+})().catch(e => { check(false, "the test broke off", String(e && e.stack || e).slice(0, 800)); diagnose(); }).finally(async () => {
   await sleep(500); try{ fs.rmSync(HOME, { recursive:true, force:true, maxRetries:10, retryDelay:300 }); }catch(e){}
   console.log(`${score.count} checks, ${score.fails} failures`); process.exit(score.fails ? 1 : 0);
 });
