@@ -10,6 +10,8 @@ Un sintetizador de kicks para techno: plugin VST3 y programa suelto para Windows
 
 Hago techno y quería libertad total para personalizar mi sonido, así que creé mi propio motor de audio. Empecé por lo que considero la base de todo, el 4 to the floor, y de esos primeros prototipos salió Kick Explorer: un lugar para crear y desarmar tu propio kick, mover cada parte y escuchar qué hace. Tiene muchas perillas a propósito. Si necesitás un kick en diez segundos, un pack de samples es más rápido. Si querés saber por qué funciona el tuyo, esto es para vos.
 
+https://github.com/user-attachments/assets/dea042ba-2643-47b0-9dc7-49322f71843c
+
 ## Qué podés hacer
 
 - **Arrancar de un kick que ya funciona.** Trae tres presets, todos de techno: Diee Kick, Rolling y Warehouse.

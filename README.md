@@ -10,6 +10,8 @@ A kick drum synthesizer for techno: a VST3 plugin and a standalone app for Windo
 
 I make techno and I wanted total freedom to shape my own sound, so I made my own audio engine. I started with what I see as the base of everything, the four to the floor, and Kick Explorer came out of those first prototypes: a place to build your own kick and take it apart, move each piece and hear what it does. It has a lot of knobs on purpose. If you need a kick in ten seconds, a sample pack is faster. If you want to know why yours works, this is for you.
 
+https://github.com/user-attachments/assets/dea042ba-2643-47b0-9dc7-49322f71843c
+
 ## What you can do
 
 - **Start from a kick that already works.** It comes with three presets, all techno: Diee Kick, Rolling and Warehouse.
